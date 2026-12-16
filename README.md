@@ -26,6 +26,15 @@ Order alerts, social media, Slack channels and Gorgias ticket rules.
 - [Social](channels/social-media.md)
 - [Slack & Gorgias](channels/slack-and-gorgias.md)
 
+## VIP Subscription
+
+VIP membership charges for email and phone: path finder, playbook, email templates and phone scripts. Same ruling on both channels.
+
+- Path Finder: open `site/vip-finder.html`
+- [Playbook](vip-subscription/README.md)
+- [Email templates](vip-subscription/email-templates.md)
+- [Phone scripts](vip-subscription/phone-scripts.md)
+
 ## Rules on every brand
 
 | Rule | In short |
@@ -50,6 +59,7 @@ Order alerts, social media, Slack channels and Gorgias ticket rules.
 | Sign-off | "Kind regards,\nCustomer Service Team". No agent names (round robin) |
 | Phone | Every path says whether it finishes on the call; if not, the handoff and a timeframe. Voicemail callback same business day |
 | Internal note | CA Customer? / Concern/s / Action Taken / Path / Checked / Slack/Reign Link / Status |
+| VIP Subscription | Own playbook, same ruling email and phone. SRO once at L1 only (STD, CA, GG); L2 no SRO → declined: cancel and refund all CZ, cancel only too (L1 STD / DSC asking for a refund: credit or 3 items per CZ charge first) → all CZ in full, named. SZ only if mentioned: 50% or credit → 65% → full (CA / GG start at 65%). L3 = threats or pregnancy loss: all CZ + mentioned SZ, no offers. RNA: no offers, full. Requests in #cs-vip-requests |
 
 
 Questions, or a page looks wrong? Ask in #cs-general.

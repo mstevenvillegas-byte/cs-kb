@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>VIP Subscription playbook</title>
+<meta name="claude:search" content="VIP Subscription playbook: the CS team&#x27;s private playbook page with paths, steps, codes and links to templates, laid out like an internal handbook with a sticky section bar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"><style>
+/* Palette and type from the VIP playbook pages. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --sunk:#eef0f4; --line:#dde1e8; --fg:#18202c; --muted:#5b6577;
+  --accent:#1f5f8b; --accent-soft:#e4eef6;
+  --l1:#8a6a00; --l1-bg:#fff4cc; --l1-edge:#e0b400;
+  --l2:#a64f00; --l2-bg:#ffe6cf; --l2-edge:#e57a14;
+  --l3:#a3221b; --l3-bg:#fde0dd; --l3-edge:#d6372e;
+  --cz:#b0261d; --cz-bg:#fbdedb;
+  --sz:#1f6b43; --sz-bg:#d9f0e2;
+  --ty:#7a5230; --ty-bg:#f1e4d3;
+  --sc:#5b3fa8; --sc-bg:#ece6fb;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-code:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header.top .wrap{padding-block:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.brandmark{font-weight:700;font-size:16px;margin-right:auto}
+nav.sections{display:flex;flex-wrap:wrap;gap:2px;counter-reset:n}
+nav.sections a{counter-increment:n;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.sections a::before{content:counter(n) " ";font-family:var(--f-code);font-size:11px;opacity:.7}
+nav.sections a:hover,nav.sections a:focus-visible{background:var(--sunk);color:var(--fg);outline:none}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+h2{font-size:22px;display:flex;align-items:baseline;gap:10px}
+h2 .n{font-family:var(--f-code);font-size:13px;color:var(--muted);font-weight:600}
+h3{font-size:15px;font-weight:600}
+section{padding-top:44px;scroll-margin-top:80px}
+.lede{color:var(--muted);max-width:66ch;margin:6px 0 18px}
+p{margin:0}
+code{font-family:var(--f-code);font-size:12.5px;font-weight:600;background:var(--sunk);padding:1px 5px;border-radius:4px}
+.chip{display:inline-block;font-family:var(--f-code);font-size:12px;font-weight:600;line-height:1.6;padding:0 7px;border-radius:5px;background:var(--sunk);color:var(--fg);white-space:nowrap;vertical-align:baseline}
+.l1{--cb:var(--l1-bg);--cf:var(--l1)} .l2{--cb:var(--l2-bg);--cf:var(--l2)} .l3{--cb:var(--l3-bg);--cf:var(--l3)}
+.cz{--cb:var(--cz-bg);--cf:var(--cz)} .sz{--cb:var(--sz-bg);--cf:var(--sz)}
+.ty{--cb:var(--ty-bg);--cf:var(--ty)} .sc{--cb:var(--sc-bg);--cf:var(--sc)} .acc{--cb:var(--accent-soft);--cf:var(--accent)}
+.chip.l1,.chip.l2,.chip.l3,.chip.cz,.chip.sz,.chip.ty,.chip.sc,.chip.acc{background:var(--cb);color:var(--cf)}
+.chip.mix{background:linear-gradient(90deg,var(--cz-bg) 50%,var(--sz-bg) 50%);color:var(--fg)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 13px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--sunk);font-weight:600}
+a{color:var(--accent)}
+.brandmark{text-decoration:none;color:var(--fg)}
+nav.pages{display:flex;flex-wrap:wrap;gap:2px}
+nav.pages a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.pages a[aria-current]{background:var(--accent-soft);color:var(--accent)}
+nav.pages a:hover{background:var(--sunk);color:var(--fg)}
+header.top .wrap.sub{padding-block:0 8px;border-top:1px solid var(--line)}
+header.top .wrap.sub nav.sections{flex-wrap:nowrap;overflow-x:auto;padding-top:6px}
+nav.sections a{white-space:nowrap}
+main section{padding-top:40px}
+main h1{font-size:34px;margin-top:28px}
+main h3{font-size:18px;margin:26px 0 8px}
+main h4{font-size:15.5px;margin:20px 0 6px}
+main h5,main h6{font-size:14.5px;margin:16px 0 6px}
+main p{margin:8px 0}
+main ul,main ol{padding-left:22px;margin:8px 0}
+main li+li{margin-top:3px}
+.src{font-size:12.5px;color:var(--muted)}
+blockquote{margin:12px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:6px 16px}
+pre{overflow-x:auto;background:var(--sunk);border-radius:8px;padding:12px 14px;font-size:13px}
+pre code{background:none;padding:0;font-weight:500}
+pre.mermaid{background:var(--surface);border:1px solid var(--line)}
+.ext{border-bottom:1px dotted var(--muted)}
+.find{padding-top:18px}
+.find input{font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:min(100%,420px)}
+.find input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.find .count{font-size:13px;color:var(--muted);margin-left:10px}
+mark{background:var(--l1-bg);color:var(--fg);border-radius:3px}
+details.fold{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+details.fold summary{cursor:pointer;padding:11px 16px;font-weight:600;font-size:14.5px;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::before{content:"+";font-family:var(--f-code);color:var(--muted);width:12px;flex:none}
+details.fold[open] summary::before{content:"–"}
+details.fold summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+details.fold .body{padding:0 16px 14px 38px}
+details.fold .meta{font-size:13px;color:var(--muted)}
+details.fold blockquote{background:var(--sunk);border:0;border-radius:8px}
+.btn{font:inherit;font-size:13px;font-weight:500;padding:7px 12px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;min-height:36px}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:18px}
+.card{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent)}
+.card span{font-size:13px;color:var(--muted)}
+.foot{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;margin-top:40px}
+.hide{display:none!important}
+@media (max-width:700px){main h1{font-size:28px}}
+[id]{scroll-margin-top:120px}
+
+.lvl{display:inline-block;font-weight:700;padding:1px 8px;border-radius:6px;background:var(--cb);color:var(--cf)}
+.lcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.lcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lcard .lh{background:var(--cb);border-bottom:3px solid var(--ce);padding:10px 14px;display:grid}
+.lcard .lh small{font-family:var(--f-code);font-size:11.5px;font-weight:600;color:var(--cf);letter-spacing:.05em}
+.lcard .lh b{font-size:16px}
+.lcard .lb{padding:4px 14px 12px;font-size:13.5px}
+.lcard h6{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 4px}
+.lcard p{margin:0}.lcard ul{margin:0;padding-left:18px}
+.lcard.l1{--ce:var(--l1-edge)}.lcard.l2{--ce:var(--l2-edge)}.lcard.l3{--ce:var(--l3-edge)}
+p.draft{background:var(--l1-bg);border-left:4px solid var(--l1-edge);padding:8px 12px;border-radius:6px}
+.pend{background:var(--l2-bg);box-shadow:inset 4px 0 0 var(--l2-edge);border-radius:4px;padding-left:10px!important}
+td.pend{padding-left:13px!important}
+.drafts p{font-size:13.5px;margin:6px 0;line-height:1.7}
+</style></head><body>
+<header class="top"><div class="wrap">
+<a class="brandmark" href="index.html">CS Hub</a>
+<nav class="pages" aria-label="Hub sections"><a href="brands.html">Brands</a><a href="toolkit.html">Toolkit</a><a href="channels.html">Channels &amp; Alerts</a><a href="vip-subscription.html" aria-current=page>VIP Subscription</a></nav>
+</div><div class="wrap sub"><nav class="pages" aria-label="In this group"><a href="vip-finder.html">Path Finder</a><a href="vip.html" aria-current=page>Playbook</a><a href="vip-templates.html">Email templates</a><a href="vip-scripts.html">Phone scripts</a></nav></div><div class="wrap sub"><nav class="sections" aria-label="Sections"><a href="#overview">VIP Subscription playbook</a><a href="#paths">paths</a><a href="#scenarios">scenarios</a><a href="#reign">Reign how-tos</a></nav></div></header>
+<main class="wrap"><div class="find"><input type="search" id="q" placeholder="Find on this page (code, template, word)" aria-label="Find on this page"></div><section id="overview"><h2><span class="n">01</span>VIP Subscription playbook (AB-VIP)</h2><p>VIP is its own playbook, separate from the brand pages. A customer can raise an order issue and a VIP charge in the same ticket or call: handle the order on its brand page and the VIP charge here.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What's in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This page</td>
+<td>How VIP works, brands, terms, levels, customer types, ground rules, who does what</td>
+</tr>
+<tr>
+<td><a href="#paths">Paths</a></td>
+<td>Step by step for every request (<span class="chip sc">AB-VIP-01</span> to <span class="chip sc">AB-VIP-07</span>), email and 📞 phone</td>
+</tr>
+<tr>
+<td><a href="#scenarios">Scenarios</a></td>
+<td>Special cases (<span class="chip sc">VIP-MVC</span>, <span class="chip sc">VIP-DSP</span>, <span class="chip sc">VIP-TRL</span>…)</td>
+</tr>
+<tr>
+<td><a href="#reign">Reign how-tos</a></td>
+<td>Find the customer, read the charges, check disputes, cancel, refund, change the rate</td>
+</tr>
+<tr>
+<td><a href="vip-templates.html#vip">Email templates</a></td>
+<td>Every VIP reply</td>
+</tr>
+<tr>
+<td><a href="vip-scripts.html#vip">Phone scripts</a></td>
+<td>Every VIP call line</td>
+</tr>
+</tbody>
+</table></div>
+<p>The CS Hub has a <strong>Path Finder</strong> for this page: pick the channel, level, type, request and charges, and it shows the steps, the path code and the template or script to use.</p>
+<hr />
+<h3 id="overview--how-a-customer-gets-vip">How a customer gets VIP</h3>
+<ol>
+<li>The customer orders on one of our brand sites and is enrolled in VIP with that order.</li>
+<li>The checkout page says so, says they can cancel anytime, and links to the cancel portal.</li>
+<li>After the free trial (10, 14 or 21 days, by brand), VIP is charged <strong>every 28 days</strong> until cancelled.</li>
+<li>There is <strong>no confirmation email</strong> and <strong>no line on the order</strong> for VIP. Most customers first notice it on their bank statement. That's why they write or call surprised, and why we never argue.</li>
+</ol>
+<p><strong>Never say:</strong> "It was on the checkout page." · "You agreed to this." · "You should have read the terms." It only pushes them to the bank.</p>
+<p><strong>Say instead:</strong> "I'm sorry this wasn't clear. Let me explain what this charge is and take care of it for you."</p>
+<h3 id="overview--brands">Brands</h3>
+<p>Say "every 28 days", never "per month". Reply and answer as the <strong>membership's</strong> brand, even if they wrote to or called another one of our brands.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Brand</th>
+<th>Code</th>
+<th>VIP rate</th>
+<th>SRO rate (65% off)</th>
+<th>Free trial</th>
+<th>Phone line</th>
+<th>Support email</th>
+<th>Member portal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mamafique</td>
+<td><code>MA</code></td>
+<td>$39.99</td>
+<td>$13.99</td>
+<td>14 days</td>
+<td>(786) 767-7202</td>
+<td>support@mamafique.com</td>
+<td>members.mamafique.com</td>
+</tr>
+<tr>
+<td>TrueHealthic</td>
+<td><code>TH</code></td>
+<td>$49.99</td>
+<td>$17.50</td>
+<td>14 days</td>
+<td>(786) 460-4782</td>
+<td>support@truehealthic.com</td>
+<td>member.truehealthic.com</td>
+</tr>
+<tr>
+<td>VitalBloo</td>
+<td><code>VB</code></td>
+<td>$49.99</td>
+<td>$17.50</td>
+<td>10 days</td>
+<td>(786) 371-2519 · (786) 432-6557</td>
+<td>support@vitalbloo.com</td>
+<td>members.vitalbloo.com</td>
+</tr>
+<tr>
+<td>Wellvi</td>
+<td><code>WE</code></td>
+<td>$49.99</td>
+<td>$17.50</td>
+<td>21 days</td>
+<td>(754) 465-0232</td>
+<td>support@trywellvi.com</td>
+<td>members.trywellvi.com</td>
+</tr>
+<tr>
+<td>Hematos</td>
+<td><code>HT</code></td>
+<td>$49.99</td>
+<td>$17.50</td>
+<td>21 days</td>
+<td>(786) 755-3177</td>
+<td>support@myhematos.com</td>
+<td>members.myhematos.com</td>
+</tr>
+<tr>
+<td>Hemaros</td>
+<td><code>HR</code></td>
+<td>$49.99</td>
+<td>$17.50</td>
+<td>21 days</td>
+<td>(754) 231-8007</td>
+<td>support@myhemaros.com</td>
+<td>members.myhemaros.com</td>
+</tr>
+<tr>
+<td>Hemaris</td>
+<td><code>HI</code></td>
+<td>$49.99</td>
+<td>$17.50</td>
+<td>21 days</td>
+<td>(786) 957-8866</td>
+<td>support@myhemaris.com</td>
+<td>members.myhemaris.com</td>
+</tr>
+<tr>
+<td>Karmi</td>
+<td><code>KA</code></td>
+<td>$49.99</td>
+<td>$17.50</td>
+<td>21 days</td>
+<td>(786) 839-4405</td>
+<td>support@mykarmi.com</td>
+<td>No portal yet</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Hematos, Hemaros and Hemaris are three separate brands selling the same items. Hemaros replaced PureVitalic: a customer who says PureVitalic means Hemaros.</li>
+<li>Self-cancel link for customers: <code>cancel.[brand].com</code>.</li>
+<li>Items offered instead of money: any 3 items per charge from that brand's store.</li>
+<li>Older VIP pages write Wellvi as <code>WV</code>. In notes use <code>WE</code>, as on every other page.</li>
+</ul>
+<hr />
+<h3 id="overview--terms">Terms</h3>
+<p>Use these codes in internal notes and Slack so everyone sees the path you took. Email and phone use the same terms.</p>
+<h4 id="overview--charges-zone-each-charge-by-its-own-processed-date-in-reign">Charges (zone each charge by its own processed date in Reign)</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it means</th>
+<th>What you do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="chip cz">CZ</span></td>
+<td><strong>Critical Zone</strong>: a VIP charge processed 0–120 days ago. The customer can still dispute it with the bank.</td>
+<td>Once they decline the offers and want a refund, refund <strong>every</strong> CZ charge, mentioned or not. Name the months and total.</td>
+</tr>
+<tr>
+<td><span class="chip sz">SZ</span></td>
+<td><strong>Safe Zone</strong>: processed 121+ days ago. No longer disputable.</td>
+<td>Never bring it up. Only if the customer mentions it: the SZ ladder.</td>
+</tr>
+<tr>
+<td><span class="chip sz">UNC</span></td>
+<td><strong>Unclear</strong>: "all of them", "for months".</td>
+<td>Ask since when, then treat those as SZ (L3: refund every VIP charge).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Count the days for each charge; don't guess from the month. A charge from Aug 10 is 116 days old on Dec 4: still CZ.</p>
+<h4 id="overview--offers">Offers</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it is</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="chip acc">VVR</span></td>
+<td><strong>VIP Value Recap</strong>: what VIP is and what they get (member pricing, free shipping, early access). No discount.</td>
+<td>Before any offer, every time.</td>
+</tr>
+<tr>
+<td><span class="chip acc">SRO</span></td>
+<td><strong>Subscription Retention Offer</strong>: keep VIP at 65% off, $13.99 (MA) or $17.50 (others) every 28 days.</td>
+<td><strong>Once</strong>, L1 only, for Standard, California and Gift-Giver.</td>
+</tr>
+<tr>
+<td><span class="chip acc">CRD</span></td>
+<td><strong>Credit before refund</strong>: store credit or 3 items per CZ charge instead of the money back.</td>
+<td>L1 Standard or Already discounted only, after the SRO is declined (or skipped for DSC), before the CZ refund.</td>
+</tr>
+<tr>
+<td><span class="chip acc">RSO</span></td>
+<td><strong>Revenue Saving Offer</strong>, the SZ ladder, on SZ charges the customer mentioned: ① 50% refund, or store credit / 3 items per charge → ② 65% refund (supervisor wording, approved in advance) → ③ full refund.</td>
+<td>California and Gift-Giver start at ②. RNA and L3 get ③ straight away.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The old 60% offer is gone. Don't use it.</p>
+<h4 id="overview--request">Request</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it means</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="chip acc">CI</span></td>
+<td>Charge inquiry: only asks what the charge is</td>
+<td>"What is this $39.99 from Mamafique?"</td>
+</tr>
+<tr>
+<td><span class="chip acc">CO</span></td>
+<td>Cancel only: wants it stopped, no money asked</td>
+<td>"Please cancel this, I don't want it."</td>
+</tr>
+<tr>
+<td><span class="chip acc">CR</span></td>
+<td>Cancel + refund</td>
+<td>"Cancel it and refund me."</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="overview--path-code">Path code</h4>
+<p><strong>Level · Type · Request · Charges</strong>, e.g. <span class="chip l1">L1·CA·CR·SZ</span> = calm California customer, cancel + refund, mentioned older charges. Put it in every Slack question and internal note next to the <code>AB-VIP</code> path.</p>
+<hr />
+<h3 id="overview--levels">Levels</h3>
+<p>Pick the level from the first message or the first minute of the call, and re-check it on every reply. A customer can move up.</p>
+<div class="lcards"><div class="lcard l1"><div class="lh"><small>L1</small><b>Calm or confused</b></div><div class="lb"><h6>Sounds like</h6><p><em>"What is this charge?" · "Is this a scam?" · "I never signed up for this."</em></p><h6>Signs</h6><ul><li>Polite or neutral, doesn't know what VIP is, asks a question</li></ul><h6>You do</h6><p>Explain the charge (VVR) → SRO once → declined: cancel and refund <strong>all CZ</strong>, cancel only too (L1 Standard / Already discounted asking for a refund: credit offer first) → SZ mentioned: SZ ladder (<a href="#paths">Paths</a>)</p></div></div><div class="lcard l2"><div class="lh"><small>L2</small><b>Upset</b></div><div class="lb"><h6>Sounds like</h6><p><em>"THIS IS THEFT!!!" · "I demand proof I agreed to this." · "I'll never buy from you again."</em></p><h6>Signs</h6><ul><li>All caps, "!!!", swearing, a long formal letter, demands proof or interest, still pushing after an offer, asks for a supervisor, dispute flags in Reign they don't mention</li></ul><h6>You do</h6><p><strong>No SRO.</strong> Acknowledge, explain (VVR) → cancel and refund <strong>all CZ</strong> in full, and say so → SZ mentioned: SZ ladder → still insists after 65%: full refund</p></div></div><div class="lcard l3"><div class="lh"><small>L3</small><b>High-Risk</b></div><div class="lb"><h6>Sounds like</h6><p><em>"I'm reporting this to my bank." · "I'll file with the BBB." · "My lawyer will contact you."</em></p><h6>Signs</h6><ul><li><strong>Threats only:</strong> bank dispute, chargeback or fraud report to the bank</li><li>BBB, Attorney General, lawyer</li><li>reviews, Trustpilot, social media</li><li>a bank writing or calling for them. <strong>Also L3: pregnancy loss.</strong></li></ul><h6>You do</h6><p>No offers, no approval. Cancel and refund all CZ + every SZ they mentioned, any age. Unclear → every VIP charge</p></div></div></div>
+<ul>
+<li>"Scam" or "fraud" on its own is L1: they don't recognize the charge. "Fraud" plus bank or dispute is L3.</li>
+<li>Insisting, getting angrier or asking for a supervisor is <strong>not</strong> L3. Move to the next step of the path. On the phone you may go straight to the full refund instead.</li>
+<li>Can't tell L1 from L2? Choose L2.</li>
+<li>Reviews and social threats are L3 here, unlike order tickets (<a href="templates.html#escalation">Escalation</a>): customers see a renewal they didn't notice as fraud.</li>
+</ul>
+<h3 id="overview--customer-types">Customer types</h3>
+<p>Check RNA, DSC, CA and GG first. If none applies, the customer is Standard.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Who</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="chip ty">STD</span> Standard</td>
+<td>Everyone else, including customers who meant to buy only once</td>
+<td>The full path: SRO (L1) → credit (L1, refund asked) → CZ refund → SZ ladder</td>
+</tr>
+<tr>
+<td><span class="chip ty">CA</span> California</td>
+<td>Shipping <strong>or</strong> billing address in California</td>
+<td>SRO once at L1 like Standard. No credit step before the CZ refund. SZ: one 65% offer → full</td>
+</tr>
+<tr>
+<td><span class="chip ty">GG</span> Gift-Giver</td>
+<td><strong>Mamafique only</strong>: bought for someone else</td>
+<td>Same as California. <strong>Cancel only:</strong> no offer, cancel now and refund all CZ</td>
+</tr>
+<tr>
+<td><span class="chip ty">RNA</span> Retention not appropriate</td>
+<td>Order cancelled or returned, product issue, medical reason, bereavement, family emergency</td>
+<td>No offers. Be kind. Cancel and refund all CZ, and mentioned SZ in full. Pregnancy loss is L3</td>
+</tr>
+<tr>
+<td><span class="chip ty">DSC</span> Already discounted</td>
+<td>Already pays $17.50 / $13.99</td>
+<td>No SRO (they have it). Otherwise Standard, credit step included at L1</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="overview--ground-rules">Ground rules</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Rule</th>
+<th>In short</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GR-1</td>
+<td><strong>CZ: offer, then refund them all</strong></td>
+<td>Offer what the path allows, once. Once they decline and ask to cancel (cancel only too), or go silent, refund every CZ charge, mentioned or not. L2: straight away. Tell them the months and the total. Goal: they never need their bank.</td>
+</tr>
+<tr>
+<td>GR-2</td>
+<td><strong>SZ: never bring them up</strong></td>
+<td>Only if the customer mentions older charges ("since March"): the SZ ladder. Silence after an SZ offer → no SZ refund.</td>
+</tr>
+<tr>
+<td>GR-3</td>
+<td><strong>L3: never push back</strong></td>
+<td>No offers, no approval. Cancel + all CZ + mentioned SZ, any age; unclear → all VIP charges. In the same reply or on the call.</td>
+</tr>
+<tr>
+<td>GR-4</td>
+<td><strong>Explain, never argue, answer as the membership's brand</strong></td>
+<td>VVR before any offer. Never point to the checkout page.</td>
+</tr>
+<tr>
+<td>GR-5</td>
+<td><strong>Nothing is done until it's requested</strong></td>
+<td>Email: submit in #cs-vip-requests before you reply. Phone: see <a href="#overview--who-does-what">Who does what</a>. A request that isn't submitted is a cancellation that never happens: they're charged again, come back angrier or go to the bank, and we refund every charge since (<span class="chip sc">VIP-MVC</span>).</td>
+</tr>
+<tr>
+<td>GR-6</td>
+<td><strong>California and Gift-Giver: lighter path</strong></td>
+<td>No credit step. SZ ladder starts at 65%.</td>
+</tr>
+<tr>
+<td>GR-7</td>
+<td><strong>One offer per step, then do what they asked</strong></td>
+<td>Email: snooze 1 day after an offer, one follow-up, snooze 1 day, then do what they <strong>first</strong> asked (<a href="#paths--silent-after-an-offer">Paths</a>). Phone: one offer per step on the call.</td>
+</tr>
+<tr>
+<td>GR-8</td>
+<td><strong>Don't claim an approval that didn't happen</strong></td>
+<td>The one exception is the 65% SZ step: approved in advance, so the supervisor wording is allowed.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="overview--who-does-what">Who does what</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Email</th>
+<th>📞 Phone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reign</td>
+<td><strong>View-only.</strong> You may update the customer's VIP email yourself.</td>
+<td>⏳ <strong>Pending:</strong> the phone agent processes in Reign, or requests through Slack like email. <strong>Until decided:</strong> request through #cs-vip-requests like email.</td>
+</tr>
+<tr>
+<td>Requests</td>
+<td>#cs-vip-requests, tag @processor. <strong>Search the order # first; one thread per order.</strong> Refund: charge dates and amounts. Store credit redemption: chosen items and full shipping address.</td>
+<td>Same channel and format.</td>
+</tr>
+<tr>
+<td>Processing time</td>
+<td>@processor handles requests within 24 hours. Refunds reach the customer in 3–5 business days.</td>
+<td>Same.</td>
+</tr>
+<tr>
+<td>When to confirm</td>
+<td>Right after you submit, never before.</td>
+<td>On the call, once requested ("I've put in your cancellation and refund…").</td>
+</tr>
+<tr>
+<td>Record</td>
+<td>Internal note on the ticket.</td>
+<td>Comment on the <strong>Shopify order timeline</strong>: what they asked, which charges, what was done. No tracker form.</td>
+</tr>
+<tr>
+<td>Hard case</td>
+<td>Ask in the Slack Ask Help workflow with your path code. Steve approves. Holding reply + snooze while you wait.</td>
+<td>Hold script, ask your team lead, or hand off in #cs-phone-ho.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Needs approval only when:</strong> you still can't tell the level or the charges after asking · the customer wants more than the path gives (interest, extra compensation) · a bank's request doesn't match the account · the case isn't on these pages. Everything on the path (SRO, credit, CZ refunds, SZ ladder, L3 refunds) needs no approval.</p>
+<h3 id="overview--worked-example">Worked example</h3>
+<p>Seven VIP charges of $49.99, the customer writes on <strong>Dec 4</strong>. 120 days back is <strong>Aug 6</strong>.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Date</th>
+<th>Zone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Jun 15</td>
+<td>SZ</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Jul 13</td>
+<td>SZ</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Aug 10</td>
+<td>CZ (116 days)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Sep 7</td>
+<td>CZ</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Oct 5</td>
+<td>CZ</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Nov 2</td>
+<td>CZ</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Nov 30</td>
+<td>CZ</td>
+</tr>
+</tbody>
+</table></div>
+<p>An L1 Standard customer asks about Nov 30 and wants a refund:</p>
+<ol>
+<li>VVR + SRO ($17.50 every 28 days). Declined.</li>
+<li>Cancel. Offer store credit / 3 items per charge for the five CZ charges. Declined.</li>
+<li>Refund charges 3 to 7: <strong>$249.95</strong>, not just Nov 30. Name the months and the total.</li>
+<li>Charges 1 and 2 are SZ: don't mention them. Only if they write "I've been charged since June": 50% ($49.99) or 3 items per charge → 65% ($64.99) → full ($99.98).</li>
+</ol>
+<p>California, same case: step 2 is skipped, and the SZ offer starts at 65%.</p>
+<hr />
+<h3 id="overview--internal-note">Internal note</h3>
+<pre><code>CA Customer? No
+Concern/s: VIP charge, wants cancel + refund
+Action Taken / Path: AB-VIP-03 S5 (L1·STD·CR·CZ; SRO and credit declined) → cancelled + refunded 5 CZ $249.95
+Checked: RGN (7 charges, 5 CZ, no flags), GRS
+Slack/Reign Link: [#cs-vip-requests thread]
+Status: Closed
+</code></pre></section><section id="paths"><h2><span class="n">02</span>VIP Subscription: paths (AB-VIP)</h2><h3 id="paths--start-here">Start here</h3>
+<ol>
+<li><strong>Open the customer in Reign</strong> (<a href="#reign">how-tos</a>): every VIP charge, its processed date and zone (CZ 0–120 days, SZ 121+), dispute flags, and the Notes tab (an earlier offer, cancel attempt or refund: continue from there, never repeat it).</li>
+<li><strong>Level, type, request, charges.</strong> That's your path code, e.g. <span class="chip l1">L1·STD·CR·CZ</span>.</li>
+<li><strong>Special case?</strong> Check <a href="#scenarios">Scenarios</a> first (dispute flags, missed cancellation, free trial, portal attempt, bank writing…).</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Customer says / you see</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"What is this charge?" (no cancel asked)</td>
+<td><a href="#paths--charge-inquiry">Charge inquiry</a> <span class="chip sc">AB-VIP-01</span></td>
+</tr>
+<tr>
+<td>"Please cancel it."</td>
+<td><a href="#paths--cancel-only">Cancel only</a> <span class="chip sc">AB-VIP-02</span></td>
+</tr>
+<tr>
+<td>"Cancel and refund me."</td>
+<td><a href="#paths--cancel--refund">Cancel + refund</a> <span class="chip sc">AB-VIP-03</span></td>
+</tr>
+<tr>
+<td>"I've been charged since March" (older than 120 days)</td>
+<td><a href="#paths--older-charges-sz-ladder">Older charges</a> <span class="chip sc">AB-VIP-04</span>, after <span class="chip sc">AB-VIP-03</span></td>
+</tr>
+<tr>
+<td>Bank, dispute, chargeback, BBB, AG, lawyer, reviews or social media · a bank writes for them · pregnancy loss</td>
+<td><a href="#paths--high-risk-l3">High-Risk</a> <span class="chip sc">AB-VIP-05</span></td>
+</tr>
+<tr>
+<td>Order cancelled or returned, product issue, medical, bereavement, family emergency</td>
+<td><a href="#paths--retention-not-appropriate">Retention not appropriate</a> <span class="chip sc">AB-VIP-06</span></td>
+</tr>
+<tr>
+<td>VIP should have stopped when the order was cancelled or returned</td>
+<td><a href="#paths--missed-cancellation">Missed cancellation</a> <span class="chip sc">AB-VIP-07</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="paths--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who gets the SRO</td>
+<td><strong>Once</strong>, L1 only, for Standard, California and Gift-Giver. Never for L2, Already discounted, RNA, L3, a portal cancel attempt (<span class="chip sc">VIP-PTL</span>), a cancelled membership, or Gift-Giver cancel only</td>
+</tr>
+<tr>
+<td>Credit before a CZ refund</td>
+<td>L1 Standard and L1 Already discounted only: after the SRO (DSC: no SRO), cancel and offer store credit or 3 items per CZ charge. Not for California, Gift-Giver or L2</td>
+</tr>
+<tr>
+<td>CZ refunds</td>
+<td>Once they want a refund: <strong>every</strong> CZ charge, mentioned or not. Name the months, number of charges and total (GR-1)</td>
+</tr>
+<tr>
+<td>SZ charges</td>
+<td>Never mention them. Only if the customer does: <a href="#paths--older-charges-sz-ladder">SZ ladder</a> (GR-2)</td>
+</tr>
+<tr>
+<td>Requests</td>
+<td>Email: submit in #cs-vip-requests (tag @processor, search the order # first, one thread per order), <strong>then</strong> reply. Phone: same, while the caller is on the line (phone processing is still pending; until decided, request it like email)</td>
+</tr>
+<tr>
+<td>Offers</td>
+<td>One per step. Email: snooze 1 day, one follow-up, snooze 1 day, then <a href="#paths--silent-after-an-offer">silent rule</a>. Phone: may go to the full refund for that zone on push-back after the credit or the 50% offer</td>
+</tr>
+<tr>
+<td>Level change</td>
+<td>Re-check the level on every reply. An L3 trigger at any point → <a href="#paths--high-risk-l3">High-Risk</a></td>
+</tr>
+<tr>
+<td>Brand</td>
+<td>Reply or answer as the membership's brand, with its rate and trial</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>California:</strong> check shipping <strong>and</strong> billing address. SRO once at L1 like Standard; no credit step; SZ starts at 65%. <strong>Gift-Giver</strong> (Mamafique only) follows California, and a cancel-only request gets no offer.</p>
+<hr />
+<h3 id="paths--charge-inquiry">Charge inquiry</h3>
+<p>Code: <span class="chip sc">AB-VIP-01</span></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Check Reign: charges, zones, flags, notes.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Set level and type. L3 → <a href="#paths--high-risk-l3">High-Risk</a>. RNA → <a href="#paths--retention-not-appropriate">RNA</a>.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Explain the charge and the value (VVR). L1 Standard, California, Gift-Giver: SRO once. L2: acknowledge first, no SRO. DSC: explain their rate, no SRO.</td>
+<td><a href="vip-templates.html#vip--ab--vip--explain-charge--sro">Explain Charge – SRO</a> · L2: <a href="vip-templates.html#vip--ab--vip--upset--acknowledge">Upset – Acknowledge</a> + the refund template · DSC: <a href="vip-templates.html#vip--ab--vip--already-discounted--explain">Already Discounted – Explain</a></td>
+</tr>
+<tr>
+<td>S4a</td>
+<td>Accepts → submit the rate change in #cs-vip-requests, confirm.</td>
+<td><a href="vip-templates.html#vip--ab--vip--sro-accepted">SRO Accepted</a></td>
+</tr>
+<tr>
+<td>S4b</td>
+<td>Declines, doesn't ask to cancel → membership stays. Close.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S4c</td>
+<td>Now asks to cancel → <a href="#paths--cancel-only">Cancel only</a> from S4. Asks for a refund → <a href="#paths--cancel--refund">Cancel + refund</a> from S4. No second SRO.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Silent after the follow-up → close. Nothing changes.</td>
+<td><a href="vip-templates.html#vip--ab--vip--follow-up-after-offer">Follow-Up After Offer</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ finishes on the call. <a href="vip-scripts.html#vip--ab--phone--vip--explain-charge">Explain Charge</a> → <a href="vip-scripts.html#vip--ab--phone--vip--sro-offer">SRO Offer</a>.</p>
+<hr />
+<h3 id="paths--cancel-only">Cancel only</h3>
+<p>Code: <span class="chip sc">AB-VIP-02</span></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Check Reign. Already cancelled → confirm it, close. Tried the portal → <a href="#scenarios--vip-ptl-tried-to-cancel-in-the-portal"><span class="chip sc">VIP-PTL</span></a>. Still in the trial → <a href="#scenarios--vip-trl-still-in-the-free-trial"><span class="chip sc">VIP-TRL</span></a>.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>L3 → <a href="#paths--high-risk-l3">High-Risk</a>. RNA → <a href="#paths--retention-not-appropriate">RNA</a>. <strong>Gift-Giver</strong> (any level below L3) → no offer: cancel and refund every CZ charge, go to S5.</td>
+<td>GG: <a href="vip-templates.html#vip--ab--vip--cancel--proactive-cz-refund">Cancel + Proactive CZ Refund</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>VVR, then the SRO once (L1 Standard, California). L2: acknowledge, no SRO, go to S4c. DSC: no SRO.</td>
+<td><a href="vip-templates.html#vip--ab--vip--explain-charge--sro">Explain Charge – SRO</a> · L2: <a href="vip-templates.html#vip--ab--vip--upset--acknowledge">Upset – Acknowledge</a> + the refund template · DSC: <a href="vip-templates.html#vip--ab--vip--already-discounted--explain">Already Discounted – Explain</a></td>
+</tr>
+<tr>
+<td>S4a</td>
+<td>Accepts → submit the rate change, confirm.</td>
+<td><a href="vip-templates.html#vip--ab--vip--sro-accepted">SRO Accepted</a></td>
+</tr>
+<tr>
+<td>S4b</td>
+<td><strong>L1</strong> declines, or silent after the follow-up → cancel <strong>and</strong> refund every CZ charge; tell them the months and total. No CZ charges → cancel only.</td>
+<td><a href="vip-templates.html#vip--ab--vip--cancel--proactive-cz-refund">Cancel + Proactive CZ Refund</a> · no CZ: <a href="vip-templates.html#vip--ab--vip--cancel-only--confirmed">Cancel Only – Confirmed</a></td>
+</tr>
+<tr>
+<td>S4c</td>
+<td><strong>L2</strong> → straight away: cancel <strong>and</strong> refund every CZ charge in full; tell them. No CZ charges → cancel only.</td>
+<td><a href="vip-templates.html#vip--ab--vip--cancel--proactive-cz-refund">Cancel + Proactive CZ Refund</a></td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Submit in #cs-vip-requests, then send the reply.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>They come back asking for a refund → <a href="#paths--cancel--refund">Cancel + refund</a> from S4. No second SRO.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ finishes on the call. <a href="vip-scripts.html#vip--ab--phone--vip--refund-all-cz">Refund All CZ</a> (no CZ charges: <a href="vip-scripts.html#vip--ab--phone--vip--cancel-only">Cancel Only</a>). L2: <a href="vip-scripts.html#vip--ab--phone--vip--upset--acknowledge">Upset – Acknowledge</a> first.</p>
+<hr />
+<h3 id="paths--cancel--refund">Cancel + refund</h3>
+<p>Code: <span class="chip sc">AB-VIP-03</span></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Check Reign: zone each charge; flags (<span class="chip sc">VIP-DSP</span>); notes.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>L3 → <a href="#paths--high-risk-l3">High-Risk</a>. RNA → <a href="#paths--retention-not-appropriate">RNA</a>. Missed cancellation → <a href="#paths--missed-cancellation"><span class="chip sc">AB-VIP-07</span></a>. Portal attempt → no SRO, go to S4.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>VVR, then the SRO once (L1 Standard, California, Gift-Giver). L2: acknowledge, no SRO, go to S4. DSC: explain their rate, no SRO.</td>
+<td><a href="vip-templates.html#vip--ab--vip--explain-charge--sro">Explain Charge – SRO</a> · L2: <a href="vip-templates.html#vip--ab--vip--upset--acknowledge">Upset – Acknowledge</a> + the refund template · DSC: <a href="vip-templates.html#vip--ab--vip--already-discounted--explain">Already Discounted – Explain</a></td>
+</tr>
+<tr>
+<td>S3a</td>
+<td>Accepts → submit the rate change, confirm. No refund.</td>
+<td><a href="vip-templates.html#vip--ab--vip--sro-accepted">SRO Accepted</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Declined → submit the cancellation. Then:</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S4a</td>
+<td><strong>L1 Standard or Already discounted</strong> → in the same reply, offer store credit or 3 items per CZ charge instead of the refund.</td>
+<td><a href="vip-templates.html#vip--ab--vip--cancelled--store-credit-offer">Cancelled – Store Credit Offer</a></td>
+</tr>
+<tr>
+<td>S4b</td>
+<td><strong>California, Gift-Giver or L2</strong> → no credit step, go to S5.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Credit declined, S4b, or silent after the follow-up → refund <strong>every</strong> CZ charge in full. Name the months and total.</td>
+<td><a href="vip-templates.html#vip--ab--vip--cancel--refund-all-cz">Cancel + Refund All CZ</a></td>
+</tr>
+<tr>
+<td>S5a</td>
+<td>Credit accepted → note it in the order's #cs-vip-requests thread (<span class="chip sc">VIP-SC</span>). No refund.</td>
+<td><a href="vip-templates.html#vip--ab--vip--store-credit-accepted">Store Credit Accepted</a></td>
+</tr>
+<tr>
+<td>S6</td>
+<td>They mentioned older charges → <a href="#paths--older-charges-sz-ladder">Older charges</a>, in the same reply. Otherwise close.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ finishes on the call. <a href="vip-scripts.html#vip--ab--phone--vip--sro-offer">SRO Offer</a> → L1 Standard / DSC: <a href="vip-scripts.html#vip--ab--phone--vip--credit-offer">Credit Offer</a> → <a href="vip-scripts.html#vip--ab--phone--vip--refund-all-cz">Refund All CZ</a>. Pushes back on the credit → refund straight away.</p>
+<hr />
+<h3 id="paths--older-charges-sz-ladder">Older charges (SZ ladder)</h3>
+<p>Code: <span class="chip sc">AB-VIP-04</span></p>
+<p>Only for SZ charges (121+ days) the <strong>customer</strong> mentioned. CZ charges are handled first (<a href="#paths--cancel--refund"><span class="chip sc">AB-VIP-03</span></a>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>CZ charges done (refunded or credited). Older charges they mean are clear?</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Unclear ("all of them", "for months") → ask since when.</td>
+<td><a href="vip-templates.html#vip--ab--vip--older-charges--ask-since-when">Older Charges – Ask Since When</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>Standard / Already discounted:</strong> ① 50% refund, or store credit / 3 items per charge.</td>
+<td><a href="vip-templates.html#vip--ab--vip--older-charges--50-or-credit">Older Charges – 50% or Credit</a></td>
+</tr>
+<tr>
+<td>S3a</td>
+<td>Credit or items accepted → note it (<span class="chip sc">VIP-SC</span>).</td>
+<td><a href="vip-templates.html#vip--ab--vip--store-credit-accepted">Store Credit Accepted</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Declined or upset → ② 65% (supervisor wording, approved in advance). <strong>California / Gift-Giver start here</strong>, one offer.</td>
+<td><a href="vip-templates.html#vip--ab--vip--older-charges--65-supervisor">Older Charges – 65% Supervisor</a></td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Still insists after 65% → ③ full refund of those SZ charges.</td>
+<td><a href="vip-templates.html#vip--ab--vip--older-charges--full-refund">Older Charges – Full Refund</a></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>An L3 trigger at any step → full refund now (<a href="#paths--high-risk-l3">High-Risk</a>). RNA → full refund, no ladder.</li>
+<li>Silent after any SZ offer and the follow-up → close. No SZ refund.</li>
+</ul>
+<p>📞 <strong>Phone:</strong> ✅ finishes on the call. <a href="vip-scripts.html#vip--ab--phone--vip--older-charges--50-or-credit">50% or Credit</a> → <a href="vip-scripts.html#vip--ab--phone--vip--older-charges--65">65%</a> → <a href="vip-scripts.html#vip--ab--phone--vip--full-refund">Full Refund</a>. Push-back after ① → you may go straight to ③.</p>
+<hr />
+<h3 id="paths--high-risk-l3">High-Risk (L3)</h3>
+<p>Code: <span class="chip sc">AB-VIP-05</span></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Check Reign: all VIP charges, flags.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>A bank writing or calling for them → verify first (<a href="#scenarios--vip-3pb-bank-writing-for-the-customer"><span class="chip sc">VIP-3PB</span></a>).</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>No offers, no approval. Refund every CZ charge + every SZ charge they mentioned, any age. Older charges unclear → every VIP charge. Flagged and already Refunded → not again; flagged, not Refunded → include.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Submit the cancellation and refunds, then confirm everything in one reply.</td>
+<td><a href="vip-templates.html#vip--ab--vip--high-risk--full-refund">High-Risk – Full Refund</a> · Pregnancy loss: <a href="vip-templates.html#vip--ab--vip--pregnancy-loss--cancel--full-refund">Pregnancy Loss – Cancel + Full Refund</a></td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Close. Still threatening after the refund → tag Steve.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ finishes on the call. <a href="vip-scripts.html#vip--ab--phone--vip--full-refund">Full Refund</a>; pregnancy loss: <a href="vip-scripts.html#vip--ab--phone--vip--rna--cancel--refund">RNA – Cancel + Refund</a>. Asked for a supervisor: <a href="vip-scripts.html#vip--ab--phone--vip--supervisor-hold">Supervisor Hold</a>.</p>
+<hr />
+<h3 id="paths--retention-not-appropriate">Retention not appropriate</h3>
+<p>Code: <span class="chip sc">AB-VIP-06</span></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Check Reign and the reason. The order was cancelled or returned <strong>and VIP kept charging</strong> → <a href="#paths--missed-cancellation">Missed cancellation</a>. Pregnancy loss → <a href="#paths--high-risk-l3">High-Risk</a>.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Acknowledge their situation kindly. Explain the charge briefly. No offers. Charge inquiry only → ask if they'd like it cancelled.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Cancel and refund every CZ charge, plus every SZ charge they mention, in full.</td>
+<td><a href="vip-templates.html#vip--ab--vip--rna--cancel--refund">RNA – Cancel + Refund</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ finishes on the call. <a href="vip-scripts.html#vip--ab--phone--vip--rna--cancel--refund">RNA – Cancel + Refund</a>.</p>
+<hr />
+<h3 id="paths--missed-cancellation">Missed cancellation</h3>
+<p>Code: <span class="chip sc">AB-VIP-07</span> · Scenario <span class="chip sc">VIP-MVC</span></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Find the date VIP should have stopped: the confirmed whole-order cancellation or return (earlier tickets, Shopify order timeline, Reign notes).</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Refund <strong>every</strong> VIP charge after that date in full, CZ or SZ, mentioned or not. No offers.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Submit, then confirm with an apology.</td>
+<td><a href="vip-templates.html#vip--ab--vip--missed-cancellation--refund">Missed Cancellation – Refund</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ finishes on the call. <a href="vip-scripts.html#vip--ab--phone--vip--missed-cancellation">Missed Cancellation</a>.</p>
+<hr />
+<h3 id="paths--silent-after-an-offer">Silent after an offer</h3>
+<p>Email only. After any offer: snooze 1 day → <a href="vip-templates.html#vip--ab--vip--follow-up-after-offer">Follow-Up After Offer</a> → snooze 1 day → still nothing: do what they <strong>first</strong> asked.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>They first asked</th>
+<th>Silent after</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Charge inquiry</td>
+<td>SRO</td>
+<td>Close. Nothing changes</td>
+</tr>
+<tr>
+<td>Cancel only</td>
+<td>SRO</td>
+<td>Cancel + refund every CZ charge, and say so (<a href="vip-templates.html#vip--ab--vip--cancel--proactive-cz-refund">Cancel + Proactive CZ Refund</a>)</td>
+</tr>
+<tr>
+<td>Cancel + refund</td>
+<td>SRO or credit offer</td>
+<td>Cancel + refund every CZ charge (<a href="vip-templates.html#vip--ab--vip--cancel--refund-all-cz">Cancel + Refund All CZ</a>)</td>
+</tr>
+<tr>
+<td>Anything</td>
+<td>An SZ offer</td>
+<td>Close. No SZ refund. If they come back, continue from the same step</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="paths--internal-note-examples">Internal note examples</h3>
+<pre><code>CA Customer? Yes
+Concern/s: VIP charges, wants cancel + refund, mentions charges since April
+Action Taken / Path: AB-VIP-03 S5 → AB-VIP-04 S4 (L1·CA·CR·SZ; SRO declined; 65% on 2 SZ offered)
+Checked: RGN (3 CZ $149.97 refunded, 2 SZ $99.98)
+Slack/Reign Link: [#cs-vip-requests thread]
+Status: Snoozed 1 day
+</code></pre>
+<pre><code>CA Customer? No
+Concern/s: VIP charge, threatened chargeback
+Action Taken / Path: AB-VIP-05 S4 (L3·STD·CR·CZ) → cancelled + refunded 4 CZ $199.96
+Checked: RGN (no flags), GRS
+Slack/Reign Link: [#cs-vip-requests thread]
+Status: Closed
+</code></pre></section><section id="scenarios"><h2><span class="n">03</span>VIP Subscription: scenarios (VIP-)</h2><div class="tbl"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Scenario</th>
+<th>Code</th>
+<th>Scenario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#scenarios--vip-mvc-missed-cancellation"><span class="chip sc">VIP-MVC</span></a></td>
+<td>Missed cancellation</td>
+<td><a href="#scenarios--vip-dsp-disputed-or-flagged-charges"><span class="chip sc">VIP-DSP</span></a></td>
+<td>Disputed or flagged charges</td>
+</tr>
+<tr>
+<td><a href="#scenarios--vip-dec-declined-charge"><span class="chip sc">VIP-DEC</span></a></td>
+<td>Declined charge</td>
+<td><a href="#scenarios--vip-rty-several-lines-on-the-bank-statement"><span class="chip sc">VIP-RTY</span></a></td>
+<td>Several lines on the statement</td>
+</tr>
+<tr>
+<td><a href="#scenarios--vip-ptl-tried-to-cancel-in-the-portal"><span class="chip sc">VIP-PTL</span></a></td>
+<td>Tried to cancel in the portal</td>
+<td><a href="#scenarios--vip-trl-still-in-the-free-trial"><span class="chip sc">VIP-TRL</span></a></td>
+<td>Still in the free trial</td>
+</tr>
+<tr>
+<td><a href="#scenarios--vip-2ac-second-account-cant-be-verified"><span class="chip sc">VIP-2AC</span></a></td>
+<td>Second account can't be verified</td>
+<td><a href="#scenarios--vip-3pb-bank-writing-for-the-customer"><span class="chip sc">VIP-3PB</span></a></td>
+<td>Bank writing or calling for the customer</td>
+</tr>
+<tr>
+<td><a href="#scenarios--vip-xbr-wrote-to-the-wrong-brand"><span class="chip sc">VIP-XBR</span></a></td>
+<td>Wrote to or called the wrong brand</td>
+<td><a href="#scenarios--vip-acc-email-or-card-change"><span class="chip sc">VIP-ACC</span></a></td>
+<td>Email or card change</td>
+</tr>
+<tr>
+<td><a href="#scenarios--vip-sc-store-credit-and-items"><span class="chip sc">VIP-SC</span></a></td>
+<td>Store credit and items</td>
+<td><a href="#scenarios--vip-fam-account-not-found"><span class="chip sc">VIP-FAM</span></a></td>
+<td>Account not found</td>
+</tr>
+<tr>
+<td><a href="#scenarios--vip-prf-demands-proof-of-consent"><span class="chip sc">VIP-PRF</span></a></td>
+<td>Demands proof of consent</td>
+<td><a href="#scenarios--vip-hst-how-far-back-has-this-gone"><span class="chip sc">VIP-HST</span></a></td>
+<td>"How far back has this gone?"</td>
+</tr>
+<tr>
+<td><a href="#scenarios--vip-int-asks-for-interest"><span class="chip sc">VIP-INT</span></a></td>
+<td>Asks for interest</td>
+<td><a href="#scenarios--vip-phn-already-handled-on-another-channel"><span class="chip sc">VIP-PHN</span></a></td>
+<td>Already handled on another channel</td>
+</tr>
+<tr>
+<td><a href="#scenarios--vip-rev-review-after-a-closed-ticket"><span class="chip sc">VIP-REV</span></a></td>
+<td>Review after a closed ticket</td>
+<td><a href="#scenarios--vip-aut-caller-isnt-the-account-holder"><span class="chip sc">VIP-AUT</span></a></td>
+<td>📞 Caller isn't the account holder</td>
+</tr>
+<tr>
+<td><a href="#scenarios--vip-drp-call-drops"><span class="chip sc">VIP-DRP</span></a></td>
+<td>📞 Call drops</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h4 id="scenarios--vip-mvc-missed-cancellation">VIP-MVC: Missed cancellation</h4>
+<ul>
+<li>VIP should have stopped after a confirmed whole-order cancellation or return, and kept charging.</li>
+<li>Find the confirmed date (earlier tickets, Shopify order timeline, Reign notes).</li>
+<li>Refund <strong>every</strong> VIP charge after that date in full: CZ or SZ, mentioned or not. No offers. Path <a href="#paths--missed-cancellation"><span class="chip sc">AB-VIP-07</span></a>.</li>
+<li>To prevent it: every whole-order cancel or return discussion submits the VIP cancellation (brand cancellation and returns pages).</li>
+</ul>
+<h4 id="scenarios--vip-dsp-disputed-or-flagged-charges">VIP-DSP: Disputed or flagged charges</h4>
+<ul>
+<li>We never contest a dispute: fees and our dispute ratio cost more than the refund.</li>
+<li>Flags to look for on each charge: Chargeback, RDR, CDRN, Ethoca, NMI / NMI Webhook (<a href="#reign--check-for-disputes">Reign how-tos</a>).</li>
+<li>Flag <strong>and</strong> Refunded → nothing to refund; tell them the bank is handling it.</li>
+<li>Flag, <strong>not</strong> Refunded → include it in the refund request.</li>
+<li>Flags in Reign but the customer doesn't mention a dispute → <strong>at least L2</strong>.</li>
+<li>The customer mentions or threatens a dispute → <strong>L3</strong> (<a href="#paths--high-risk-l3"><span class="chip sc">AB-VIP-05</span></a>).</li>
+<li>Other undisputed charges they ask about → follow their path. Template: <a href="vip-templates.html#vip--ab--vip--disputed-charge">Disputed Charge</a>.</li>
+</ul>
+<h4 id="scenarios--vip-dec-declined-charge">VIP-DEC: Declined charge</h4>
+<ul>
+<li>A red / declined charge didn't go through. Any pending amount is released by the bank in 3–7 business days.</li>
+<li>VIP still active → cancel right away, no SRO. Already cancelled → just explain (<a href="#reign--read-the-charges-and-the-history">red charge after a cancel</a>).</li>
+<li>Earlier charges they want refunded → follow their level. Template: <a href="vip-templates.html#vip--ab--vip--declined-charge">Declined Charge</a>.</li>
+</ul>
+<h4 id="scenarios--vip-rty-several-lines-on-the-bank-statement">VIP-RTY: Several lines on the bank statement</h4>
+<ul>
+<li>Usually declined retries, not separate charges. Check each in Reign.</li>
+<li>Explain they didn't complete and will be released. Same template as <span class="chip sc">VIP-DEC</span>.</li>
+</ul>
+<h4 id="scenarios--vip-ptl-tried-to-cancel-in-the-portal">VIP-PTL: Tried to cancel in the portal</h4>
+<ul>
+<li>Includes "the code never arrived" and "I cancelled before".</li>
+<li>Cancel <strong>without</strong> an SRO: the portal already showed one.</li>
+<li>Request reason: "Portal – code not sent".</li>
+<li>Refund asked → follow their level, minus the SRO (L1 Standard / DSC still get the credit step). Template: <a href="vip-templates.html#vip--ab--vip--portal-cancel--cancelled">Portal Cancel – Cancelled</a>.</li>
+<li>Already cancelled in the portal and they ask about a product they expected → offer the 3 items per charge first.</li>
+</ul>
+<h4 id="scenarios--vip-trl-still-in-the-free-trial">VIP-TRL: Still in the free trial</h4>
+<ul>
+<li>Not charged yet.</li>
+<li>L1 → VVR + SRO once (<a href="vip-templates.html#vip--ab--vip--free-trial--sro">Free Trial – SRO</a>). Declined, or silent after the follow-up → cancel.</li>
+<li>RNA, L2 or L3 → cancel right away (<a href="vip-templates.html#vip--ab--vip--free-trial--cancelled">Free Trial – Cancelled</a>).</li>
+<li>Confirm no charge will be applied.</li>
+</ul>
+<h4 id="scenarios--vip-2ac-second-account-cant-be-verified">VIP-2AC: Second account can't be verified</h4>
+<ul>
+<li>The customer can't verify a second VIP account.</li>
+<li>Silent cancel: request the cancellation of the second account and don't mention it in the reply.</li>
+<li>L3 → <a href="#paths--high-risk-l3"><span class="chip sc">AB-VIP-05</span></a>.</li>
+</ul>
+<h4 id="scenarios--vip-3pb-bank-writing-for-the-customer">VIP-3PB: Bank writing for the customer</h4>
+<ul>
+<li>Verify first: cardholder name, last 4 digits, charge dates and amounts.</li>
+<li>Everything matches → L3: full refund (<a href="#paths--high-risk-l3"><span class="chip sc">AB-VIP-05</span></a>).</li>
+<li>Doesn't match → ask for the details (<a href="vip-templates.html#vip--ab--vip--bank-request--more-details">Bank Request – More Details</a>); 📞 ask them to email the brand's support address. Still unclear → tag Steve (approval needed).</li>
+</ul>
+<h4 id="scenarios--vip-xbr-wrote-to-the-wrong-brand">VIP-XBR: Wrote to the wrong brand</h4>
+<ul>
+<li>Reply from the membership's brand email; on the phone, help them and record it under the membership's brand.</li>
+<li>A repeat request (they already asked the other brand): act on it without another offer.</li>
+</ul>
+<h4 id="scenarios--vip-acc-email-or-card-change">VIP-ACC: Email or card change</h4>
+<ul>
+<li>Email typo or no access → email agents update the email in Reign themselves. 📞 Give the brand's support email.</li>
+<li>The card can't be changed. A new order with the new card creates a new Reign account; cancel the old membership. Template: <a href="vip-templates.html#vip--ab--vip--email-updated">Email Updated</a>.</li>
+</ul>
+<h4 id="scenarios--vip-sc-store-credit-and-items">VIP-SC: Store credit and items</h4>
+<ul>
+<li>Store credit and items count as a refund: <strong>never processed in Reign</strong>.</li>
+<li>Note it in the order's #cs-vip-requests thread: amount or items owed, and the date.</li>
+<li>When they choose items, request the shipment in the same thread: the items and the full shipping address. 📞 The phone agent can place the item order for them on the call.</li>
+<li>When they come back, find the note before offering anything.</li>
+</ul>
+<h4 id="scenarios--vip-fam-account-not-found">VIP-FAM: Account not found</h4>
+<ul>
+<li>Check the Reign filters first (<a href="#reign--before-you-start-set-the-filters">how-tos</a>).</li>
+<li>Ask, neutrally, whether a family member may have ordered with their card. Don't suggest they placed the order themselves. Template: <a href="vip-templates.html#vip--ab--vip--account-not-found">Account Not Found</a>.</li>
+</ul>
+<h4 id="scenarios--vip-prf-demands-proof-of-consent">VIP-PRF: Demands proof of consent</h4>
+<ul>
+<li>At least L2. Don't argue.</li>
+<li>One line on how VIP was added, then focus on the cancellation and refund for their path, with the amount. Template: <a href="vip-templates.html#vip--ab--vip--proof-of-consent">Proof of Consent</a>.</li>
+<li>📞 Wants it in writing → <a href="vip-scripts.html#vip--ab--phone--vip--wants-it-in-writing">Wants It in Writing</a>.</li>
+</ul>
+<h4 id="scenarios--vip-hst-how-far-back-has-this-gone">VIP-HST: "How far back has this gone?"</h4>
+<ul>
+<li>Tell them when the charges started.</li>
+<li>By asking, they've mentioned the older charges: CZ follows their path, SZ gets the <a href="#paths--older-charges-sz-ladder">SZ ladder</a>.</li>
+</ul>
+<h4 id="scenarios--vip-int-asks-for-interest">VIP-INT: Asks for interest</h4>
+<ul>
+<li>We can't pay interest. Decline politely and confirm the full refund. <a href="vip-templates.html#vip--ab--vip--interest-request">Interest Request</a>.</li>
+</ul>
+<h4 id="scenarios--vip-phn-already-handled-on-another-channel">VIP-PHN: Already handled on another channel</h4>
+<ul>
+<li>The phone team (or another agent) already cancelled: check the Shopify order timeline, Reign notes and #cs-vip-requests.</li>
+<li>Cancelled with no refund note, and a refund was asked → follow their path from the refund step.</li>
+<li>Still log it in the order's #cs-vip-requests thread (GR-5).</li>
+</ul>
+<h4 id="scenarios--vip-rev-review-after-a-closed-ticket">VIP-REV: Review after a closed ticket</h4>
+<ul>
+<li>A review posted after a closed cancel-only ticket → no further action.</li>
+<li>A review threat inside an open ticket is still L3.</li>
+</ul>
+<h4 id="scenarios--vip-aut-caller-isnt-the-account-holder">VIP-AUT: Caller isn't the account holder</h4>
+<ul>
+<li>📞 A spouse or family member can cancel if they give the account holder's full name and the order number or email.</li>
+<li>Refunds always go back to the original card.</li>
+<li>Can't verify → the account holder calls back or emails the brand's support address. <a href="vip-scripts.html#vip--ab--phone--vip--caller-not-account-holder">Caller Not Account Holder</a>.</li>
+</ul>
+<h4 id="scenarios--vip-drp-call-drops">VIP-DRP: Call drops</h4>
+<ul>
+<li>📞 An outcome already agreed → submit it and record it exactly as agreed.</li>
+<li>Nothing agreed → nothing to submit. Call back once if you have the number.</li>
+</ul></section><section id="reign"><h2><span class="n">04</span>VIP Subscription: Reign how-tos</h2><p><strong>Who does what in Reign:</strong> email agents are <strong>view-only</strong> (except updating the customer's email) and submit every action in #cs-vip-requests. Phone agents: ⏳ pending; until decided, request through #cs-vip-requests like email. The cancel, refund and rate steps below are for whoever processes.</p>
+<h3 id="reign--before-you-start-set-the-filters">Before you start: set the filters</h3>
+<ol>
+<li>Upper left: <strong>Filters</strong> → select <strong>All Clients</strong> and <strong>All Stores</strong>.</li>
+<li>Upper right: set the date range wide enough to include the customer's first order.</li>
+<li>One store or a short date range can make the customer look like they don't exist.</li>
+</ol>
+<h3 id="reign--find-the-customer">Find the customer</h3>
+<p><strong>Top search bar:</strong> name, email or <strong>Reign</strong> order #. It does not work with the Shopify order #. Click the matching result under Orders or Customers.</p>
+<p><strong>All Orders search bar</strong> (works with the Shopify order #):</p>
+<ol>
+<li>Click the All Orders search bar in the middle of the page and type <code>/</code>.</li>
+<li>Choose the search type (e.g. Email or Shopify order #) and type the details.</li>
+<li>Click <strong>Apply filter</strong>, then any Order # in the table. The profile opens.</li>
+<li>Copy the profile link from the address bar for the note's <strong>Slack/Reign Link</strong>.</li>
+</ol>
+<h3 id="reign--read-the-charges-and-the-history">Read the charges and the history</h3>
+<ul>
+<li><strong>Order History</strong> lists every charge. For each VIP charge: date, amount, store. Count the days back from today: CZ (0–120) or SZ (121+).</li>
+<li><strong>Red / declined entries</strong> didn't go through:<ul>
+<li>VIP active, charge declined: the bank declined it; a pending amount is released in 3–7 business days.</li>
+<li>VIP cancelled, red charge after it: the next charge was already scheduled, turned red and never completed. To the customer it can look like we tried again.</li>
+</ul>
+</li>
+<li><strong>Notes tab:</strong> Action ("Manual" = our team; "Cancellation Form" = the customer used the portal), User (who), Note (reason or system update). An earlier offer, cancel attempt or refund → continue from there; don't repeat it.</li>
+</ul>
+<h3 id="reign--check-for-disputes">Check for disputes</h3>
+<ol>
+<li>In Order History, find the charge by date, amount and store.</li>
+<li><strong>Chargeback</strong> column: a reference labelled CDRN or Ethoca means it was disputed.</li>
+<li><strong>Flags</strong> column: Chargeback, RDR, CDRN, Ethoca, NMI / NMI Webhook, and whether <strong>Refunded</strong> is there too.</li>
+<li>Disputed and Refunded → don't refund again. Disputed, not Refunded → include it in the refund.</li>
+<li>Check each charge on its own. Status can still say "Success" on a disputed or refunded charge. We never contest disputes (<a href="#scenarios--vip-dsp-disputed-or-flagged-charges"><span class="chip sc">VIP-DSP</span></a>).</li>
+</ol>
+<h3 id="reign--cancel-vip-only-no-refund">Cancel VIP only (no refund)</h3>
+<ol>
+<li>In <strong>Subscriptions</strong>, click the VIP subscription. Check the Store and that it says <strong>Active</strong>. Some customers have more than one: pick the right one.</li>
+<li>Under <strong>Actions</strong>, click <strong>Cancel</strong>. Check the subscription ID, then <strong>Confirm</strong>.</li>
+<li>Check the subscription now says <strong>Canceled</strong>. If they have another active subscription, the status by their name may still say Active.</li>
+</ol>
+<h3 id="reign--cancel-vip-and-refund">Cancel VIP and refund</h3>
+<ol>
+<li>In Order History, tick the VIP charge (date, amount, store). In the right panel, under <strong>Money</strong>, click <strong>Refund</strong>.</li>
+<li>Full refund: turn <strong>Refund Full Order</strong> on. Partial (50% or 65%): turn it off and type the amount.</li>
+<li><strong>Refund Notes:</strong> the reason, e.g. "VIP refund – customer unaware – phone".</li>
+<li>Turn <strong>Also cancel the subscription</strong> on → <strong>Next</strong>.</li>
+<li>Review: order, amount, card, notes, Cancel subscription = Yes → <strong>Refund $[amount]</strong>.</li>
+<li>Check <strong>Refund approved</strong> and <strong>Subscription canceled</strong>, then Close. The charge shows Refunded under Flags.</li>
+<li>Several charges: one at a time. Only the first has "Also cancel" on; the rest follow the next how-to.</li>
+</ol>
+<h3 id="reign--refund-when-vip-is-already-cancelled">Refund when VIP is already cancelled</h3>
+<ol>
+<li>Check the subscription says Canceled.</li>
+<li>Tick the charge → <strong>Refund</strong> → full or partial → Refund Notes → <strong>Next</strong> → check → <strong>Refund $[amount]</strong>.</li>
+<li>Check Refund approved and the Refunded flag.</li>
+</ol>
+<h3 id="reign--apply-the-sro-change-the-vip-rate">Apply the SRO (change the VIP rate)</h3>
+<ol>
+<li>Under <strong>Subscriptions</strong>, click the active VIP subscription → <strong>Actions</strong> → <strong>Change Value</strong>.</li>
+<li>Type <strong>17.50</strong> (Mamafique <strong>13.99</strong>). Tick <strong>Set for all future subscriptions</strong> → <strong>Confirm</strong>.</li>
+<li>Check Current Price shows the new rate.</li>
+</ol></section></main>
+<footer class="wrap foot">CS Hub for the CS team. Questions or a page looks wrong? Ask in #cs-general.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>{
+  // Open a template fold when a link or the address bar points at it.
+  const openTarget = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ behavior: 'instant' }); }
+  };
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+
+  // Copy a template's customer text (its quoted block), not the internal notes around it.
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.copy');
+    if (!b) return;
+    const body = b.closest('.body');
+    const q = [...body.querySelectorAll('blockquote')];
+    const text = (q.length ? q : [body]).map(n => n.innerText.trim()).join('\n\n');
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy by hand'; }
+    setTimeout(() => (b.textContent = 'Copy text'), 1600);
+  });
+
+  // Find on this page: keep only the sections and folds that match, and open matching folds.
+  const q = document.getElementById('q');
+  if (q) {
+    const count = document.createElement('span');
+    count.className = 'count';
+    q.after(count);
+    const folds = [...document.querySelectorAll('details.fold')];
+    const secs = [...document.querySelectorAll('main section')];
+    q.addEventListener('input', () => {
+      const t = q.value.trim().toLowerCase();
+      let n = 0;
+      folds.forEach(f => {
+        const hit = !t || f.textContent.toLowerCase().includes(t);
+        f.classList.toggle('hide', !hit);
+        if (t && hit) { f.open = true; n++; }
+      });
+      secs.forEach(s => s.classList.toggle('hide', !!t && !s.textContent.toLowerCase().includes(t)));
+      count.textContent = t ? `${secs.filter(s => !s.classList.contains('hide')).length} sections` + (folds.length ? `, ${n} templates` : '') : '';
+    });
+  }
+
+  if (window.mermaid) {
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light'
+      || document.documentElement.dataset.theme === 'dark';
+    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral' });
+    mermaid.run({ querySelector: 'pre.mermaid' }).catch(() => {});
+  }
+}
+</script></body></html>

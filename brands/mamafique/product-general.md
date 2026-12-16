@@ -14,7 +14,7 @@ Short page: most of these are one reply and close. The all-brand rules live in t
 | Account / order details asked by someone else | Verify first. | [Order Verification](../../toolkit/templates/general.md#ab--general--order-verification) | ✅ |
 | Shipping times before ordering | Leggings ship from the US; other items ship from the international warehouse and take longer. | [Shipping Times](../../toolkit/templates/delivery.md#ab--delivery--shipping-times) | ✅ |
 | Unsubscribe | #cs-unsubscribe-me workflow, tell the customer. Nothing in Klaviyo or Shopify. | (universal `AB-UNS-01`) | ✅ |
-| VIP membership charge | VIP playbook. | — | ✅ |
+| VIP membership charge | [VIP playbook](../../vip-subscription/README.md). | — | ✅ |
 
 Follow-up and closing on every ticket: [Follow-Up](../../toolkit/templates/general.md#ab--general--follow-up) after 1 day, then [Unresponsive – Closing Ticket](../../toolkit/templates/general.md#ab--general--unresponsive--closing-ticket).
 

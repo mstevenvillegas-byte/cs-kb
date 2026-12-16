@@ -24,7 +24,7 @@
 | High risk (by level) | **Level 1** social-media review threat → keep handling, offers as normal. **Level 2** vague "I'll post this online" → ask in #cs-general. **Level 3** bank dispute or chargeback (threatened or filed), BBB, regulator, lawyer, false-ad report → full refund, no offers, no approval; request type **ESC/HR**. See [Escalation](../../toolkit/templates/escalation.md). |
 | California | One 35% offer, then honor. Requests go to #cs-ca-orders. |
 | No reply | Snooze 1 day after every offer. One follow-up. Still no reply: **not shipped → honor the cancel**; shipped → close, offer left open. |
-| Whole order cancelled (incl. advised to refuse) | Submit the VIP cancellation (VIP playbook). |
+| Whole order cancelled (incl. advised to refuse) | Submit the VIP cancellation ([VIP playbook](../../vip-subscription/README.md)). |
 | Every request | CS Order Request in #cs-order-requests (CA: #cs-ca-orders): partial refund for an accepted offer, or cancel + refund. |
 
 ---

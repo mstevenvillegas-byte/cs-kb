@@ -28,7 +28,7 @@
 | California | One 35% offer, then honor. Requests go to #cs-ca-orders. |
 | No reply | Snooze 1 day after every offer. One follow-up. Still no reply: **not shipped → honor the cancel**; shipped → close, offer left open. |
 | Never confirm early | Tell the customer "cancelled" only after XinYou confirms. |
-| Whole order cancelled (incl. advised to refuse) | Submit the VIP cancellation (VIP playbook). |
+| Whole order cancelled (incl. advised to refuse) | Submit the VIP cancellation ([VIP playbook](../../vip-subscription/README.md)). |
 
 ---
 

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>VIP Path Finder</title>
+<meta name="claude:search" content="CS Hub VIP Path Finder: pick email or phone, level, type, request and charges; shows the steps, path code and the template or script for each step.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"><style>
+/* Palette and type from the VIP playbook pages. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --sunk:#eef0f4; --line:#dde1e8; --fg:#18202c; --muted:#5b6577;
+  --accent:#1f5f8b; --accent-soft:#e4eef6;
+  --l1:#8a6a00; --l1-bg:#fff4cc; --l1-edge:#e0b400;
+  --l2:#a64f00; --l2-bg:#ffe6cf; --l2-edge:#e57a14;
+  --l3:#a3221b; --l3-bg:#fde0dd; --l3-edge:#d6372e;
+  --cz:#b0261d; --cz-bg:#fbdedb;
+  --sz:#1f6b43; --sz-bg:#d9f0e2;
+  --ty:#7a5230; --ty-bg:#f1e4d3;
+  --sc:#5b3fa8; --sc-bg:#ece6fb;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-code:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header.top .wrap{padding-block:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.brandmark{font-weight:700;font-size:16px;margin-right:auto}
+nav.sections{display:flex;flex-wrap:wrap;gap:2px;counter-reset:n}
+nav.sections a{counter-increment:n;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.sections a::before{content:counter(n) " ";font-family:var(--f-code);font-size:11px;opacity:.7}
+nav.sections a:hover,nav.sections a:focus-visible{background:var(--sunk);color:var(--fg);outline:none}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+h2{font-size:22px;display:flex;align-items:baseline;gap:10px}
+h2 .n{font-family:var(--f-code);font-size:13px;color:var(--muted);font-weight:600}
+h3{font-size:15px;font-weight:600}
+section{padding-top:44px;scroll-margin-top:80px}
+.lede{color:var(--muted);max-width:66ch;margin:6px 0 18px}
+p{margin:0}
+code{font-family:var(--f-code);font-size:12.5px;font-weight:600;background:var(--sunk);padding:1px 5px;border-radius:4px}
+.chip{display:inline-block;font-family:var(--f-code);font-size:12px;font-weight:600;line-height:1.6;padding:0 7px;border-radius:5px;background:var(--sunk);color:var(--fg);white-space:nowrap;vertical-align:baseline}
+.l1{--cb:var(--l1-bg);--cf:var(--l1)} .l2{--cb:var(--l2-bg);--cf:var(--l2)} .l3{--cb:var(--l3-bg);--cf:var(--l3)}
+.cz{--cb:var(--cz-bg);--cf:var(--cz)} .sz{--cb:var(--sz-bg);--cf:var(--sz)}
+.ty{--cb:var(--ty-bg);--cf:var(--ty)} .sc{--cb:var(--sc-bg);--cf:var(--sc)} .acc{--cb:var(--accent-soft);--cf:var(--accent)}
+.chip.l1,.chip.l2,.chip.l3,.chip.cz,.chip.sz,.chip.ty,.chip.sc,.chip.acc{background:var(--cb);color:var(--cf)}
+.chip.mix{background:linear-gradient(90deg,var(--cz-bg) 50%,var(--sz-bg) 50%);color:var(--fg)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 13px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--sunk);font-weight:600}
+a{color:var(--accent)}
+.brandmark{text-decoration:none;color:var(--fg)}
+nav.pages{display:flex;flex-wrap:wrap;gap:2px}
+nav.pages a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.pages a[aria-current]{background:var(--accent-soft);color:var(--accent)}
+nav.pages a:hover{background:var(--sunk);color:var(--fg)}
+header.top .wrap.sub{padding-block:0 8px;border-top:1px solid var(--line)}
+header.top .wrap.sub nav.sections{flex-wrap:nowrap;overflow-x:auto;padding-top:6px}
+nav.sections a{white-space:nowrap}
+main section{padding-top:40px}
+main h1{font-size:34px;margin-top:28px}
+main h3{font-size:18px;margin:26px 0 8px}
+main h4{font-size:15.5px;margin:20px 0 6px}
+main h5,main h6{font-size:14.5px;margin:16px 0 6px}
+main p{margin:8px 0}
+main ul,main ol{padding-left:22px;margin:8px 0}
+main li+li{margin-top:3px}
+.src{font-size:12.5px;color:var(--muted)}
+blockquote{margin:12px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:6px 16px}
+pre{overflow-x:auto;background:var(--sunk);border-radius:8px;padding:12px 14px;font-size:13px}
+pre code{background:none;padding:0;font-weight:500}
+pre.mermaid{background:var(--surface);border:1px solid var(--line)}
+.ext{border-bottom:1px dotted var(--muted)}
+.find{padding-top:18px}
+.find input{font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:min(100%,420px)}
+.find input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.find .count{font-size:13px;color:var(--muted);margin-left:10px}
+mark{background:var(--l1-bg);color:var(--fg);border-radius:3px}
+details.fold{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+details.fold summary{cursor:pointer;padding:11px 16px;font-weight:600;font-size:14.5px;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::before{content:"+";font-family:var(--f-code);color:var(--muted);width:12px;flex:none}
+details.fold[open] summary::before{content:"–"}
+details.fold summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+details.fold .body{padding:0 16px 14px 38px}
+details.fold .meta{font-size:13px;color:var(--muted)}
+details.fold blockquote{background:var(--sunk);border:0;border-radius:8px}
+.btn{font:inherit;font-size:13px;font-weight:500;padding:7px 12px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;min-height:36px}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:18px}
+.card{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent)}
+.card span{font-size:13px;color:var(--muted)}
+.foot{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;margin-top:40px}
+.hide{display:none!important}
+@media (max-width:700px){main h1{font-size:28px}}
+[id]{scroll-margin-top:120px}
+
+.lvl{display:inline-block;font-weight:700;padding:1px 8px;border-radius:6px;background:var(--cb);color:var(--cf)}
+.lcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.lcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lcard .lh{background:var(--cb);border-bottom:3px solid var(--ce);padding:10px 14px;display:grid}
+.lcard .lh small{font-family:var(--f-code);font-size:11.5px;font-weight:600;color:var(--cf);letter-spacing:.05em}
+.lcard .lh b{font-size:16px}
+.lcard .lb{padding:4px 14px 12px;font-size:13.5px}
+.lcard h6{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 4px}
+.lcard p{margin:0}.lcard ul{margin:0;padding-left:18px}
+.lcard.l1{--ce:var(--l1-edge)}.lcard.l2{--ce:var(--l2-edge)}.lcard.l3{--ce:var(--l3-edge)}
+p.draft{background:var(--l1-bg);border-left:4px solid var(--l1-edge);padding:8px 12px;border-radius:6px}
+.pend{background:var(--l2-bg);box-shadow:inset 4px 0 0 var(--l2-edge);border-radius:4px;padding-left:10px!important}
+td.pend{padding-left:13px!important}
+.drafts p{font-size:13.5px;margin:6px 0;line-height:1.7}
+</style></head><body>
+<header class="top"><div class="wrap">
+<a class="brandmark" href="index.html">CS Hub</a>
+<nav class="pages" aria-label="Hub sections"><a href="brands.html">Brands</a><a href="toolkit.html">Toolkit</a><a href="channels.html">Channels &amp; Alerts</a><a href="vip-subscription.html" aria-current=page>VIP Subscription</a></nav>
+</div><div class="wrap sub"><nav class="pages" aria-label="In this group"><a href="vip-finder.html" aria-current=page>Path Finder</a><a href="vip.html">Playbook</a><a href="vip-templates.html">Email templates</a><a href="vip-scripts.html">Phone scripts</a></nav></div></header>
+<main class="wrap"><section id="finder"><h1>VIP Path Finder</h1><p class="lede">Pick the channel and four answers. You get the steps in order, with the template or script for each. Special case (dispute, free trial, missed cancellation)? Check the <a href="vip.html#scenarios">scenarios</a> first.</p><div class="panel"><div class="q" id="q-ch"><h3>Channel</h3><div class="opts" data-q="ch"></div></div><div class="q" id="q-level"><h3>1. Level</h3><div class="opts" data-q="level"></div><div class=hint id=h-level></div></div><div class="q" id="q-type"><h3>2. Customer type</h3><div class="opts" data-q="type"></div><div class=hint id=h-type></div></div><div class="q" id="q-req"><h3>3. Asking for</h3><div class="opts" data-q="req"></div></div><div class="q" id="q-old"><h3>4. Older charges (121+ days)?</h3><div class="opts" data-q="old"></div></div></div><div id="result" aria-live="polite"></div></section><style>
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 16px;margin-top:18px}
+.q{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0}
+.q .hint{grid-column:2;font-size:12.5px;color:var(--muted)}
+@media (max-width:700px){.q{grid-template-columns:1fr}.q .hint{grid-column:1}}
+.opts{display:inline-flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;width:max-content;max-width:100%}
+.opts button{font:inherit;font-size:13.5px;padding:8px 14px;border:0;border-right:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;min-height:38px}
+.opts button:last-child{border-right:0}
+.opts button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:600}
+.opts button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#result{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-top:16px;overflow:hidden}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;padding:12px 18px;background:var(--sunk);border-top:5px solid var(--accent)}
+.rhead.l1{border-top-color:var(--l1-edge);background:var(--l1-bg)} .rhead.l2{border-top-color:var(--l2-edge);background:var(--l2-bg)} .rhead.l3{border-top-color:var(--l3-edge);background:var(--l3-bg)}
+.rhead .code{display:flex;gap:6px;align-items:center}
+.rhead .code .chip{font-size:14px;padding:2px 9px}
+.rhead .dot{color:var(--muted)}
+.rhead .pl{font-size:13.5px;font-weight:600}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 18px 4px;font-size:12.5px}
+.flow span{background:var(--sunk);border-radius:20px;padding:3px 10px;font-weight:600}
+.flow i{color:var(--muted);font-style:normal}
+#result .note{margin:8px 18px}
+.note{border-radius:8px;padding:8px 12px;font-size:13.5px;background:var(--accent-soft);color:var(--fg)}
+.note.l3{background:var(--l3-bg);color:var(--l3);font-weight:600} .note.l2{background:var(--l2-bg);color:var(--l2);font-weight:600}
+.steps{list-style:none;counter-reset:s;padding:6px 18px 0;margin:6px 0 0}
+.steps>li{counter-increment:s;position:relative;padding:0 0 18px 40px;border-left:2px solid var(--line);margin-left:13px;padding-left:28px}
+.steps>li:last-child{border-left-color:transparent}
+.steps>li::before{content:counter(s);position:absolute;left:-14px;top:-2px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font:600 12.5px/26px var(--f-code);text-align:center}
+.st{font-weight:600;font-size:15px}
+.sd{color:var(--muted);font-size:13.5px;margin-top:2px;max-width:70ch}
+.uses{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+a.use{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--accent);color:var(--accent);border-radius:7px;padding:4px 10px;background:var(--surface)}
+a.use:hover{background:var(--accent-soft)}
+.br{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:5px}
+.br li{display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:baseline;font-size:13.5px;padding:5px 10px;border-radius:6px;border-left:3px solid var(--line);background:var(--sunk)}
+.br li.yes{border-left-color:var(--sz)} .br li.no{border-left-color:var(--cz)} .br li.wait{border-left-color:var(--l1-edge)}
+.br li span{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+@media (max-width:700px){.br li{grid-template-columns:1fr}}
+.end{border-top:1px solid var(--line);padding:12px 18px;font-size:13.5px;color:var(--muted);background:var(--sunk)}
+</style><script>
+(() => {
+const L = {"T": {"Explain Charge \u2013 SRO": "vip-templates.html#vip--ab--vip--explain-charge--sro", "Upset \u2013 Acknowledge": "vip-templates.html#vip--ab--vip--upset--acknowledge", "Already Discounted \u2013 Explain": "vip-templates.html#vip--ab--vip--already-discounted--explain", "SRO Accepted": "vip-templates.html#vip--ab--vip--sro-accepted", "Cancel Only \u2013 Confirmed": "vip-templates.html#vip--ab--vip--cancel-only--confirmed", "Cancel + Proactive CZ Refund": "vip-templates.html#vip--ab--vip--cancel--proactive-cz-refund", "Cancelled \u2013 Store Credit Offer": "vip-templates.html#vip--ab--vip--cancelled--store-credit-offer", "Store Credit Accepted": "vip-templates.html#vip--ab--vip--store-credit-accepted", "Cancel + Refund All CZ": "vip-templates.html#vip--ab--vip--cancel--refund-all-cz", "Older Charges \u2013 Ask Since When": "vip-templates.html#vip--ab--vip--older-charges--ask-since-when", "Older Charges \u2013 50% or Credit": "vip-templates.html#vip--ab--vip--older-charges--50-or-credit", "Older Charges \u2013 65% Supervisor": "vip-templates.html#vip--ab--vip--older-charges--65-supervisor", "Older Charges \u2013 Full Refund": "vip-templates.html#vip--ab--vip--older-charges--full-refund", "High-Risk \u2013 Full Refund": "vip-templates.html#vip--ab--vip--high-risk--full-refund", "Pregnancy Loss \u2013 Cancel + Full Refund": "vip-templates.html#vip--ab--vip--pregnancy-loss--cancel--full-refund", "RNA \u2013 Cancel + Refund": "vip-templates.html#vip--ab--vip--rna--cancel--refund", "Follow-Up After Offer": "vip-templates.html#vip--ab--vip--follow-up-after-offer", "Missed Cancellation \u2013 Refund": "vip-templates.html#vip--ab--vip--missed-cancellation--refund"}, "S": {"Explain Charge": "vip-scripts.html#vip--ab--phone--vip--explain-charge", "Upset \u2013 Acknowledge": "vip-scripts.html#vip--ab--phone--vip--upset--acknowledge", "Already Discounted": "vip-scripts.html#vip--ab--phone--vip--already-discounted", "SRO Offer": "vip-scripts.html#vip--ab--phone--vip--sro-offer", "SRO Accepted": "vip-scripts.html#vip--ab--phone--vip--sro-accepted", "Cancel Only": "vip-scripts.html#vip--ab--phone--vip--cancel-only", "Credit Offer": "vip-scripts.html#vip--ab--phone--vip--credit-offer", "Credit Accepted": "vip-scripts.html#vip--ab--phone--vip--credit-accepted", "Refund All CZ": "vip-scripts.html#vip--ab--phone--vip--refund-all-cz", "Older Charges \u2013 Ask Since When": "vip-scripts.html#vip--ab--phone--vip--older-charges--ask-since-when", "Older Charges \u2013 50% or Credit": "vip-scripts.html#vip--ab--phone--vip--older-charges--50-or-credit", "Older Charges \u2013 65%": "vip-scripts.html#vip--ab--phone--vip--older-charges--65", "Full Refund": "vip-scripts.html#vip--ab--phone--vip--full-refund", "Supervisor Hold": "vip-scripts.html#vip--ab--phone--vip--supervisor-hold", "RNA \u2013 Cancel + Refund": "vip-scripts.html#vip--ab--phone--vip--rna--cancel--refund", "Confirm Before Ending": "vip-scripts.html#vip--ab--phone--vip--confirm-before-ending", "Not on My Order": "vip-scripts.html#vip--ab--phone--vip--not-on-my-order"}, "P": {"01": "vip.html#paths--charge-inquiry", "02": "vip.html#paths--cancel-only", "03": "vip.html#paths--cancel--refund", "04": "vip.html#paths--older-charges-sz-ladder", "05": "vip.html#paths--high-risk-l3", "06": "vip.html#paths--retention-not-appropriate", "07": "vip.html#paths--missed-cancellation", "silent": "vip.html#paths--silent-after-an-offer"}, "C": {"PTL": "vip.html#scenarios--vip-ptl-tried-to-cancel-in-the-portal", "TRL": "vip.html#scenarios--vip-trl-still-in-the-free-trial", "DSP": "vip.html#scenarios--vip-dsp-disputed-or-flagged-charges", "3PB": "vip.html#scenarios--vip-3pb-bank-writing-for-the-customer", "SC": "vip.html#scenarios--vip-sc-store-credit-and-items", "MVC": "vip.html#scenarios--vip-mvc-missed-cancellation"}};
+const Q = {
+  ch: [['E', '✉️ Email'], ['P', '📞 Phone']],
+  level: [['L1', 'L1 · Calm'], ['L2', 'L2 · Upset'], ['L3', 'L3 · High-Risk']],
+  type: [['STD', 'Standard'], ['CA', 'California'], ['GG', 'Gift-Giver (MA)'], ['RNA', 'Not appropriate'], ['DSC', 'Discounted']],
+  req: [['CI', 'Just asking'], ['CO', 'Cancel only'], ['CR', 'Cancel + refund']],
+  old: [['CZ', 'No'], ['SZ', 'Yes, clear which'], ['UNC', 'Yes, unclear']]
+};
+const HINT = {
+  L1: '"What is this charge?" · "Is this a scam?" Polite or neutral.',
+  L2: 'All caps, "!!!", swearing, demands proof, still pushing after an offer, dispute flags in Reign. Not sure → L2.',
+  L3: 'Bank, dispute, chargeback, BBB, AG, lawyer, reviews or social media, a bank writing for them, or pregnancy loss.',
+  STD: 'None of the others. Includes one-time buyers.',
+  CA: 'Shipping or billing address in California.',
+  GG: 'Mamafique only: bought it for someone else.',
+  RNA: 'Order cancelled or returned, product issue, medical, bereavement, family emergency.',
+  DSC: 'Already pays $17.50 (Mamafique $13.99).'
+};
+const KEY = 'vipFinder2';
+let S = { ch: 'E', level: 'L1', type: 'STD', req: 'CR', old: 'CZ' };
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) S = Object.assign(S, s); } catch (e) {}
+const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+const chip = (t, c = '') => `<span class="chip ${c}">${t}</span>`;
+const a = (href, t) => `<a href="${href}">${esc(t)}</a>`;
+const btn = (href, t, ic) => `<a class="use" href="${href}">${ic} ${esc(t)}</a>`;
+
+function compute() {
+  const { ch, level, type, req, old } = S;
+  const E = ch === 'E';
+  const tp = (e, p) => E ? (e ? btn(L.T[e], e, '✉️') : '') : (p ? btn(L.S[p], p, '📞') : '');
+  const ca = type === 'CA' || type === 'GG';
+  const out = { paths: [], notes: [], steps: [], end: '' };
+  const add = (tag, title, detail, use, br) => out.steps.push({ tag, title, detail, use, br: (br || []).filter(Boolean) });
+  const submit = () => add('Submit', E ? 'Submit in #cs-vip-requests, then reply' : 'Submit in #cs-vip-requests while they are on the line',
+    'Search the order # first. One thread per order. Tag @processor.' + (E ? '' : ' (Phone processing is still pending; request it like email for now.)'));
+  const check = extra => add('Reign', 'Check Reign', 'Each VIP charge: date, zone (CZ 0–120 days · SZ 121+), flags, Notes tab.' + (extra ? ' ' + extra : ''));
+  const callEnd = 'Confirm before ending, then add a comment on the Shopify order timeline.';
+
+  if (level === 'L3') {
+    out.paths.push('05');
+    out.notes.push(['l3', 'No offers, no approval. Never push back.']);
+    check(`Bank writing for them → ${a(L.C['3PB'], 'VIP-3PB')} first.`);
+    if (!E) add('Hold', 'Asked for a supervisor? Short hold, no transfer', '', tp(null, 'Supervisor Hold'));
+    add('Refund', 'Cancel and refund ' + (old === 'UNC' ? 'every VIP charge' : old === 'SZ' ? 'all CZ + the older charges they named' : 'all CZ charges'),
+      old === 'UNC' ? 'Older charges unclear, so refund all of them, any age.' : 'In full, mentioned or not. Flagged and already Refunded → skip.',
+      tp('High-Risk – Full Refund', 'Full Refund'),
+      [['info', 'Pregnancy loss', E ? btn(L.T['Pregnancy Loss – Cancel + Full Refund'], 'Pregnancy Loss – Cancel + Full Refund', '✉️') : btn(L.S['RNA – Cancel + Refund'], 'RNA – Cancel + Refund', '📞')]]);
+    submit();
+    out.end = (E ? 'One reply with everything, then close.' : callEnd) + ' Still threatening after the refund → tag Steve.';
+    return out;
+  }
+
+  if (type === 'RNA') {
+    out.paths.push('06');
+    out.notes.push(['na', 'Retention not appropriate: no offers at all. Be kind.']);
+    check(`VIP should have stopped with a cancelled or returned order → ${a(L.P['07'], 'Missed cancellation')}.`);
+    if (old === 'UNC') add('Ask', 'Ask which older charges they mean', '', tp('Older Charges – Ask Since When', 'Older Charges – Ask Since When'));
+    add('Refund', 'Cancel and refund ' + (old === 'CZ' ? 'all CZ charges' : 'all CZ + the older charges they named'),
+      'In full.' + (req === 'CI' ? ' Just asking? Explain kindly and ask if they want it cancelled first.' : ''), tp('RNA – Cancel + Refund', 'RNA – Cancel + Refund'));
+    submit();
+    out.end = E ? 'Close the ticket.' : callEnd;
+    return out;
+  }
+
+  out.paths.push({ CI: '01', CO: '02', CR: '03' }[req]);
+  if (req === 'CR' && old !== 'CZ') out.paths.push('04');
+  check(`Tried the portal → no SRO (${a(L.C.PTL, 'VIP-PTL')}) · free trial → ${a(L.C.TRL, 'VIP-TRL')} · flags → ${a(L.C.DSP, 'VIP-DSP')}.`);
+
+  const refundCZ = (why) => add('Refund CZ', 'Cancel and refund all CZ charges', why + ' Name the months, number of charges and total. Don’t mention older charges they didn’t raise.',
+    req === 'CO' ? tp('Cancel + Proactive CZ Refund', 'Refund All CZ') : tp('Cancel + Refund All CZ', 'Refund All CZ'),
+    [req === 'CO' && ['info', 'No CZ charges', 'Cancel only: ' + (E ? btn(L.T['Cancel Only – Confirmed'], 'Cancel Only – Confirmed', '✉️') : btn(L.S['Cancel Only'], 'Cancel Only', '📞'))]]);
+
+  if (type === 'GG' && req === 'CO') {
+    out.notes.push(['na', 'Gift-Giver, cancel only: no offer.']);
+    refundCZ('Straight away, mentioned or not.');
+    submit();
+    out.end = E ? 'Close the ticket.' : callEnd;
+    return out;
+  }
+
+  const sro = level === 'L1' && type !== 'DSC';
+  if (ca) out.notes.push(['na', (type === 'CA' ? 'California' : 'Gift-Giver') + ': no credit step; older charges start at 65%.']);
+  if (type === 'DSC') out.notes.push(['na', 'Already discounted: no SRO, they have the rate.']);
+  if (level === 'L2') out.notes.push(['l2', 'L2: no SRO. Acknowledge, explain, then refund all CZ.']);
+
+  if (level === 'L2') add('Acknowledge', 'Acknowledge their frustration, explain the charge', 'Never argue or mention the checkout page.', tp('Upset – Acknowledge', 'Upset – Acknowledge'));
+  else if (type === 'DSC') add('Explain', 'Explain the charge and their discounted rate', '', tp('Already Discounted – Explain', 'Already Discounted'));
+  if (sro) add('SRO', 'Explain the charge (VVR) and offer the SRO once', '65% off: $17.50 instead of $49.99 every 28 days (Mamafique $13.99 instead of $39.99).',
+    E ? tp('Explain Charge – SRO') : tp(null, 'Explain Charge') + tp(null, 'SRO Offer'),
+    [['yes', 'Accepts', 'Submit the rate change · ' + tp('SRO Accepted', 'SRO Accepted')],
+     ['no', 'Declines', 'Next step. Never repeat the offer.'],
+     E && ['wait', 'Silent', 'Snooze 1 day → ' + btn(L.T['Follow-Up After Offer'], 'Follow-Up After Offer', '✉️') + ' → snooze 1 day → ' + a(L.P.silent, 'do what they first asked')]]);
+
+  if (req === 'CI') {
+    add('Close', 'No cancel asked → membership stays', 'Asks to cancel or for a refund later → change “Asking for” above. No second SRO.');
+    out.end = E ? 'Close the ticket.' : 'Confirm before ending.';
+    return out;
+  }
+  if (req === 'CO') {
+    refundCZ(sro ? 'SRO declined (or silent): cancel only gets the CZ refund too, mentioned or not.' : 'Mentioned or not, even on cancel only.');
+    submit();
+    out.end = E ? 'Close the ticket.' : callEnd;
+    return out;
+  }
+
+  const credit = level === 'L1' && (type === 'STD' || type === 'DSC');
+  if (credit) add('Credit', 'Cancel, then offer store credit or 3 items per CZ charge', 'Instead of the refund. Same reply as the cancellation.',
+    tp('Cancelled – Store Credit Offer', 'Credit Offer'),
+    [['yes', 'Accepts', 'Note it in the order’s thread (' + a(L.C.SC, 'VIP-SC') + ') · ' + tp('Store Credit Accepted', 'Credit Accepted') + ' No refund.'],
+     ['no', 'Declines', 'Next step.'],
+     E ? ['wait', 'Silent', 'After the follow-up: next step.'] : ['wait', 'Pushes back', 'Go straight to the refund.']]);
+  refundCZ(credit ? 'Credit declined.' : sro ? 'SRO declined.' : 'Straight away.');
+  if (old !== 'CZ') {
+    if (old === 'UNC') add('Ask', 'Ask which older charges they mean', '“Since when have you been seeing these charges?”', tp('Older Charges – Ask Since When', 'Older Charges – Ask Since When'));
+    if (ca) add('65%', 'Older charges: one offer at 65%', 'Same reply as the CZ refund. Supervisor wording is allowed.', tp('Older Charges – 65% Supervisor', 'Older Charges – 65%'),
+      [['yes', 'Accepts', 'Submit it.'], ['no', 'Declines', 'Full refund of those charges · ' + tp('Older Charges – Full Refund', 'Full Refund')], E && ['wait', 'Silent', 'Close. No refund on older charges.']]);
+    else {
+      add('50%', 'Older charges ①: 50% refund, or credit / 3 items per charge', 'Same reply as the CZ refund.', tp('Older Charges – 50% or Credit', 'Older Charges – 50% or Credit'),
+        [['yes', 'Accepts', 'Submit it (credit or items: ' + a(L.C.SC, 'VIP-SC') + ').'], ['no', 'Declines or upset', 'Step ②.'],
+         E ? ['wait', 'Silent', 'Close. No refund on older charges.'] : ['wait', 'Pushes back', 'You may go straight to step ③.']]);
+      add('65%', 'Older charges ②: 65% refund', 'Supervisor wording is allowed (approved in advance).', tp('Older Charges – 65% Supervisor', 'Older Charges – 65%'));
+      add('Full', 'Older charges ③: still insists → full refund', '', tp('Older Charges – Full Refund', 'Full Refund'));
+    }
+  }
+  submit();
+  out.end = (E ? 'Snooze 1 day after each offer, one follow-up, then do what they first asked.' : callEnd) + ' L3 trigger at any point → switch to L3.';
+  return out;
+}
+
+function render() {
+  document.querySelectorAll('.opts button').forEach(b => b.setAttribute('aria-pressed', S[b.dataset.k] === b.dataset.v));
+  document.getElementById('h-level').textContent = HINT[S.level];
+  document.getElementById('h-type').textContent = HINT[S.type];
+  const showOld = S.req === 'CR' || S.level === 'L3' || S.type === 'RNA';
+  document.getElementById('q-old').classList.toggle('hide', !showOld);
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  const r = compute();
+  const lv = { L1: 'l1', L2: 'l2', L3: 'l3' }[S.level];
+  const segs = [chip(S.level, lv), chip(S.type, 'ty'), chip(S.req, 'acc')];
+  if (showOld) segs.push(chip(S.old, S.old === 'CZ' ? 'cz' : 'sz'));
+  let h = `<div class="rhead ${lv}"><div class="code">${segs.join('<span class="dot">·</span>')}</div>` +
+    `<div class="pl">${r.paths.map(p => a(L.P[p], 'AB-VIP-' + p)).join(' → ')} · ${S.ch === 'E' ? '✉️ Email' : '📞 Phone'}</div></div>`;
+  h += `<div class="flow">${r.steps.map(s => `<span>${s.tag}</span>`).join('<i>→</i>')}</div>`;
+  r.notes.forEach(([c, t]) => h += `<div class="note ${c}">${t}</div>`);
+  const ic = { yes: '✓', no: '✕', wait: '⏳', info: 'ℹ' };
+  h += '<ol class="steps">' + r.steps.map(s => `<li><div class="st">${s.title}</div>` +
+    (s.detail ? `<div class="sd">${s.detail}</div>` : '') + (s.use ? `<div class="uses">${s.use}</div>` : '') +
+    (s.br.length ? '<ul class="br">' + s.br.map(([k, x, y]) => `<li class="${k}"><b>${ic[k]} ${x}</b><span>${y}</span></li>`).join('') + '</ul>' : '') +
+    '</li>').join('') + '</ol>';
+  if (S.ch === 'P') h += `<div class="note na">Every call: ${btn(L.S['Confirm Before Ending'], 'Confirm Before Ending', '📞')} · “No email, not on my order” → ${btn(L.S['Not on My Order'], 'Not on My Order', '📞')}</div>`;
+  h += `<div class="end">${r.end}</div>`;
+  document.getElementById('result').innerHTML = h;
+}
+
+document.querySelectorAll('.opts').forEach(box => {
+  const k = box.dataset.q;
+  box.innerHTML = Q[k].map(([c, l]) => `<button type="button" data-k="${k}" data-v="${c}">${l}</button>`).join('');
+});
+document.querySelectorAll('.opts button').forEach(b => b.addEventListener('click', () => { S[b.dataset.k] = b.dataset.v; render(); }));
+render();
+})();
+</script></main>
+<footer class="wrap foot">CS Hub for the CS team. Questions or a page looks wrong? Ask in #cs-general.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>{
+  // Open a template fold when a link or the address bar points at it.
+  const openTarget = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ behavior: 'instant' }); }
+  };
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+
+  // Copy a template's customer text (its quoted block), not the internal notes around it.
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.copy');
+    if (!b) return;
+    const body = b.closest('.body');
+    const q = [...body.querySelectorAll('blockquote')];
+    const text = (q.length ? q : [body]).map(n => n.innerText.trim()).join('\n\n');
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy by hand'; }
+    setTimeout(() => (b.textContent = 'Copy text'), 1600);
+  });
+
+  // Find on this page: keep only the sections and folds that match, and open matching folds.
+  const q = document.getElementById('q');
+  if (q) {
+    const count = document.createElement('span');
+    count.className = 'count';
+    q.after(count);
+    const folds = [...document.querySelectorAll('details.fold')];
+    const secs = [...document.querySelectorAll('main section')];
+    q.addEventListener('input', () => {
+      const t = q.value.trim().toLowerCase();
+      let n = 0;
+      folds.forEach(f => {
+        const hit = !t || f.textContent.toLowerCase().includes(t);
+        f.classList.toggle('hide', !hit);
+        if (t && hit) { f.open = true; n++; }
+      });
+      secs.forEach(s => s.classList.toggle('hide', !!t && !s.textContent.toLowerCase().includes(t)));
+      count.textContent = t ? `${secs.filter(s => !s.classList.contains('hide')).length} sections` + (folds.length ? `, ${n} templates` : '') : '';
+    });
+  }
+
+  if (window.mermaid) {
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light'
+      || document.documentElement.dataset.theme === 'dark';
+    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral' });
+    mermaid.run({ querySelector: 'pre.mermaid' }).catch(() => {});
+  }
+}
+</script></body></html>

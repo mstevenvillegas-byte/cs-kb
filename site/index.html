@@ -118,14 +118,29 @@ details.fold blockquote{background:var(--sunk);border:0;border-radius:8px}
 .hide{display:none!important}
 @media (max-width:700px){main h1{font-size:28px}}
 [id]{scroll-margin-top:120px}
+
+.lvl{display:inline-block;font-weight:700;padding:1px 8px;border-radius:6px;background:var(--cb);color:var(--cf)}
+.lcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.lcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lcard .lh{background:var(--cb);border-bottom:3px solid var(--ce);padding:10px 14px;display:grid}
+.lcard .lh small{font-family:var(--f-code);font-size:11.5px;font-weight:600;color:var(--cf);letter-spacing:.05em}
+.lcard .lh b{font-size:16px}
+.lcard .lb{padding:4px 14px 12px;font-size:13.5px}
+.lcard h6{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 4px}
+.lcard p{margin:0}.lcard ul{margin:0;padding-left:18px}
+.lcard.l1{--ce:var(--l1-edge)}.lcard.l2{--ce:var(--l2-edge)}.lcard.l3{--ce:var(--l3-edge)}
+p.draft{background:var(--l1-bg);border-left:4px solid var(--l1-edge);padding:8px 12px;border-radius:6px}
+.pend{background:var(--l2-bg);box-shadow:inset 4px 0 0 var(--l2-edge);border-radius:4px;padding-left:10px!important}
+td.pend{padding-left:13px!important}
+.drafts p{font-size:13.5px;margin:6px 0;line-height:1.7}
 </style></head><body>
 <header class="top"><div class="wrap">
 <a class="brandmark" href="index.html">CS Hub</a>
-<nav class="pages" aria-label="Hub sections"><a href="brands.html">Brands</a><a href="toolkit.html">Toolkit</a><a href="channels.html">Channels &amp; Alerts</a></nav>
+<nav class="pages" aria-label="Hub sections"><a href="brands.html">Brands</a><a href="toolkit.html">Toolkit</a><a href="channels.html">Channels &amp; Alerts</a><a href="vip-subscription.html">VIP Subscription</a></nav>
 </div></header>
 <main class="wrap"><section id="start"><h1>CS Hub</h1>
 <p class="lede">Every playbook, template and phone script for our brands, in one place. Start from the brand, pick the topic, follow the path and its steps, then open the linked template.</p>
-<div class="cards"><a class="card" href="brands.html"><b>Brands</b><span>Mamafique · VitalBloo · Senior brands</span></a><a class="card" href="toolkit.html"><b>Toolkit</b><span>Templates · Phone scripts · Codes</span></a><a class="card" href="channels.html"><b>Channels &amp; Alerts</b><span>Order Alerts · Social · Slack &amp; Gorgias</span></a></div></section>
+<div class="cards"><a class="card" href="brands.html"><b>Brands</b><span>Mamafique · VitalBloo · Senior brands</span></a><a class="card" href="toolkit.html"><b>Toolkit</b><span>Templates · Phone scripts · Codes</span></a><a class="card" href="channels.html"><b>Channels &amp; Alerts</b><span>Order Alerts · Social · Slack &amp; Gorgias</span></a><a class="card" href="vip-subscription.html"><b>VIP Subscription</b><span>Path Finder · Playbook · Email templates · Phone scripts</span></a></div></section>
 <section id="rules"><h2><span class="n">01</span>Rules on every brand</h2>
 <p class="lede">The short version. Each brand page and template file has the full rule.</p><div class="tbl"><table>
 <thead>
@@ -214,6 +229,10 @@ details.fold blockquote{background:var(--sunk);border:0;border-radius:8px}
 <tr>
 <td>Internal note</td>
 <td>CA Customer? / Concern/s / Action Taken / Path / Checked / Slack/Reign Link / Status</td>
+</tr>
+<tr>
+<td>VIP Subscription</td>
+<td>Own playbook, same ruling email and phone. SRO once at L1 only (STD, CA, GG); L2 no SRO → declined: cancel and refund all CZ, cancel only too (L1 STD / DSC asking for a refund: credit or 3 items per CZ charge first) → all CZ in full, named. SZ only if mentioned: 50% or credit → 65% → full (CA / GG start at 65%). L3 = threats or pregnancy loss: all CZ + mentioned SZ, no offers. RNA: no offers, full. Requests in #cs-vip-requests</td>
 </tr>
 </tbody>
 </table></div></section></main>

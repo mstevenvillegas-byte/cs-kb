@@ -118,10 +118,25 @@ details.fold blockquote{background:var(--sunk);border:0;border-radius:8px}
 .hide{display:none!important}
 @media (max-width:700px){main h1{font-size:28px}}
 [id]{scroll-margin-top:120px}
+
+.lvl{display:inline-block;font-weight:700;padding:1px 8px;border-radius:6px;background:var(--cb);color:var(--cf)}
+.lcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.lcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lcard .lh{background:var(--cb);border-bottom:3px solid var(--ce);padding:10px 14px;display:grid}
+.lcard .lh small{font-family:var(--f-code);font-size:11.5px;font-weight:600;color:var(--cf);letter-spacing:.05em}
+.lcard .lh b{font-size:16px}
+.lcard .lb{padding:4px 14px 12px;font-size:13.5px}
+.lcard h6{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 4px}
+.lcard p{margin:0}.lcard ul{margin:0;padding-left:18px}
+.lcard.l1{--ce:var(--l1-edge)}.lcard.l2{--ce:var(--l2-edge)}.lcard.l3{--ce:var(--l3-edge)}
+p.draft{background:var(--l1-bg);border-left:4px solid var(--l1-edge);padding:8px 12px;border-radius:6px}
+.pend{background:var(--l2-bg);box-shadow:inset 4px 0 0 var(--l2-edge);border-radius:4px;padding-left:10px!important}
+td.pend{padding-left:13px!important}
+.drafts p{font-size:13.5px;margin:6px 0;line-height:1.7}
 </style></head><body>
 <header class="top"><div class="wrap">
 <a class="brandmark" href="index.html">CS Hub</a>
-<nav class="pages" aria-label="Hub sections"><a href="brands.html" aria-current=page>Brands</a><a href="toolkit.html">Toolkit</a><a href="channels.html">Channels &amp; Alerts</a></nav>
+<nav class="pages" aria-label="Hub sections"><a href="brands.html" aria-current=page>Brands</a><a href="toolkit.html">Toolkit</a><a href="channels.html">Channels &amp; Alerts</a><a href="vip-subscription.html">VIP Subscription</a></nav>
 </div><div class="wrap sub"><nav class="pages" aria-label="In this group"><a href="mamafique.html">Mamafique</a><a href="vitalbloo.html" aria-current=page>VitalBloo</a><a href="xinyou.html">Senior brands</a></nav></div><div class="wrap sub"><nav class="sections" aria-label="Sections"><a href="#overview">VitalBloo (VB) playbook paths</a><a href="#cancellation">Cancellation</a><a href="#change-order">Change order</a><a href="#address">Address</a><a href="#delivery">Delivery</a><a href="#returns">Returns &amp; refunds</a><a href="#wrong-missing">Missing or wrong item</a><a href="#product-issue">Damaged, expired or quality issue (VB-DMG, VB-QLT)</a><a href="#product-general">Product questions &amp; general</a></nav></div></header>
 <main class="wrap"><div class="find"><input type="search" id="q" placeholder="Find on this page (code, template, word)" aria-label="Find on this page"></div><section id="overview"><h2><span class="n">01</span>VitalBloo (VB) playbook paths</h2><p>Each topic page gives the paths an agent follows, step by step. It starts from the <strong>order stage in Deposco</strong> and never assumes Shopify is where the change happens. Customer wording is in the <a href="templates.html#overview">Template Library</a> and the <a href="scripts.html#overview">Scripts Library</a>. These pages link to them and never copy them.</p>
 <h3 id="overview--route-check-first-every-time">Route (check first, every time)</h3>
@@ -336,7 +351,7 @@ details.fold blockquote{background:var(--sunk);border:0;border-radius:8px}
 </tr>
 <tr>
 <td>Whole order cancelled (incl. advised to refuse)</td>
-<td>Submit the VIP cancellation (VIP playbook).</td>
+<td>Submit the VIP cancellation (<a href="vip.html#overview">VIP playbook</a>).</td>
 </tr>
 <tr>
 <td>Every request</td>
@@ -1154,7 +1169,7 @@ Status: Closed
 </tr>
 <tr>
 <td>VIP</td>
-<td>Submit the VIP cancellation on <strong>every</strong> return discussion, whatever the outcome (VIP playbook).</td>
+<td>Submit the VIP cancellation on <strong>every</strong> return discussion, whatever the outcome (<a href="vip.html#overview">VIP playbook</a>).</td>
 </tr>
 <tr>
 <td>Return terms</td>
@@ -1890,7 +1905,7 @@ Status: Closed
 </tr>
 <tr>
 <td>VIP membership charge</td>
-<td>VIP playbook.</td>
+<td><a href="vip.html#overview">VIP playbook</a>.</td>
 <td>—</td>
 <td>✅</td>
 </tr>

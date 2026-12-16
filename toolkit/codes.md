@@ -124,6 +124,11 @@ The full list lives in the Template Library (`knowledge/templates/`). Each templ
 
 Social media (Brandwise): `SOC-CMT-01` comments · `SOC-DM-01` direct messages · `SOC-ESC-01` escalating messages ([social/](../channels/social-media.md)).
 
+VIP Subscription ([vip/](../vip-subscription/README.md)), all brands, email and phone:
+- Paths: `AB-VIP-01` charge inquiry · `AB-VIP-02` cancel only · `AB-VIP-03` cancel + refund (CZ) · `AB-VIP-04` older charges (SZ ladder) · `AB-VIP-05` High-Risk (L3) · `AB-VIP-06` retention not appropriate · `AB-VIP-07` missed cancellation.
+- Path code next to it: Level · Type · Request · Charges, e.g. `L1·CA·CR·SZ` (levels `L1`–`L3`; types `STD` `CA` `GG` `RNA` `DSC`; requests `CI` `CO` `CR`; charges `CZ` `SZ` `UNC`).
+- Scenario cards: `VIP-MVC` `VIP-DSP` `VIP-DEC` `VIP-RTY` `VIP-PTL` `VIP-TRL` `VIP-2AC` `VIP-3PB` `VIP-XBR` `VIP-ACC` `VIP-SC` `VIP-FAM` `VIP-PRF` `VIP-HST` `VIP-INT` `VIP-PHN` `VIP-REV` `VIP-AUT` `VIP-DRP` ([scenarios](../vip-subscription/scenarios.md)).
+
 ---
 
 ## 5. Writing notes with codes

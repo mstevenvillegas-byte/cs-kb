@@ -118,10 +118,25 @@ details.fold blockquote{background:var(--sunk);border:0;border-radius:8px}
 .hide{display:none!important}
 @media (max-width:700px){main h1{font-size:28px}}
 [id]{scroll-margin-top:120px}
+
+.lvl{display:inline-block;font-weight:700;padding:1px 8px;border-radius:6px;background:var(--cb);color:var(--cf)}
+.lcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.lcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lcard .lh{background:var(--cb);border-bottom:3px solid var(--ce);padding:10px 14px;display:grid}
+.lcard .lh small{font-family:var(--f-code);font-size:11.5px;font-weight:600;color:var(--cf);letter-spacing:.05em}
+.lcard .lh b{font-size:16px}
+.lcard .lb{padding:4px 14px 12px;font-size:13.5px}
+.lcard h6{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 4px}
+.lcard p{margin:0}.lcard ul{margin:0;padding-left:18px}
+.lcard.l1{--ce:var(--l1-edge)}.lcard.l2{--ce:var(--l2-edge)}.lcard.l3{--ce:var(--l3-edge)}
+p.draft{background:var(--l1-bg);border-left:4px solid var(--l1-edge);padding:8px 12px;border-radius:6px}
+.pend{background:var(--l2-bg);box-shadow:inset 4px 0 0 var(--l2-edge);border-radius:4px;padding-left:10px!important}
+td.pend{padding-left:13px!important}
+.drafts p{font-size:13.5px;margin:6px 0;line-height:1.7}
 </style></head><body>
 <header class="top"><div class="wrap">
 <a class="brandmark" href="index.html">CS Hub</a>
-<nav class="pages" aria-label="Hub sections"><a href="brands.html">Brands</a><a href="toolkit.html" aria-current=page>Toolkit</a><a href="channels.html">Channels &amp; Alerts</a></nav>
+<nav class="pages" aria-label="Hub sections"><a href="brands.html">Brands</a><a href="toolkit.html" aria-current=page>Toolkit</a><a href="channels.html">Channels &amp; Alerts</a><a href="vip-subscription.html">VIP Subscription</a></nav>
 </div><div class="wrap sub"><nav class="pages" aria-label="In this group"><a href="templates.html">Templates</a><a href="scripts.html">Phone scripts</a><a href="codes.html" aria-current=page>Codes</a></nav></div><div class="wrap sub"><nav class="sections" aria-label="Sections"><a href="#codes">Playbook Codes — Reference (all brands)</a></nav></div></header>
 <main class="wrap"><div class="find"><input type="search" id="q" placeholder="Find on this page (code, template, word)" aria-label="Find on this page"></div><section id="codes"><h2><span class="n">01</span>Playbook Codes — Reference (all brands)</h2><p><strong>Who uses this:</strong> email and phone agents (to write internal notes), the QA agent (to check the path in a note against the playbook), the SOP-writing agent (to name every path it writes), and the future CS AI agent.</p>
 <p><strong>Why:</strong> an agent writes the code of the process they followed and the systems they checked, instead of typing every step. For example: <code>Checked SPY, MA-SH → MA-CXL-01 S3 → cancelled</code>. Anyone can open the playbook, search the code and see exactly what was done.</p>
@@ -438,6 +453,12 @@ details.fold blockquote{background:var(--sunk);border:0;border-radius:8px}
 </tbody>
 </table></div>
 <p>Social media (Brandwise): <code>SOC-CMT-01</code> comments · <code>SOC-DM-01</code> direct messages · <code>SOC-ESC-01</code> escalating messages (<a href="social.html#overview">social/</a>).</p>
+<p>VIP Subscription (<a href="vip.html#overview">vip/</a>), all brands, email and phone:</p>
+<ul>
+<li>Paths: <code>AB-VIP-01</code> charge inquiry · <code>AB-VIP-02</code> cancel only · <code>AB-VIP-03</code> cancel + refund (CZ) · <code>AB-VIP-04</code> older charges (SZ ladder) · <code>AB-VIP-05</code> High-Risk (L3) · <code>AB-VIP-06</code> retention not appropriate · <code>AB-VIP-07</code> missed cancellation.</li>
+<li>Path code next to it: Level · Type · Request · Charges, e.g. <code>L1·CA·CR·SZ</code> (levels <code>L1</code>–<code>L3</code>; types <code>STD</code> <code>CA</code> <code>GG</code> <code>RNA</code> <code>DSC</code>; requests <code>CI</code> <code>CO</code> <code>CR</code>; charges <code>CZ</code> <code>SZ</code> <code>UNC</code>).</li>
+<li>Scenario cards: <code>VIP-MVC</code> <code>VIP-DSP</code> <code>VIP-DEC</code> <code>VIP-RTY</code> <code>VIP-PTL</code> <code>VIP-TRL</code> <code>VIP-2AC</code> <code>VIP-3PB</code> <code>VIP-XBR</code> <code>VIP-ACC</code> <code>VIP-SC</code> <code>VIP-FAM</code> <code>VIP-PRF</code> <code>VIP-HST</code> <code>VIP-INT</code> <code>VIP-PHN</code> <code>VIP-REV</code> <code>VIP-AUT</code> <code>VIP-DRP</code> (<a href="vip.html#scenarios">scenarios</a>).</li>
+</ul>
 <hr />
 <h3 id="codes--5-writing-notes-with-codes">5. Writing notes with codes</h3>
 <p>The internal note keeps the format from the Slack and Email Guidelines with two changes: <strong>Action Taken / Path</strong> (what you did, led by the playbook code and step) and a <strong>Checked</strong> line. The link line is <strong>Slack/Reign Link</strong>.</p>

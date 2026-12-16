@@ -23,7 +23,7 @@ Damaged, wrong or missing items aren't returns: [damage.md](damage.md) / [wrong-
 | California | One 35% offer, then honor. Requests go to #cs-ca-orders. |
 | Fees | $5 for 1 item, $4 per item for 2+. Leggings return shipping is the customer's (USPS label cost deducted, or own courier). No fee on our error or miscarriage. |
 | Where to submit | Returns, refunds, partial refunds and return label (RL) requests: **Returns Log in #cs-returns** (CA: #cs-ca-orders). Exchanges: #cs-ma-exchanges. |
-| VIP | Submit the VIP cancellation on every return (VIP playbook). |
+| VIP | Submit the VIP cancellation on every return ([VIP playbook](../../vip-subscription/README.md)). |
 | Chargeback threat | Early: stay calm, keep to the ladder. Several rounds in and high risk, or dispute filed → [Escalation](../../toolkit/templates/escalation.md). |
 | Close | Once the return is approved, the label or address is sent, and it's logged. Octo checks in on the return. |
 

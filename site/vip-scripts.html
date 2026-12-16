@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>VIP phone scripts</title>
+<meta name="claude:search" content="VIP phone scripts: the CS team&#x27;s private playbook page with paths, steps, codes and links to templates, laid out like an internal handbook with a sticky section bar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"><style>
+/* Palette and type from the VIP playbook pages. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --sunk:#eef0f4; --line:#dde1e8; --fg:#18202c; --muted:#5b6577;
+  --accent:#1f5f8b; --accent-soft:#e4eef6;
+  --l1:#8a6a00; --l1-bg:#fff4cc; --l1-edge:#e0b400;
+  --l2:#a64f00; --l2-bg:#ffe6cf; --l2-edge:#e57a14;
+  --l3:#a3221b; --l3-bg:#fde0dd; --l3-edge:#d6372e;
+  --cz:#b0261d; --cz-bg:#fbdedb;
+  --sz:#1f6b43; --sz-bg:#d9f0e2;
+  --ty:#7a5230; --ty-bg:#f1e4d3;
+  --sc:#5b3fa8; --sc-bg:#ece6fb;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-code:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header.top .wrap{padding-block:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.brandmark{font-weight:700;font-size:16px;margin-right:auto}
+nav.sections{display:flex;flex-wrap:wrap;gap:2px;counter-reset:n}
+nav.sections a{counter-increment:n;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.sections a::before{content:counter(n) " ";font-family:var(--f-code);font-size:11px;opacity:.7}
+nav.sections a:hover,nav.sections a:focus-visible{background:var(--sunk);color:var(--fg);outline:none}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+h2{font-size:22px;display:flex;align-items:baseline;gap:10px}
+h2 .n{font-family:var(--f-code);font-size:13px;color:var(--muted);font-weight:600}
+h3{font-size:15px;font-weight:600}
+section{padding-top:44px;scroll-margin-top:80px}
+.lede{color:var(--muted);max-width:66ch;margin:6px 0 18px}
+p{margin:0}
+code{font-family:var(--f-code);font-size:12.5px;font-weight:600;background:var(--sunk);padding:1px 5px;border-radius:4px}
+.chip{display:inline-block;font-family:var(--f-code);font-size:12px;font-weight:600;line-height:1.6;padding:0 7px;border-radius:5px;background:var(--sunk);color:var(--fg);white-space:nowrap;vertical-align:baseline}
+.l1{--cb:var(--l1-bg);--cf:var(--l1)} .l2{--cb:var(--l2-bg);--cf:var(--l2)} .l3{--cb:var(--l3-bg);--cf:var(--l3)}
+.cz{--cb:var(--cz-bg);--cf:var(--cz)} .sz{--cb:var(--sz-bg);--cf:var(--sz)}
+.ty{--cb:var(--ty-bg);--cf:var(--ty)} .sc{--cb:var(--sc-bg);--cf:var(--sc)} .acc{--cb:var(--accent-soft);--cf:var(--accent)}
+.chip.l1,.chip.l2,.chip.l3,.chip.cz,.chip.sz,.chip.ty,.chip.sc,.chip.acc{background:var(--cb);color:var(--cf)}
+.chip.mix{background:linear-gradient(90deg,var(--cz-bg) 50%,var(--sz-bg) 50%);color:var(--fg)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 13px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--sunk);font-weight:600}
+a{color:var(--accent)}
+.brandmark{text-decoration:none;color:var(--fg)}
+nav.pages{display:flex;flex-wrap:wrap;gap:2px}
+nav.pages a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.pages a[aria-current]{background:var(--accent-soft);color:var(--accent)}
+nav.pages a:hover{background:var(--sunk);color:var(--fg)}
+header.top .wrap.sub{padding-block:0 8px;border-top:1px solid var(--line)}
+header.top .wrap.sub nav.sections{flex-wrap:nowrap;overflow-x:auto;padding-top:6px}
+nav.sections a{white-space:nowrap}
+main section{padding-top:40px}
+main h1{font-size:34px;margin-top:28px}
+main h3{font-size:18px;margin:26px 0 8px}
+main h4{font-size:15.5px;margin:20px 0 6px}
+main h5,main h6{font-size:14.5px;margin:16px 0 6px}
+main p{margin:8px 0}
+main ul,main ol{padding-left:22px;margin:8px 0}
+main li+li{margin-top:3px}
+.src{font-size:12.5px;color:var(--muted)}
+blockquote{margin:12px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:6px 16px}
+pre{overflow-x:auto;background:var(--sunk);border-radius:8px;padding:12px 14px;font-size:13px}
+pre code{background:none;padding:0;font-weight:500}
+pre.mermaid{background:var(--surface);border:1px solid var(--line)}
+.ext{border-bottom:1px dotted var(--muted)}
+.find{padding-top:18px}
+.find input{font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:min(100%,420px)}
+.find input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.find .count{font-size:13px;color:var(--muted);margin-left:10px}
+mark{background:var(--l1-bg);color:var(--fg);border-radius:3px}
+details.fold{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+details.fold summary{cursor:pointer;padding:11px 16px;font-weight:600;font-size:14.5px;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::before{content:"+";font-family:var(--f-code);color:var(--muted);width:12px;flex:none}
+details.fold[open] summary::before{content:"–"}
+details.fold summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+details.fold .body{padding:0 16px 14px 38px}
+details.fold .meta{font-size:13px;color:var(--muted)}
+details.fold blockquote{background:var(--sunk);border:0;border-radius:8px}
+.btn{font:inherit;font-size:13px;font-weight:500;padding:7px 12px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;min-height:36px}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:18px}
+.card{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent)}
+.card span{font-size:13px;color:var(--muted)}
+.foot{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;margin-top:40px}
+.hide{display:none!important}
+@media (max-width:700px){main h1{font-size:28px}}
+[id]{scroll-margin-top:120px}
+
+.lvl{display:inline-block;font-weight:700;padding:1px 8px;border-radius:6px;background:var(--cb);color:var(--cf)}
+.lcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.lcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lcard .lh{background:var(--cb);border-bottom:3px solid var(--ce);padding:10px 14px;display:grid}
+.lcard .lh small{font-family:var(--f-code);font-size:11.5px;font-weight:600;color:var(--cf);letter-spacing:.05em}
+.lcard .lh b{font-size:16px}
+.lcard .lb{padding:4px 14px 12px;font-size:13.5px}
+.lcard h6{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 4px}
+.lcard p{margin:0}.lcard ul{margin:0;padding-left:18px}
+.lcard.l1{--ce:var(--l1-edge)}.lcard.l2{--ce:var(--l2-edge)}.lcard.l3{--ce:var(--l3-edge)}
+p.draft{background:var(--l1-bg);border-left:4px solid var(--l1-edge);padding:8px 12px;border-radius:6px}
+.pend{background:var(--l2-bg);box-shadow:inset 4px 0 0 var(--l2-edge);border-radius:4px;padding-left:10px!important}
+td.pend{padding-left:13px!important}
+.drafts p{font-size:13.5px;margin:6px 0;line-height:1.7}
+</style></head><body>
+<header class="top"><div class="wrap">
+<a class="brandmark" href="index.html">CS Hub</a>
+<nav class="pages" aria-label="Hub sections"><a href="brands.html">Brands</a><a href="toolkit.html">Toolkit</a><a href="channels.html">Channels &amp; Alerts</a><a href="vip-subscription.html" aria-current=page>VIP Subscription</a></nav>
+</div><div class="wrap sub"><nav class="pages" aria-label="In this group"><a href="vip-finder.html">Path Finder</a><a href="vip.html">Playbook</a><a href="vip-templates.html">Email templates</a><a href="vip-scripts.html" aria-current=page>Phone scripts</a></nav></div><div class="wrap sub"><nav class="sections" aria-label="Sections"><a href="#vip">VIP Subscription phone scripts</a></nav></div></header>
+<main class="wrap"><div class="find"><input type="search" id="q" placeholder="Find on this page (code, template, word)" aria-label="Find on this page"></div><section id="vip"><h2><span class="n">01</span>VIP Subscription phone scripts (VIP)</h2><blockquote>
+<p><strong>Start here:</strong> open the caller in Reign while they talk, then follow the call flow below. The <a href="vip.html#overview">Path Finder</a> (📞 Phone) gives the exact lines for your caller.</p>
+</blockquote>
+<p><strong>Same ruling as email, more room on the call:</strong></p>
+<ul>
+<li>Same order of offers: SRO once (L1 only) → credit (L1 Standard / Already discounted, refund asked) → refund all CZ (cancel only too) → SZ ladder only if they bring up older charges. L2: no SRO, refund all CZ straight away.</li>
+<li><strong>One offer per step.</strong> Pause and let them answer. Never repeat an offer.</li>
+<li><strong>Push-back after the credit or the 50% offer:</strong> you may go straight to the full refund for that zone instead of the next offer. The SRO is never skipped for a caller who gets one.</li>
+<li>Insisting, getting angrier or asking for a supervisor is not L3, but it's a good moment to use that room. Real threats (bank, dispute, BBB, lawyer, reviews) → full refund straight away.</li>
+<li><strong>Processing:</strong> ⏳ pending. <strong>Until decided:</strong> submit every cancellation, refund, rate change and credit in #cs-vip-requests while the caller is on the line (search the order # first), then confirm. The lines below say "I've submitted", which is true either way.</li>
+<li>After the call: a comment on the <strong>Shopify order timeline</strong>: what they asked, which charges, what was done.</li>
+</ul>
+<h3 id="vip--call-flow">Call flow</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>Script</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Open as the brand of the line that rang</td>
+<td><a href="scripts.html#phone-basics--ab--phone--opening">AB | Phone – Opening</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Listen, then verify</td>
+<td><a href="scripts.html#phone-basics--ab--phone--verify-the-customer">AB | Phone – Verify the Customer</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Check Reign: charges, zones, flags, notes (<a href="vip.html#reign">Reign how-tos</a>)</td>
+<td><a href="scripts.html#phone-basics--ab--phone--hold">AB | Phone – Hold</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Level, type, request, charges → <a href="vip.html#paths">path</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Explain the charge and the value</td>
+<td><a href="#vip--ab--phone--vip--explain-charge">Explain Charge</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Offer once</td>
+<td><a href="#vip--ab--phone--vip--sro-offer">SRO Offer</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Resolve</td>
+<td>sections 2–4 below</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Confirm, then close</td>
+<td><a href="#vip--ab--phone--vip--confirm-before-ending">Confirm Before Ending</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Shopify order timeline comment</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="vip--1-explain-and-offer">1. Explain and offer</h3>
+<details class="fold" id="vip--ab--phone--vip--explain-charge"><summary><span>AB | Phone – VIP – Explain Charge</span></summary><div class="body"><p class=meta>Used in: <span class="chip sc">AB-VIP-01 S3</span>, <span class="chip sc">AB-VIP-02 S3</span>, <span class="chip sc">AB-VIP-03 S3</span> · Can finish on the call? ✅</p>
+<blockquote>
+<p>Thank you for waiting. I can see the charge is for the [Brand] VIP membership, and I'm sorry that wasn't clear. When you placed your order on [date], the membership was included, and after a [14]-day free trial it renews every 28 days. As a VIP member you get member-only pricing on all our products, free shipping on your orders, and early access to new products and sales. A lot of our customers use it to save on their regular orders.</p>
+</blockquote>
+<p>Fit the value to the caller: a gift or one-time buyer → member pricing and free shipping on the next gift or occasional order.</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="vip--ab--phone--vip--not-on-my-order"><summary><span>AB | Phone – VIP – Not on My Order</span></summary><div class="body"><p class=meta>Used in: any path, when they say there was no email or no line on the order</p>
+<blockquote>
+<p>You're right, and I'm sorry about that. The membership was included with your order, but I understand it wasn't clear. Let me take care of it for you.</p>
+</blockquote>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="vip--ab--phone--vip--upset--acknowledge"><summary><span>AB | Phone – VIP – Upset – Acknowledge</span></summary><div class="body"><p class=meta>Used in: L2, before the explanation. No SRO at L2</p>
+<blockquote>
+<p>I completely understand why you're frustrated, and I'm sorry about this. Let me explain what happened and take care of it for you.</p>
+</blockquote>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="vip--ab--phone--vip--already-discounted"><summary><span>AB | Phone – VIP – Already Discounted</span></summary><div class="body"><p class=meta>Used in: DSC, instead of the SRO</p>
+<blockquote>
+<p>I can see your VIP membership is already at our discounted member rate of $17.50 every 28 days [Mamafique: $13.99], with member pricing, free shipping and early access included.</p>
+</blockquote>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="vip--ab--phone--vip--sro-offer"><summary><span>AB | Phone – VIP – SRO Offer</span></summary><div class="body"><p class=meta>Used in: <span class="chip sc">AB-VIP-01 S3</span>, <span class="chip sc">AB-VIP-02 S3</span>, <span class="chip sc">AB-VIP-03 S3</span> · L1 only, Standard / California / Gift-Giver · Once</p>
+<blockquote>
+<p>Since you're already a member, what I can do for you today is keep your membership at 65% off. That means instead of $49.99, you'd only pay $17.50 every 28 days, and you keep all the member benefits: the member pricing, free shipping and early access. Would you like me to keep it active at that rate for you?</p>
+</blockquote>
+<p>Mamafique: "$13.99 instead of $39.99". Skip for L2, RNA, Already discounted, L3, a portal cancel attempt, and Gift-Giver cancel only.</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="vip--ab--phone--vip--sro-accepted"><summary><span>AB | Phone – VIP – SRO Accepted</span></summary><div class="body"><p class=meta>Used in: <span class="chip sc">AB-VIP-01 S4a</span>, <span class="chip sc">AB-VIP-02 S4a</span>, <span class="chip sc">AB-VIP-03 S3a</span></p>
+<blockquote>
+<p>Wonderful. I've submitted the change, so your membership will renew at $17.50 every 28 days from your next charge, and you keep all your benefits.</p>
+</blockquote>
+<hr />
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="vip--2-cancel-and-refund">2. Cancel and refund</h3>
+<details class="fold" id="vip--ab--phone--vip--cancel-only"><summary><span>AB | Phone – VIP – Cancel Only</span></summary><div class="body"><p class=meta>Used in: <span class="chip sc">AB-VIP-02 S4b</span>, <code>S4c</code> · Cancel only, and Reign shows no CZ charges</p>
+<blockquote>
+<p>No problem at all. I've submitted the cancellation of your VIP membership effective today, so you won't be charged again.</p>
+</blockquote>
+<p>CZ charges to refund (the usual case): use <a href="#vip--ab--phone--vip--refund-all-cz">Refund All CZ</a> instead (cancel + refund every CZ charge, and say so).</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="vip--ab--phone--vip--credit-offer"><summary><span>AB | Phone – VIP – Credit Offer</span></summary><div class="body"><p class=meta>Used in: <span class="chip sc">AB-VIP-03 S4a</span> · L1 Standard or Already discounted, wants a refund, SRO declined</p>
+<blockquote>
+<p>I understand. I've submitted the cancellation, so you won't be charged again. For the charges from [months], instead of a refund I can send you [3] items of your choice for each charge, that's [total items] items, or give you $[total] in store credit to use whenever you like. Would either of those work for you?</p>
+</blockquote>
+<p>Declines → <a href="#vip--ab--phone--vip--refund-all-cz">Refund All CZ</a>. Pushes back hard → same, straight away.</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="vip--ab--phone--vip--credit-accepted"><summary><span>AB | Phone – VIP – Credit Accepted</span></summary><div class="body"><p class=meta>Used in: <span class="chip sc">AB-VIP-03 S5a</span>, <span class="chip sc">AB-VIP-04 S3a</span></p>
+<blockquote>
+<p>Great. Which items would you like? … And can I confirm your full shipping address? … Thank you. I've submitted that for you, and you'll get a shipping confirmation by email once they're on the way.</p>
+</blockquote>
+<p>Store credit instead of items: "I've noted $[total] in store credit on your account. Whenever you want to use it, just call or email us." Note it in the order's #cs-vip-requests thread (<span class="chip sc">VIP-SC</span>).</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="vip--ab--phone--vip--refund-all-cz"><summary><span>AB | Phone – VIP – Refund All CZ</span></summary><div class="body"><p class=meta>Used in: <span class="chip sc">AB-VIP-02 S4b</span>, <code>S4c</code>, <span class="chip sc">AB-VIP-03 S5</span> · Cancel only too · Every charge from the last 120 days, mentioned or not (GR-1). Don't mention older charges (GR-2)</p>
+<blockquote>
+<p>I understand. I've submitted the cancellation, so there won't be any more charges. I've also submitted a full refund for your membership charges from [months], [number] charges for a total of $[amount]. You'll see it back on your card within 3 to 5 business days, depending on your bank.</p>
+</blockquote>
+<hr />
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="vip--3-older-charges-sz">3. Older charges (SZ)</h3>
+<p>Only if the caller brings up charges older than 120 days. Do it right after the CZ refund.</p>
+<details class="fold" id="vip--ab--phone--vip--older-charges--ask-since-when"><summary><span>AB | Phone – VIP – Older Charges – Ask Since When</span></summary><div class="body"><p class=meta>Used in: <span class="chip sc">AB-VIP-04 S2</span></p>
+<blockquote>
+<p>I want to make sure I look at the right charges for you. Since when have you been seeing these charges, or which ones are you asking about?</p>
+</blockquote>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="vip--ab--phone--vip--older-charges--50-or-credit"><summary><span>AB | Phone – VIP – Older Charges – 50% or Credit</span></summary><div class="body"><p class=meta>Used in: <span class="chip sc">AB-VIP-04 S3</span> · Standard / Already discounted. Not California or Gift-Giver</p>
+<blockquote>
+<p>Unfortunately, I'm not able to refund the earlier charges from [months] in full, because the membership benefits were active and available to you during those months. What I can do is refund 50% of those charges, which is $[amount], or send you [3] items per charge, or give you $[total] in store credit. Which would you prefer?</p>
+</blockquote>
+<p>Pushes back → you may go straight to <a href="#vip--ab--phone--vip--full-refund">Full Refund</a>, or offer 65%.</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="vip--ab--phone--vip--older-charges--65"><summary><span>AB | Phone – VIP – Older Charges – 65%</span></summary><div class="body"><p class=meta>Used in: <span class="chip sc">AB-VIP-04 S4</span> · Step 2. California / Gift-Giver: first and only offer</p>
+<blockquote>
+<p>I understand. Let me see what else I can do. … I checked with my supervisor, and I'm able to refund 65% of those earlier charges, which is $[amount]. Would you like me to go ahead with that?</p>
+</blockquote>
+<p>The 65% is approved in advance, so the supervisor line is allowed. California / Gift-Giver: skip "let me see what else I can do".</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="vip--ab--phone--vip--full-refund"><summary><span>AB | Phone – VIP – Full Refund</span></summary><div class="body"><p class=meta>Used in: <span class="chip sc">AB-VIP-04 S5</span>, <span class="chip sc">AB-VIP-05 S4</span> · Still insists after the last offer, or an L3 threat. Don't push back</p>
+<blockquote>
+<p>I completely understand, and I'm sorry for the frustration. I don't want you to have to deal with this any further, so I've submitted the cancellation of your membership and a full refund of $[total]. It will be back on your card within 3 to 5 business days, and you won't be charged again.</p>
+</blockquote>
+<hr />
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="vip--4-no-offers">4. No offers</h3>
+<details class="fold" id="vip--ab--phone--vip--supervisor-hold"><summary><span>AB | Phone – VIP – Supervisor Hold</span></summary><div class="body"><p class=meta>Used in: any path, when the caller asks for a supervisor or manager · No transfer needed</p>
+<blockquote>
+<p>I understand. Let me speak with my supervisor quickly. May I place you on a brief hold?</p>
+</blockquote>
+<p>Hold 1–2 minutes; message your team lead if you need to. Then:</p>
+<blockquote>
+<p>Thank you so much for holding. I spoke with my supervisor, and there's no need to transfer you; I'm able to take care of this for you right now. [The outcome for their path, e.g. "I've submitted the cancellation and a full refund of $[total]."] It will be back on your card within 3 to 5 business days.</p>
+</blockquote>
+<p>A supervisor request is not L3 by itself: give the next step of their path, or the full refund for that zone if they've already pushed back.</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="vip--ab--phone--vip--rna--cancel--refund"><summary><span>AB | Phone – VIP – RNA – Cancel + Refund</span></summary><div class="body"><p class=meta>Used in: <span class="chip sc">AB-VIP-06 S3</span>, <span class="chip sc">AB-VIP-05 S4</span> (pregnancy loss) · No offers</p>
+<blockquote>
+<p>I'm so sorry to hear that. Let me take care of this for you right away. … I've submitted the cancellation of your membership, so you won't be charged again, and a full refund of $[total] for [number] charges. It will be back on your card within 3 to 5 business days. Please take care.</p>
+</blockquote>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="vip--ab--phone--vip--missed-cancellation"><summary><span>AB | Phone – VIP – Missed Cancellation</span></summary><div class="body"><p class=meta>Used in: <span class="chip sc">AB-VIP-07 S3</span></p>
+<blockquote>
+<p>I'm very sorry about this. Your membership should have been cancelled when your order was [cancelled / returned] on [date]. I've submitted the cancellation now, and a full refund of $[total] for every membership charge since then. It will be back on your card within 3 to 5 business days.</p>
+</blockquote>
+<hr />
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="vip--5-other-calls">5. Other calls</h3>
+<details class="fold" id="vip--ab--phone--vip--free-trial"><summary><span>AB | Phone – VIP – Free Trial</span></summary><div class="body"><p class=meta>Used in: <span class="chip sc">VIP-TRL</span> · L1: explain and offer once. RNA, L2, L3: cancel straight away</p>
+<blockquote>
+<p>Your membership is still in its free trial, so you haven't been charged for it. The trial ends on [date]. [L1: Before it ends, I can keep it at 65% off for you, $17.50 every 28 days instead of $49.99. Would you like that?] [Declined or no offer: I've submitted the cancellation, so no charge will be made.]</p>
+</blockquote>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="vip--ab--phone--vip--declined-charge"><summary><span>AB | Phone – VIP – Declined Charge</span></summary><div class="body"><p class=meta>Used in: <span class="chip sc">VIP-DEC</span>, <span class="chip sc">VIP-RTY</span></p>
+<blockquote>
+<p>That charge didn't go through, so you weren't charged for it. [The other lines are attempts that also didn't complete.] Any pending amount will be released by your bank, usually within 3 to 7 business days. I've also submitted the cancellation of your membership, so there won't be any more attempts.</p>
+</blockquote>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="vip--ab--phone--vip--caller-not-account-holder"><summary><span>AB | Phone – VIP – Caller Not Account Holder</span></summary><div class="body"><p class=meta>Used in: <span class="chip sc">VIP-AUT</span></p>
+<blockquote>
+<p>I can help with that. Could I have the account holder's full name, and the order number or the email used on the order? … Thank you. Any refund goes back to the original card.</p>
+</blockquote>
+<p>Can't verify: "For the account holder's security, could they call us back or email [support email]?"</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="vip--ab--phone--vip--wants-it-in-writing"><summary><span>AB | Phone – VIP – Wants It in Writing</span></summary><div class="body"><p class=meta>Used in: any path, after the outcome</p>
+<blockquote>
+<p>Of course. If you'd like a written confirmation, please email [support email] with your order number, and the team will reply to you.</p>
+</blockquote>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="vip--ab--phone--vip--cancel-it-yourself"><summary><span>AB | Phone – VIP – Cancel It Yourself</span></summary><div class="body"><p class=meta>Used in: when they ask how to cancel in future</p>
+<blockquote>
+<p>You can manage or cancel your membership anytime at cancel.[brand].com.</p>
+</blockquote>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="vip--ab--phone--vip--confirm-before-ending"><summary><span>AB | Phone – VIP – Confirm Before Ending</span></summary><div class="body"><p class=meta>Used in: every VIP call</p>
+<blockquote>
+<p>Just to confirm: your VIP membership is [cancelled / now at $17.50 every 28 days], and [a refund of $[amount] will be back on your card within 3 to 5 business days / [number] items are on the way / $[amount] in store credit is noted on your account / no refund was needed]. Do you have any questions about that?</p>
+</blockquote>
+<p>Then close with <a href="scripts.html#phone-basics--ab--phone--confirm-and-close">AB | Phone – Confirm and Close</a>.</p>
+<hr /><button class="btn copy" type="button">Copy text</button></div></details></section></main>
+<footer class="wrap foot">CS Hub for the CS team. Questions or a page looks wrong? Ask in #cs-general.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>{
+  // Open a template fold when a link or the address bar points at it.
+  const openTarget = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ behavior: 'instant' }); }
+  };
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+
+  // Copy a template's customer text (its quoted block), not the internal notes around it.
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.copy');
+    if (!b) return;
+    const body = b.closest('.body');
+    const q = [...body.querySelectorAll('blockquote')];
+    const text = (q.length ? q : [body]).map(n => n.innerText.trim()).join('\n\n');
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy by hand'; }
+    setTimeout(() => (b.textContent = 'Copy text'), 1600);
+  });
+
+  // Find on this page: keep only the sections and folds that match, and open matching folds.
+  const q = document.getElementById('q');
+  if (q) {
+    const count = document.createElement('span');
+    count.className = 'count';
+    q.after(count);
+    const folds = [...document.querySelectorAll('details.fold')];
+    const secs = [...document.querySelectorAll('main section')];
+    q.addEventListener('input', () => {
+      const t = q.value.trim().toLowerCase();
+      let n = 0;
+      folds.forEach(f => {
+        const hit = !t || f.textContent.toLowerCase().includes(t);
+        f.classList.toggle('hide', !hit);
+        if (t && hit) { f.open = true; n++; }
+      });
+      secs.forEach(s => s.classList.toggle('hide', !!t && !s.textContent.toLowerCase().includes(t)));
+      count.textContent = t ? `${secs.filter(s => !s.classList.contains('hide')).length} sections` + (folds.length ? `, ${n} templates` : '') : '';
+    });
+  }
+
+  if (window.mermaid) {
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light'
+      || document.documentElement.dataset.theme === 'dark';
+    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral' });
+    mermaid.run({ querySelector: 'pre.mermaid' }).catch(() => {});
+  }
+}
+</script></body></html>

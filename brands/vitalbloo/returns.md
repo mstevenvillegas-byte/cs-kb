@@ -25,7 +25,7 @@ Damaged, expired, off-quality or missing items aren't returns: [product-issue.md
 | Retention first | One offer at a time; never start at the top. |
 | Asks for more than the current offer | **40% Final Offer**. Above 40% → Agent Form in #cs-general. |
 | RNA (no offers) | Adverse reaction, medical emergency, our verified error. Medical contraindication is deny-first (see `-04`), not RNA. |
-| VIP | Submit the VIP cancellation on **every** return discussion, whatever the outcome (VIP playbook). |
+| VIP | Submit the VIP cancellation on **every** return discussion, whatever the outcome ([VIP playbook](../../vip-subscription/README.md)). |
 | Return terms | Unopened bags only, back within 7 days of approval. Prepaid label cost and processing fee are deducted. Won't pay shipping → free label (fee stays). Won't pay the fee → fee waived, own courier. |
 | Refund timing | Submit the refund once tracking shows the return **delivered** to LF. Not at approval. |
 | Where to submit | Standard: Returns Log in #cs-returns. CA: #cs-ca-orders. MBG refund for fully consumed bags: #cs-order-requests. |

@@ -25,7 +25,7 @@ Short page: most of these are one reply and close. The all-brand rules live in t
 | Charge they don't recognize, no order found | Search by name, email, phone, address. Not ours → advise the bank. | [Not Our Order](../../toolkit/templates/general.md#ab--general--not-our-order) | ✅ |
 | Our email bounces (inbox full) | /Outbound Call Request. | — | — |
 | Unsubscribe | #cs-unsubscribe-me workflow; nothing in Klaviyo or Shopify. | (universal `AB-UNS-01`) | ✅ |
-| VIP membership charge | VIP playbook. | — | ✅ |
+| VIP membership charge | [VIP playbook](../../vip-subscription/README.md). | — | ✅ |
 
 Follow-up and closing on every ticket: [Follow-Up](../../toolkit/templates/general.md#ab--general--follow-up) after 1 day, then [Unresponsive – Closing Ticket](../../toolkit/templates/general.md#ab--general--unresponsive--closing-ticket).
 
