@@ -26,7 +26,7 @@
 ## Wrong item
 Code: `VB-WRG-01`
 
-The Notion VB playbook has no wrong-item section (one product). All-brand path: ask for photos → CS Order Request for the correct bags + LF Ticket Form → close.
+All-brand path: ask for photos → CS Order Request for the correct bags + LF Ticket Form → close.
 
 | Step | Do | Customer |
 |---|---|---|

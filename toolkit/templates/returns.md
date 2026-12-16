@@ -1074,7 +1074,7 @@ Used in: `XY-RTN-03 TH5` (free bag declined, still wants a refund) · Subject: k
 > Kind regards,
 > Customer Service Team
 
-> ✏️ Replaces the Documentation Request and No Documentation templates. No "overseas warehouse" or return postage: TH items aren't shipped back.
+> ✏️ No "overseas warehouse" or return postage: TH items aren't shipped back.
 
 ### 4b. Medical contraindication
 

@@ -63,8 +63,6 @@ Each template looks like this:
 - One template per situation. No `[IF …]` blocks that make the agent pick a paragraph inside one macro.
 - Subject line: `[Brand] Order [order number] - [Topic]`, so the customer sees which store it's from.
 
-## Gorgias changes
-
 ---|---|
 | 🟢 | Live as is |
 | 🟡 | Live, rename or edit |

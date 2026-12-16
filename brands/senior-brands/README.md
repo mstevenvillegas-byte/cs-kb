@@ -14,13 +14,18 @@ One route: **XinYou** (`TH-XY`, `WE-XY`, `HT-XY`, `HR-XY`, `HI-XY`, `KA-XY`), sh
 | Fulfilled, tracking "Info Received" / not scanned | Label made, not handed over. Stop is possible but not guaranteed | `-02` |
 | Tracking moving (`TRK`, 17Track) | Shipped | `-03` |
 
-- **Supplier ticket:** post in **#cs-xy-requests** and tag **Susan and Lucy**. Never use #truehealthic_xinyou.
-- XinYou answers in 24–48 hours, Mon–Sat (Sundays and Chinese holidays don't count). Check the thread daily. Follow up once their timeframe passes, or after 24 hours with no timeframe. Still nothing: tag Steve in the thread.
-- **Order of steps:** supplier ticket → XinYou confirms → CS Order Request → tell the customer. Never confirm a cancel, change or reship before XinYou confirms.
-- XinYou refuses, or offers only part (e.g. 50%), on a case that isn't the customer's fault: tag Steve in the thread.
-- Reship tracking: after the first carrier scan, add it to the Shopify fulfillment with the customer notification on.
-- To the customer, XinYou is "our fulfillment team" or "our warehouse team". Never name the supplier or the country.
-- **California:** check shipping **and** billing address. Every CA request goes to #cs-ca-orders and follows the CA override on each page.
+### Working with XinYou
+
+| Rule | What to do |
+|---|---|
+| **Supplier ticket** | Post in **#cs-xy-requests** and tag **Susan and Lucy**. Never use #truehealthic_xinyou. |
+| **Order of steps** | Supplier ticket → XinYou confirms → CS Order Request → tell the customer. Never confirm a cancel, change or reship before XinYou confirms. |
+| **Reply time** | 24–48 hours, Mon–Sat (Sundays and Chinese holidays don't count). Check the thread daily. |
+| **No reply** | Follow up once their timeframe passes, or after 24 hours if they gave none. Still nothing → tag Steve in the thread. |
+| **Refused or partial offer** | XinYou refuses, or offers only part (e.g. 50%), on a case that isn't the customer's fault → tag Steve in the thread. |
+| **Reship tracking** | After the first carrier scan, add it to the Shopify fulfillment with the customer notification on. |
+| **To the customer** | XinYou is "our fulfillment team" or "our warehouse team". Never name the supplier or the country. |
+| **California** | Check the shipping **and** billing address. Every CA request goes to #cs-ca-orders and follows the CA rule on each page. |
 
 ## Brands at a glance
 

@@ -183,7 +183,7 @@ Used in: `*-ADR-03 S1` · Subject: `[Brand] Order [order number] - Change Addres
 > Customer Service Team
 
 #### AB | Address – Change – Shipped – One-Time Courtesy Reshipment
-Used in: `*-ADR-03 S2` when the redirect fails · Subject: keep thread
+Used in: `*-ADR-03 S2` when the redirect fails (all brands) · Subject: keep thread
 
 > Hi [Customer Name],
 >

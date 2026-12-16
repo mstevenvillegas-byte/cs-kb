@@ -1,6 +1,6 @@
 # Out of stock templates (`OOS`)
 
-> **Start here:** confirm the order is really held for stock (ShipHero hold reason, or the Zendrop team says the item is unavailable). Held for another reason (payment, address) → use that topic.
+> **Start here:** confirm the order is really held for stock (ShipHero hold reason). Held for another reason (payment, address) → use that topic.
 >
 > | Situation | Go to |
 > |---|---|

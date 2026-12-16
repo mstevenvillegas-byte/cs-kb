@@ -15,7 +15,7 @@ Used in: Level 3 on any topic · Can finish on the call? ✅ Yes
 **Say:** "I'm sorry for everything you've been through with this order, and I understand why you're upset. I don't want you to have to go through your bank, so I'll go ahead and request a **full refund** of $[amount] for you now, and we'll email you a confirmation once it's completed. It goes back to your original payment method, usually within 3–5 business days after that, and you don't need to send anything back. [VIP: I'm also requesting the cancellation of your membership, so there will be no more charges.]"
 - *Dispute already filed:* add "Once you get our confirmation, please let your bank know the refund has been issued so they can close the case."
 
-→ CS Order Request, request type **ESC/HR → High-Risk**. XinYou orders: also post it in the supplier thread. VIP cancellation. Internal note with the customer's words. The email team sends the confirmation once the refund is done.
+→ CS Order Request, request type **ESC/HR → High-Risk** (phone agents can do this themselves). XinYou orders: also post it in the supplier thread. VIP cancellation. Internal note with the customer's words. The email team sends the confirmation once the refund is done.
 
 #### AB | Phone – Escalation
 Used in: `*-ESC-01` · Can finish on the call? ↪️ Always a handoff

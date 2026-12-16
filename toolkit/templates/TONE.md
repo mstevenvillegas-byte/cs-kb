@@ -1,8 +1,6 @@
 # How we write: tone and structure
 
-Built from replies Steve wrote for agents (#cs-general, #cs_ph, 2025-11 to 2026-12) and his escalated Gorgias tickets. Patterns only, no customer details.
-
-Every template in this library, and every script in [../scripts/](../phone-scripts/README.md), follows this page. When you write a reply from scratch, follow it too.
+Every template in this library, and every script in [Phone Scripts Library](../phone-scripts/README.md), follows this page. When you write a reply from scratch, follow it too.
 
 ---
 

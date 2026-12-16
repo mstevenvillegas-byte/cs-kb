@@ -4,7 +4,7 @@
 >
 > | Reason | Path |
 > |---|---|
-> | **A. Not as advertised:** not magnetic, "fake", not what the ad showed; hematite "didn't boost my testosterone, drive or libido" | [XY-RTN-01](#a-not-as-advertised) |
+> | **A. Not as advertised:** not magnetic, "fake", not what the ad showed; hematite "didn't boost my testosterone, drive or libido" (the store headline promises it) | [XY-RTN-01](#a-not-as-advertised) |
 > | **B. Preference:** size, doesn't like it, changed mind, Karmi "no luck", supplement not working yet | [XY-RTN-02](#b-preference) |
 > | **C. Cites the refund policy or guarantee**, within the window (TrueHealthic, Wellvi: their own steps, also for "not working") | [XY-RTN-03](#c-guarantee-within-the-window) |
 > | **D. High risk** (Level 3) | [Escalation](../../toolkit/templates/escalation.md): full refund, no offers |
@@ -21,7 +21,7 @@
 | Windows from delivery | Hematos, Hemaros, Hemaris **99 days** · Karmi **90 days** · TrueHealthic **60 days** · Wellvi **30 days**. Past the window: path B only. |
 | Store page vs. this page | Store policy pages are a formality: follow this page. Customer cites the page against it (wants to ship it back, quotes the page's terms) → ask for approval in #cs-general first (Level 2). |
 | Karmi "send it back" | The Karmi page says to send it back for a guarantee refund. No ship-back: the customer keeps it; if they ask where to send it, there's no need. |
-| Processing fee | **$4 per item**, every item, incl. Buy 2 Get 1 and free items. **TrueHealthic: $5 per item, $4 each for 2 or more**. Waiving 1–2 fees needs approval (#cs-general). No fee on paths A, C, D, or when it's our or XinYou's fault. |
+| Processing fee | **$4 per item**, every item, incl. Buy 2 Get 1 and free items. **TrueHealthic: $5 per item, $4 each for 2 or more** (its refund policy). Waiving 1–2 fees needs approval (#cs-general). No fee on paths A, C, D, or when it's our or XinYou's fault. |
 | Each offer is a new angle | Tie it to the reason; the next offer continues the conversation ([Tone guide](../../toolkit/templates/TONE.md#offering)). |
 | Never claim | Health, magnetic, luck or money results. |
 | California | Start at 35%, then the refund. Requests go to #cs-ca-orders. |
@@ -57,7 +57,7 @@ Code: `XY-RTN-02`
 | S4 | Still declines → **keep it, refund minus $4 per item**. Close. | [XY – Keep It – Refund Less Processing Fee](../../toolkit/templates/returns.md#xy--returns--keep-it--refund-less-processing-fee) |
 | CA | 35% first, then the refund. | |
 
-**Wellvi sale, promotional or free items, changed their mind**. Not as advertised, damage and Level 3 follow their own paths.
+**Wellvi sale, promotional or free items, changed their mind** (Wellvi's policy: not returnable). Not as advertised, damage and Level 3 follow their own paths.
 
 | Step | Do | Customer |
 |---|---|---|

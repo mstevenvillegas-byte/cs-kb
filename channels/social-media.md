@@ -79,7 +79,7 @@ Personalize every reply; approved product information only.
 
 ### Suggested replies: TrueHealthic / VitalBloo (safe versions)
 
-Rewritten from the Notion "TH/VB Suggested Responses" to fit the rules above. Personalize them; one reply per thread. The Notion originals clear blood thinners, claim results ("great for nerve function", "helps reduce inflammation") and say blue urine "means it's working". Don't use those.
+Personalize them; one reply per thread.
 
 | Asked | Reply |
 |---|---|

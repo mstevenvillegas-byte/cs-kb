@@ -174,13 +174,92 @@ td.pend{padding-left:13px!important}
 </tr>
 </tbody>
 </table></div>
+<h4 id="overview--rules-on-every-mamafique-order">Rules on every Mamafique order</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mixed orders</strong></td>
+<td>Handle each item by its own route. Send the customer <strong>one</strong> email and submit <strong>one</strong> request for the total.</td>
+</tr>
+<tr>
+<td><strong>California</strong></td>
+<td>Every request goes to <strong>#cs-ca-orders</strong>, not #cs-order-requests or #cs-returns.</td>
+</tr>
+<tr>
+<td><strong>Where it ships from</strong></td>
+<td>Leggings: "ships from the US". Zendrop items: "ships from our international warehouse". Never name Zendrop or a country.</td>
+</tr>
+<tr>
+<td><strong>Main reference</strong></td>
+<td>Shopify. ShipHero and the Zendrop app confirm what synced.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="overview--zendrop-items-who-makes-the-change">Zendrop items: who makes the change</h4>
+<p>A Shopify hold or cancellation syncs to Zendrop, but <strong>always confirm in the Zendrop app</strong>. What you do depends on what the app shows:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>The Zendrop app shows</th>
+<th>What you do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Not paid and not fulfilled</strong></td>
+<td>Make the change yourself in the app (variant, address or cancel) and check it saved. Then post a short note in #mamafique_zendrop: order # and what changed.</td>
+</tr>
+<tr>
+<td><strong>Paid</strong> (hold, variant or address change)</td>
+<td>Send a <strong>/ZD Ticket</strong> in #mamafique_zendrop. Aleli handles it.</td>
+</tr>
+<tr>
+<td><strong>Cancel, and it has tracking</strong></td>
+<td>Send a <strong>/ZD Ticket</strong> in #mamafique_zendrop.</td>
+</tr>
+<tr>
+<td><strong>Need a shipping update or ETA</strong></td>
+<td>Send a <strong>/ZD Ticket</strong>.</td>
+</tr>
+<tr>
+<td><strong>Lost, damaged or wrong item</strong></td>
+<td>Send a <strong>/ZD Ticket</strong> with the proof.</td>
+</tr>
+</tbody>
+</table></div>
 <ul>
-<li><strong>Mixed orders:</strong> handle each line item by its own route. Send one email to the customer and submit one request for the total.</li>
-<li><strong>California:</strong> every request goes to #cs-ca-orders instead of #cs-order-requests or #cs-returns.</li>
-<li><strong>Where it ships from (to customers):</strong> leggings "ship from the US"; Zendrop items "ship from our international warehouse". Never name Zendrop or a country.</li>
-<li><strong>Zendrop changes (Zendrop team, Dec 2026):</strong> a Shopify hold or cancellation syncs to Zendrop, but always check the Zendrop app. <strong>Not paid and not fulfilled in the app</strong> → the agent makes the change there (variant, address, cancel) and checks it took, then posts a plain message in #mamafique_zendrop (order #, what changed) so Zendrop has it on record. <strong>Paid in the app</strong> (hold, variant or address change) or <strong>a cancel with tracking</strong> → send a <strong>/ZD Ticket</strong> in #mamafique_zendrop (Aleli handles it). The /ZD Ticket is also used for shipping updates or an ETA, and for lost, damaged or wrong items with proof; it's the same workflow as the ZD Ticket button in #cs-general. ZD Assistance isn't used: agents have the same Zendrop access as @processor. The old Inbound / Outbound order issue forms are gone. Order issues Zendrop raises: Zendrop app → Order Issues → Raised by Supplier → Awaiting Confirmation → Review. <strong>@processor checks this tab daily</strong>; agents don't need to.</li>
-<li><strong>How to use the tools:</strong> Notion CX Email → Fulfillment Platforms: <a href="https://app.notion.com/p/ShipHero-435282d62fc280efbae1d1dc37078679" target="_blank" rel="noopener">ShipHero</a> (search, order history, hold check, address and item edits) and <a href="https://app.notion.com/p/Zendrop-42f282d62fc2809bb0c0ddb88d99a545" target="_blank" rel="noopener">Zendrop</a> (open it from Shopify → Apps, search by order date). Shopify stays the main reference; ShipHero and the Zendrop app confirm what synced.</li>
+<li>The /ZD Ticket works the same way as the <strong>ZD Ticket</strong> button in #cs-general.</li>
+<li>You have the same Zendrop access as @processor, so ZD Assistance and the old Inbound / Outbound order forms aren't used.</li>
+<li>Issues Zendrop raises (Order Issues → Raised by Supplier → Awaiting Confirmation) are reviewed daily by <strong>@processor</strong>. You don't need to check them.</li>
 </ul>
+<h4 id="overview--tools">Tools</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Use it for</th>
+<th>How to open it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ShipHero</strong></td>
+<td>Leggings: search, order history, hold check, address and item edits</td>
+<td><a href="https://app.notion.com/p/ShipHero-435282d62fc280efbae1d1dc37078679" target="_blank" rel="noopener">ShipHero guide</a></td>
+</tr>
+<tr>
+<td><strong>Zendrop app</strong></td>
+<td>Zendrop items: status, changes, order issues</td>
+<td>Shopify → Apps → Zendrop, search by order date. <a href="https://app.notion.com/p/Zendrop-42f282d62fc2809bb0c0ddb88d99a545" target="_blank" rel="noopener">Zendrop guide</a></td>
+</tr>
+</tbody>
+</table></div>
 <h3 id="overview--topics">Topics</h3>
 <div class="tbl"><table>
 <thead>
