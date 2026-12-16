@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mamafique playbook</title>
+<meta name="claude:search" content="Mamafique playbook: the CS team&#x27;s private playbook page with paths, steps, codes and links to templates, laid out like an internal handbook with a sticky section bar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"><style>
+/* Palette and type from the VIP playbook pages. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --sunk:#eef0f4; --line:#dde1e8; --fg:#18202c; --muted:#5b6577;
+  --accent:#1f5f8b; --accent-soft:#e4eef6;
+  --l1:#8a6a00; --l1-bg:#fff4cc; --l1-edge:#e0b400;
+  --l2:#a64f00; --l2-bg:#ffe6cf; --l2-edge:#e57a14;
+  --l3:#a3221b; --l3-bg:#fde0dd; --l3-edge:#d6372e;
+  --cz:#b0261d; --cz-bg:#fbdedb;
+  --sz:#1f6b43; --sz-bg:#d9f0e2;
+  --ty:#7a5230; --ty-bg:#f1e4d3;
+  --sc:#5b3fa8; --sc-bg:#ece6fb;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-code:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header.top .wrap{padding-block:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.brandmark{font-weight:700;font-size:16px;margin-right:auto}
+nav.sections{display:flex;flex-wrap:wrap;gap:2px;counter-reset:n}
+nav.sections a{counter-increment:n;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.sections a::before{content:counter(n) " ";font-family:var(--f-code);font-size:11px;opacity:.7}
+nav.sections a:hover,nav.sections a:focus-visible{background:var(--sunk);color:var(--fg);outline:none}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+h2{font-size:22px;display:flex;align-items:baseline;gap:10px}
+h2 .n{font-family:var(--f-code);font-size:13px;color:var(--muted);font-weight:600}
+h3{font-size:15px;font-weight:600}
+section{padding-top:44px;scroll-margin-top:80px}
+.lede{color:var(--muted);max-width:66ch;margin:6px 0 18px}
+p{margin:0}
+code{font-family:var(--f-code);font-size:12.5px;font-weight:600;background:var(--sunk);padding:1px 5px;border-radius:4px}
+.chip{display:inline-block;font-family:var(--f-code);font-size:12px;font-weight:600;line-height:1.6;padding:0 7px;border-radius:5px;background:var(--sunk);color:var(--fg);white-space:nowrap;vertical-align:baseline}
+.l1{--cb:var(--l1-bg);--cf:var(--l1)} .l2{--cb:var(--l2-bg);--cf:var(--l2)} .l3{--cb:var(--l3-bg);--cf:var(--l3)}
+.cz{--cb:var(--cz-bg);--cf:var(--cz)} .sz{--cb:var(--sz-bg);--cf:var(--sz)}
+.ty{--cb:var(--ty-bg);--cf:var(--ty)} .sc{--cb:var(--sc-bg);--cf:var(--sc)} .acc{--cb:var(--accent-soft);--cf:var(--accent)}
+.chip.l1,.chip.l2,.chip.l3,.chip.cz,.chip.sz,.chip.ty,.chip.sc,.chip.acc{background:var(--cb);color:var(--cf)}
+.chip.mix{background:linear-gradient(90deg,var(--cz-bg) 50%,var(--sz-bg) 50%);color:var(--fg)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 13px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--sunk);font-weight:600}
+a{color:var(--accent)}
+.brandmark{text-decoration:none;color:var(--fg)}
+nav.pages{display:flex;flex-wrap:wrap;gap:2px}
+nav.pages a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.pages a[aria-current]{background:var(--accent-soft);color:var(--accent)}
+nav.pages a:hover{background:var(--sunk);color:var(--fg)}
+header.top .wrap.sub{padding-block:0 8px;border-top:1px solid var(--line)}
+header.top .wrap.sub nav.sections{flex-wrap:nowrap;overflow-x:auto;padding-top:6px}
+nav.sections a{white-space:nowrap}
+main section{padding-top:40px}
+main h1{font-size:34px;margin-top:28px}
+main h3{font-size:18px;margin:26px 0 8px}
+main h4{font-size:15.5px;margin:20px 0 6px}
+main h5,main h6{font-size:14.5px;margin:16px 0 6px}
+main p{margin:8px 0}
+main ul,main ol{padding-left:22px;margin:8px 0}
+main li+li{margin-top:3px}
+.src{font-size:12.5px;color:var(--muted)}
+blockquote{margin:12px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:6px 16px}
+pre{overflow-x:auto;background:var(--sunk);border-radius:8px;padding:12px 14px;font-size:13px}
+pre code{background:none;padding:0;font-weight:500}
+pre.mermaid{background:var(--surface);border:1px solid var(--line)}
+.ext{border-bottom:1px dotted var(--muted)}
+.find{padding-top:18px}
+.find input{font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:min(100%,420px)}
+.find input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.find .count{font-size:13px;color:var(--muted);margin-left:10px}
+mark{background:var(--l1-bg);color:var(--fg);border-radius:3px}
+details.fold{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+details.fold summary{cursor:pointer;padding:11px 16px;font-weight:600;font-size:14.5px;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::before{content:"+";font-family:var(--f-code);color:var(--muted);width:12px;flex:none}
+details.fold[open] summary::before{content:"–"}
+details.fold summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+details.fold .body{padding:0 16px 14px 38px}
+details.fold .meta{font-size:13px;color:var(--muted)}
+details.fold blockquote{background:var(--sunk);border:0;border-radius:8px}
+.btn{font:inherit;font-size:13px;font-weight:500;padding:7px 12px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;min-height:36px}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:18px}
+.card{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent)}
+.card span{font-size:13px;color:var(--muted)}
+.foot{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;margin-top:40px}
+.hide{display:none!important}
+@media (max-width:700px){main h1{font-size:28px}}
+[id]{scroll-margin-top:120px}
+</style></head><body>
+<header class="top"><div class="wrap">
+<a class="brandmark" href="index.html">CS Hub</a>
+<nav class="pages" aria-label="Hub sections"><a href="brands.html" aria-current=page>Brands</a><a href="toolkit.html">Toolkit</a><a href="channels.html">Channels &amp; Alerts</a></nav>
+</div><div class="wrap sub"><nav class="pages" aria-label="In this group"><a href="mamafique.html" aria-current=page>Mamafique</a><a href="vitalbloo.html">VitalBloo</a><a href="xinyou.html">Senior brands</a></nav></div><div class="wrap sub"><nav class="sections" aria-label="Sections"><a href="#overview">Mamafique (MA) playbook paths</a><a href="#cancellation">Cancellation</a><a href="#change-order">Change order</a><a href="#address">Address</a><a href="#delivery">Delivery</a><a href="#returns">Returns &amp; refunds</a><a href="#exchange">Exchanges</a><a href="#damage">Damaged item</a><a href="#wrong-missing">Wrong or missing item</a><a href="#out-of-stock">Out of stock</a><a href="#product-general">Product questions &amp; general (MA-GEN, MA-QLT)</a></nav></div></header>
+<main class="wrap"><div class="find"><input type="search" id="q" placeholder="Find on this page (code, template, word)" aria-label="Find on this page"></div><section id="overview"><h2><span class="n">01</span>Mamafique (MA) playbook paths</h2><p>Each topic page gives the paths an agent follows, step by step. It starts from the <strong>route</strong> and never assumes Shopify is where the change happens. Customer wording is in the <a href="templates.html#overview">Template Library</a> and the <a href="scripts.html#overview">Scripts Library</a>. These pages link to them and never copy them.</p>
+<h3 id="overview--routes-check-first-every-time">Routes (check first, every time)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Fulfills</th>
+<th>Check / act in</th>
+<th>Contact</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ShiptQuick (US 3PL)</td>
+<td>Leggings</td>
+<td>ShipHero</td>
+<td>#mamafique_shiptquick (Rocky / Lindsey)</td>
+<td><code>MA-SH</code></td>
+</tr>
+<tr>
+<td>Zendrop (overseas)</td>
+<td>All non-legging items</td>
+<td>Zendrop app in Shopify (agents change unpaid, unfulfilled orders)</td>
+<td>/ZD Ticket in #mamafique_zendrop (Aleli)</td>
+<td><code>MA-ZD</code></td>
+</tr>
+<tr>
+<td>Amazon US stock</td>
+<td>Out-of-stock leggings (backup)</td>
+<td>MF-AMZ form</td>
+<td>#cs-ma-amz</td>
+<td><code>MA-AMZ</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Mixed orders:</strong> handle each line item by its own route. Send one email to the customer and submit one request for the total.</li>
+<li><strong>California:</strong> every request goes to #cs-ca-orders instead of #cs-order-requests or #cs-returns.</li>
+<li><strong>Where it ships from (to customers):</strong> leggings "ship from the US"; Zendrop items "ship from our international warehouse". Never name Zendrop or a country.</li>
+<li><strong>Zendrop changes (Zendrop team, Dec 2026):</strong> a Shopify hold or cancellation syncs to Zendrop, but always check the Zendrop app. <strong>Not paid and not fulfilled in the app</strong> → the agent makes the change there (variant, address, cancel) and checks it took, then posts a plain message in #mamafique_zendrop (order #, what changed) so Zendrop has it on record. <strong>Paid in the app</strong> (hold, variant or address change) or <strong>a cancel with tracking</strong> → send a <strong>/ZD Ticket</strong> in #mamafique_zendrop (Aleli handles it). The /ZD Ticket is also used for shipping updates or an ETA, and for lost, damaged or wrong items with proof; it's the same workflow as the ZD Ticket button in #cs-general. ZD Assistance isn't used: agents have the same Zendrop access as @processor. The old Inbound / Outbound order issue forms are gone. Order issues Zendrop raises: Zendrop app → Order Issues → Raised by Supplier → Awaiting Confirmation → Review. <strong>@processor checks this tab daily</strong>; agents don't need to.</li>
+<li><strong>How to use the tools:</strong> Notion CX Email → Fulfillment Platforms: <a href="https://app.notion.com/p/ShipHero-435282d62fc280efbae1d1dc37078679" target="_blank" rel="noopener">ShipHero</a> (search, order history, hold check, address and item edits) and <a href="https://app.notion.com/p/Zendrop-42f282d62fc2809bb0c0ddb88d99a545" target="_blank" rel="noopener">Zendrop</a> (open it from Shopify → Apps, search by order date). Shopify stays the main reference; ShipHero and the Zendrop app confirm what synced.</li>
+</ul>
+<h3 id="overview--topics">Topics</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Code</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cancellation</td>
+<td><code>MA-CXL</code></td>
+<td><a href="#cancellation">cancellation.md</a></td>
+</tr>
+<tr>
+<td>Change order</td>
+<td><code>MA-CHG</code></td>
+<td><a href="#change-order">change-order.md</a></td>
+</tr>
+<tr>
+<td>Address</td>
+<td><code>MA-ADR</code></td>
+<td><a href="#address">address.md</a></td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td><code>MA-DLV</code></td>
+<td><a href="#delivery">delivery.md</a></td>
+</tr>
+<tr>
+<td>Returns &amp; refunds</td>
+<td><code>MA-RTN</code></td>
+<td><a href="#returns">returns.md</a></td>
+</tr>
+<tr>
+<td>Exchanges</td>
+<td><code>MA-EXC</code></td>
+<td><a href="#exchange">exchange.md</a></td>
+</tr>
+<tr>
+<td>Damaged item</td>
+<td><code>MA-DMG</code></td>
+<td><a href="#damage">damage.md</a></td>
+</tr>
+<tr>
+<td>Wrong or missing item</td>
+<td><code>MA-WRG</code></td>
+<td><a href="#wrong-missing">wrong-missing.md</a></td>
+</tr>
+<tr>
+<td>Out of stock</td>
+<td><code>MA-OOS</code></td>
+<td><a href="#out-of-stock">out-of-stock.md</a></td>
+</tr>
+<tr>
+<td>Product questions &amp; general</td>
+<td><code>MA-GEN</code>, <code>MA-QLT</code></td>
+<td><a href="#product-general">product-general.md</a></td>
+</tr>
+<tr>
+<td>Escalation</td>
+<td><code>AB-ESC</code></td>
+<td>all-brand: <a href="templates.html#escalation">templates/escalation.md</a></td>
+</tr>
+<tr>
+<td>Order alerts</td>
+<td><code>OA-</code></td>
+<td>all-brand: <a href="order-alerts.html#overview">order-alerts/README.md</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Codes and the internal note format: <a href="codes.html#codes">CODES.md</a>.</p></section><section id="cancellation"><h2><span class="n">02</span>Mamafique: Cancellation (MA-CXL)</h2><blockquote>
+<p><strong>Start here</strong></p>
+<ol>
+<li>Open the order in Shopify (<code>SPY</code>). For each item, note its route: leggings = ShiptQuick (<code>MA-SH</code>), everything else = Zendrop (<code>MA-ZD</code>).</li>
+<li>Check the status where the item is fulfilled, not only in Shopify: ShipHero for leggings, the Zendrop app for Zendrop items.</li>
+<li>Pick the path:</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>What the customer wants</th>
+<th>Status</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cancel the whole order</td>
+<td>Not shipped</td>
+<td><a href="#cancellation--cancel-whole-order-not-shipped">MA-CXL-01</a></td>
+</tr>
+<tr>
+<td>Cancel the whole order</td>
+<td>Label created, no scans yet</td>
+<td><a href="#cancellation--cancel-label-created-no-scans">MA-CXL-02</a></td>
+</tr>
+<tr>
+<td>Cancel the whole order</td>
+<td>Moving (carrier scans)</td>
+<td><a href="#cancellation--cancel-shipped">MA-CXL-03</a></td>
+</tr>
+<tr>
+<td>Remove add-on item(s) only</td>
+<td>Any</td>
+<td><a href="#cancellation--remove-add-on-items">MA-CXL-04</a></td>
+</tr>
+<tr>
+<td>Duplicate order / ordered by mistake</td>
+<td>Any</td>
+<td><a href="#cancellation--duplicate-or-ordered-by-mistake">MA-CXL-05</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<h3 id="cancellation--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No reason given</td>
+<td>Send <strong>Ask for Reason</strong> first.</td>
+</tr>
+<tr>
+<td>Offer ladder</td>
+<td><strong>Not shipped:</strong> 25% → 35% → cancel. Duplicate / mistake starts at 35%. <strong>Shipped, in transit:</strong> 25% → 35% → 40% if asked → 50% final (no approval) → refuse or return.</td>
+</tr>
+<tr>
+<td>Asks for more than the current offer</td>
+<td><strong>40% Counter-Offer</strong>. Above 40%: Agent Form in #cs-general (Goodwill Approval).</td>
+</tr>
+<tr>
+<td>Medical reason or miscarriage (RNA)</td>
+<td>No offers. Go straight to the cancel step.</td>
+</tr>
+<tr>
+<td>High risk (by level)</td>
+<td><strong>Level 1</strong> social-media review threat → keep handling, offers as normal. <strong>Level 2</strong> vague "I'll post this online" → ask in #cs-general. <strong>Level 3</strong> bank dispute or chargeback (threatened or filed), BBB, regulator, lawyer, false-ad report → full refund, no offers, no approval; request type <strong>ESC/HR</strong>. See <a href="templates.html#escalation">Escalation</a>.</td>
+</tr>
+<tr>
+<td>California</td>
+<td>One 35% offer, then honor. Requests go to #cs-ca-orders.</td>
+</tr>
+<tr>
+<td>No reply</td>
+<td>Snooze 1 day after every offer. One follow-up. Still no reply: <strong>not shipped → honor the cancel</strong>; shipped → close, offer left open.</td>
+</tr>
+<tr>
+<td>Whole order cancelled (incl. advised to refuse)</td>
+<td>Submit the VIP cancellation (VIP playbook).</td>
+</tr>
+<tr>
+<td>Every request</td>
+<td>CS Order Request in #cs-order-requests (CA: #cs-ca-orders): partial refund for an accepted offer, or cancel + refund.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="cancellation--cancel-whole-order-not-shipped">Cancel: whole order, not shipped</h3>
+<p>Code: <code>MA-CXL-01</code></p>
+<p><strong>Leggings (ShiptQuick)</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Put the order on hold in <strong>Shopify and ShipHero</strong> right away. Add a Shopify timeline comment: why it's on hold.</td>
+<td>Ask for Reason if needed</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Offer 25%. Snooze 1 day.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--unfulfilled--25-retention-offer">Whole Order – Unfulfilled – 25%</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Declined → offer 35%. Snooze 1 day.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--unfulfilled--35-retention-offer">Whole Order – Unfulfilled – 35%</a></td>
+</tr>
+<tr>
+<td>S4a</td>
+<td><strong>Accepted:</strong> release the hold in Shopify and ShipHero. CS Order Request (partial refund). Close.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--retention-accepted">Retention Accepted</a></td>
+</tr>
+<tr>
+<td>S4b</td>
+<td><strong>Declined, RNA, high risk or no reply:</strong> keep the hold (don't release). CS Order Request (cancel + full refund). Shopify timeline comment. VIP cancellation. Close.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--cancelled">Whole Order – Cancelled</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zendrop items</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Hold in Shopify, then check the order in the <strong>Zendrop app</strong>. Not paid → the hold synced; you handle it. <strong>Paid in the app</strong> → send a /ZD Ticket in #mamafique_zendrop to hold it (order #, item); a Shopify hold doesn't reach a paid order. Don't wait for the customer's answer.</td>
+<td>Ask for Reason if needed</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Offer 25%. Snooze 1 day.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--unfulfilled--25-retention-offer">Whole Order – Unfulfilled – 25%</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Declined → offer 35%. Snooze 1 day.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--unfulfilled--35-retention-offer">Whole Order – Unfulfilled – 35%</a></td>
+</tr>
+<tr>
+<td>S4a</td>
+<td><strong>Accepted:</strong> release the hold in Shopify and check the app. A /ZD Ticket was sent → tell Zendrop in its thread to keep the order. CS Order Request (partial refund). Close.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--retention-accepted">Retention Accepted</a></td>
+</tr>
+<tr>
+<td>S4b</td>
+<td><strong>Declined, RNA, high risk or no reply:</strong> cancel. Not paid: CS Order Request (cancel + full refund), then check the Zendrop app shows it cancelled (if not, cancel it there: release the Shopify hold first, then Actions → Cancel, and post a plain message in #mamafique_zendrop for the record). Paid: wait for Zendrop's confirmation (snooze 24 hrs, follow up in the thread). Shopify timeline note, VIP cancellation. Close.</td>
+<td>Waiting: <a href="templates.html#cancellation--ab--cancellation--request-sent-to-fulfillment-team">Request Sent to Fulfillment Team</a> · Confirmed: <a href="templates.html#cancellation--ab--cancellation--whole-order--cancelled">Whole Order – Cancelled</a></td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Fulfilled in the app or Zendrop says it shipped → <a href="#cancellation--cancel-shipped">MA-CXL-03</a>.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Mixed order:</strong> run both tables. One email to the customer, one CS Order Request for the total.</p>
+<p>📞 <strong>Phone</strong></p>
+<ul>
+<li>Leggings: ✅ finish on the call (hold, 25% → 35%, request).</li>
+<li>Zendrop: ✅ not paid in the Zendrop app → make the offers and cancel on the call, then check the app. Paid or tracking exists → ↪️ send a /ZD Ticket and <a href="scripts.html#phone-basics--5-handoff-to-the-email-team">hand off</a>.</li>
+</ul>
+<hr />
+<h3 id="cancellation--cancel-label-created-no-scans">Cancel: label created, no scans</h3>
+<p>Code: <code>MA-CXL-02</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Leggings: post in #mamafique_shiptquick for Rocky / Lindsey: "Order [#] has a label but no movement. Customer wants to cancel. Can we stop the shipment? Tracking: [#]". (ShipHero has no stop button.) Zendrop: tracking exists → send a /ZD Ticket in #mamafique_zendrop to check if it can still be cancelled.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--request-sent-to-fulfillment-team">Request Sent to Fulfillment Team</a> and say the stop isn't guaranteed</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>While waiting, run the offers as in <code>MA-CXL-01</code> S2–S3.</td>
+<td>25% → 35%</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>Stopped:</strong> finish as <code>MA-CXL-01</code> S4a / S4b.</td>
+<td></td>
+</tr>
+<tr>
+<td>S4</td>
+<td><strong>Not stopped / already moving:</strong> go to <a href="#cancellation--cancel-shipped">MA-CXL-03</a> S3 (offers already made).</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ↪️ make the offers on the call, hand off, then post the stop request linking the handoff.</p>
+<hr />
+<h3 id="cancellation--cancel-shipped">Cancel: shipped</h3>
+<p>Code: <code>MA-CXL-03</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Check tracking (<code>TRK</code>). Explain it's on its way and can't be stopped. Offer 25%. Snooze 1 day.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--shipped--25-retention-offer">Whole Order – Shipped – 25%</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Declined → offer 35%. Snooze 1 day.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--shipped--35-retention-offer">Whole Order – Shipped – 35%</a></td>
+</tr>
+<tr>
+<td>S2b</td>
+<td>Asks for more → 40%. Declined at 35% or 40% → <strong>50% final</strong>, no approval (all brands, in transit). Snooze 1 day.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--40-counter-offer">40% Counter-Offer</a>, <a href="templates.html#cancellation--ab--cancellation--shipped--50-final-offer">Shipped – 50% Final Offer</a></td>
+</tr>
+<tr>
+<td>S3a</td>
+<td><strong>Accepted:</strong> CS Order Request (partial refund). Close.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--retention-accepted">Retention Accepted</a></td>
+</tr>
+<tr>
+<td>S3b</td>
+<td><strong>Declined:</strong> give the two options, refuse delivery or return. VIP cancellation. Snooze 5–7 business days.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--shipped--refuse-delivery-or-return">Shipped – Refuse Delivery or Return</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td><strong>Refused:</strong> once tracking shows refused / returning to sender (leggings or Zendrop), CS Order Request (refund). Close. <strong>Accepted the package instead:</strong> go to <a href="templates.html#returns--2-mamafique-ma">Returns</a> (<code>MA-RTN</code>).</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--cancelled">Whole Order – Cancelled</a></td>
+</tr>
+<tr>
+<td>—</td>
+<td><strong>High risk:</strong> full refund honoring the website, no form. <strong>Dispute filed:</strong> <a href="templates.html#escalation">Escalation</a>.</td>
+<td><a href="templates.html#escalation">Escalation – High Risk – Full Refund</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>No reply after the follow-up: close with the offer left open.</p>
+<p>📞 <strong>Phone:</strong> ✅ offers and the refuse-or-return options on the call. Request submitted by the phone agent.</p>
+<hr />
+<h3 id="cancellation--remove-add-on-items">Remove add-on items</h3>
+<p>Code: <code>MA-CXL-04</code></p>
+<p>Same steps as the whole-order path for the item's status and route (<code>-01</code>, <code>-02</code> or <code>-03</code>), with these changes:</p>
+<ul>
+<li>Amounts are <strong>per item</strong>. Remove only the add-on(s); the rest of the order keeps going.</li>
+<li>Leggings, not shipped: put the hold on, ask Rocky / Lindsey in #mamafique_shiptquick to remove the item, then release the hold for the rest once they confirm.</li>
+<li>Zendrop: not paid → cancel that item in the Zendrop app (release the Shopify hold first, Actions → Cancel) and check it took, then post a plain message in #mamafique_zendrop; paid → send a /ZD Ticket to cancel that item only.</li>
+<li>Templates: <a href="templates.html#cancellation--1b-add-on-items">Add-on – Unfulfilled</a> · <a href="templates.html#cancellation--3b-add-on-items">Add-on – Shipped</a> · <a href="templates.html#cancellation--ab--cancellation--add-on--cancelled">Add-on – Cancelled</a>.</li>
+<li>No VIP cancellation (the order isn't fully cancelled).</li>
+</ul>
+<p>📞 <strong>Phone:</strong> same as the whole-order path for that status.</p>
+<hr />
+<h3 id="cancellation--duplicate-or-ordered-by-mistake">Duplicate or ordered by mistake</h3>
+<p>Code: <code>MA-CXL-05</code></p>
+<ul>
+<li>Confirm which order to keep (check both in Shopify).</li>
+<li>Start at <strong>35%</strong> on the order to cancel (<a href="templates.html#cancellation--1c-duplicate-order--ordered-by-mistake-start-at-35">Duplicate – Unfulfilled – 35%</a> / <a href="templates.html#cancellation--3c-duplicate-order-start-at-35">Duplicate – Shipped – 35%</a>), then follow <code>-01</code>, <code>-02</code> or <code>-03</code> for its status from the cancel step.</li>
+<li>VIP cancellation only if the customer has no order left.</li>
+</ul>
+<p>📞 <strong>Phone:</strong> same as the whole-order path for that status.</p>
+<hr />
+<h3 id="cancellation--internal-note">Internal note</h3>
+<pre><code>CA Customer? No
+Concern/s: Cancel request, order unfulfilled (leggings)
+Action Taken / Path: MA-CXL-01 S4b (25% and 35% declined) → cancelled
+Checked: SPY, MA-SH (not picked)
+Slack/Reign Link: [CS Order Request link]
+Status: Closed
+</code></pre>
+<h3 id="cancellation--gaps">Gaps</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div></section><section id="change-order"><h2><span class="n">03</span>Mamafique: Change order (MA-CHG)</h2><p>Size, color or item swaps and quantity changes. <strong>Removing an add-on they didn't mean to buy = cancellation</strong> (<a href="#cancellation--remove-add-on-items">MA-CXL-04</a>). <strong>Shipping address:</strong> <a href="#address">address.md</a>.</p>
+<blockquote>
+<p><strong>Start here</strong></p>
+<ol>
+<li>Open the order in Shopify (<code>SPY</code>). Leggings = ShiptQuick (<code>MA-SH</code>), everything else = Zendrop (<code>MA-ZD</code>).</li>
+<li>Check the status in ShipHero / the Zendrop app.</li>
+<li>Not clear what they want? Send <a href="templates.html#change-order--ab--change-order--ask-for-details">Ask for Details</a> first.</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>What the customer wants</th>
+<th>Status</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Swap size / color / item, or fewer items</td>
+<td>Not shipped</td>
+<td><a href="#change-order--swap-or-fewer-items-not-shipped">MA-CHG-01</a></td>
+</tr>
+<tr>
+<td>Add items</td>
+<td>Not shipped</td>
+<td><a href="#change-order--add-items">MA-CHG-02</a></td>
+</tr>
+<tr>
+<td>Any change</td>
+<td>Shipped (or the stop failed)</td>
+<td><a href="#change-order--shipped">MA-CHG-03</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<h3 id="change-order--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hold</td>
+<td>Hold the order while the change is made (leggings: hold in Shopify, then check ShipHero's <strong>History</strong> shows it; ShipHero then reads "Shipped", which is the hold, not a shipment). Zendrop: a Shopify hold does <strong>not</strong> stop Zendrop, so hold in Shopify <strong>and</strong> send a /ZD Ticket in #mamafique_zendrop.</td>
+</tr>
+<tr>
+<td>Confirm</td>
+<td>Tell the customer it's done only after the change is confirmed.</td>
+</tr>
+<tr>
+<td>Fewer items</td>
+<td>Refund the difference. No fee, no retention offers (it's a change, not a cancel).</td>
+</tr>
+<tr>
+<td>More items or a pricier item</td>
+<td>Invoice for the difference via CS Order Request. The extra ships as a separate order.</td>
+</tr>
+<tr>
+<td>New size / color out of stock</td>
+<td><a href="templates.html#out-of-stock">Out of stock</a> (<code>MA-OOS</code>).</td>
+</tr>
+<tr>
+<td>California</td>
+<td>Requests go to #cs-ca-orders.</td>
+</tr>
+<tr>
+<td>Timeline</td>
+<td>Shopify timeline comment for every change: what changed and why.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="change-order--swap-or-fewer-items-not-shipped">Swap or fewer items, not shipped</h3>
+<p>Code: <code>MA-CHG-01</code></p>
+<p><strong>Leggings (ShiptQuick)</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Confirm the exact item, new size / color / quantity. Hold in Shopify and ShipHero.</td>
+<td><a href="templates.html#change-order--ab--change-order--ask-for-details">Ask for Details</a> if needed</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Update the item in Shopify and edit size / quantity in ShipHero yourself. Ask Rocky / Lindsey in #mamafique_shiptquick only if a label already exists.</td>
+<td>Waiting on ShiptQuick: <a href="templates.html#change-order--ab--change-order--request-sent-to-fulfillment-team">Request Sent to Fulfillment Team</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Fewer items or cheaper item → CS Order Request (partial refund of the difference).</td>
+<td></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Release the hold. Timeline comment. Close.</td>
+<td><a href="templates.html#change-order--ab--change-order--unfulfilled--order-updated">Unfulfilled – Order Updated</a></td>
+</tr>
+<tr>
+<td>S5</td>
+<td>ShiptQuick says it already shipped → <a href="#change-order--shipped">MA-CHG-03</a>.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zendrop items</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Confirm the details. Hold in Shopify, then check the order in the <strong>Zendrop app</strong>.</td>
+<td><a href="templates.html#change-order--ab--change-order--ask-for-details">Ask for Details</a> if needed</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>Not paid and not fulfilled in the app:</strong> make the change yourself in the Zendrop app (variant / SKU, quantity, remove an item) and in Shopify; check it took in the app. Then post a plain message in #mamafique_zendrop (order #, what you changed) so Zendrop has it on record. <strong>Paid in the app:</strong> send a /ZD Ticket in #mamafique_zendrop (order #, item, from → to); snooze 24 hrs, follow up in the thread.</td>
+<td>Waiting on Zendrop: <a href="templates.html#change-order--ab--change-order--request-sent-to-fulfillment-team">Request Sent to Fulfillment Team</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Done (by you or Zendrop). Fewer items or cheaper item → CS Order Request (partial refund). Timeline comment. Close.</td>
+<td><a href="templates.html#change-order--ab--change-order--unfulfilled--order-updated">Unfulfilled – Order Updated</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Fulfilled in the app or Zendrop says it shipped → <a href="#change-order--shipped">MA-CHG-03</a>.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone</strong></p>
+<ul>
+<li>Leggings: ✅ finish on the call once Shopify and ShipHero are updated. ↪️ if ShiptQuick has to make it.</li>
+<li>Zendrop: ✅ finish on the call when the order isn't paid in the Zendrop app. Paid → ↪️ send a /ZD Ticket and <a href="scripts.html#phone-basics--5-handoff-to-the-email-team">hand off</a>.</li>
+</ul>
+<hr />
+<h3 id="change-order--add-items">Add items</h3>
+<p>Code: <code>MA-CHG-02</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Confirm the items, sizes and quantity, and the price. The current order is <strong>not</strong> held; it keeps going.</td>
+<td></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>CS Order Request in #cs-order-requests for a new order + invoice for the extra items. Snooze until paid.</td>
+<td><a href="templates.html#change-order--ab--change-order--adding-items--invoice-sent">Adding Items – Invoice Sent</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Paid → the extra items ship as a separate order. Close. Not paid after one follow-up → close.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ the phone agent submits the CS Order Request and tells the customer to watch for the invoice email.</p>
+<hr />
+<h3 id="change-order--shipped">Shipped</h3>
+<p>Code: <code>MA-CHG-03</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Explain it can't be changed now. Give tracking (<code>TRK</code>). Close.</td>
+<td><a href="templates.html#change-order--ab--change-order--shipped--cant-change">Shipped – Can't Change</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Wrong size / color once delivered → <a href="templates.html#exchange">Exchanges</a> (<code>MA-EXC</code>). Wants more → new order on the site. Doesn't want it at all → <a href="#cancellation--cancel-shipped">MA-CXL-03</a>.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ finish on the call.</p>
+<hr />
+<h3 id="change-order--internal-note">Internal note</h3>
+<pre><code>CA Customer? No
+Concern/s: Size change M → L, leggings, unfulfilled
+Action Taken / Path: MA-CHG-01 S4 → updated
+Checked: SPY, MA-SH (not picked)
+Slack/Reign Link: —
+Status: Closed
+</code></pre></section><section id="address"><h2><span class="n">04</span>Mamafique: Address (MA-ADR)</h2><blockquote>
+<p><strong>Start here</strong></p>
+<ol>
+<li>Open the order in Shopify (<code>SPY</code>). Leggings = ShiptQuick (<code>MA-SH</code>), everything else = Zendrop (<code>MA-ZD</code>).</li>
+<li>Check the status in ShipHero / the Zendrop app.</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer wants a new shipping address, not shipped (incl. label created, no scans)</td>
+<td><a href="#address--change-address-not-shipped">MA-ADR-01</a></td>
+</tr>
+<tr>
+<td>Customer wants a new shipping address, shipped</td>
+<td><a href="#address--change-address-shipped">MA-ADR-03</a></td>
+</tr>
+<tr>
+<td>We found a problem with the address (order alert, warehouse)</td>
+<td><a href="#address--address-problem-found-by-us">MA-ADR-04</a></td>
+</tr>
+<tr>
+<td>Billing address</td>
+<td><a href="#address--billing-address">MA-ADR-06</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>PO Box / APO / FPO:</strong> no action for Mamafique (not XinYou-fulfilled).</p>
+</blockquote>
+<h3 id="address--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complete address first</td>
+<td>Street and number, apartment / unit, city, state, ZIP, phone. Check it (Shopify suggestion, past orders, Maps or USPS) before you submit.</td>
+</tr>
+<tr>
+<td>Hold</td>
+<td>Hold while the address is changed (leggings: hold in Shopify, then check ShipHero's <strong>History</strong> shows it; ShipHero then reads "Shipped", which is the hold, not a shipment). Zendrop: a Shopify hold does <strong>not</strong> stop Zendrop, so hold in Shopify <strong>and</strong> send a /ZD Ticket in #mamafique_zendrop.</td>
+</tr>
+<tr>
+<td>Confirm</td>
+<td>Tell the customer only after the change is confirmed.</td>
+</tr>
+<tr>
+<td>California</td>
+<td>Check shipping and billing. A CA address → requests go to #cs-ca-orders.</td>
+</tr>
+<tr>
+<td>Timeline</td>
+<td>Shopify timeline comment: old → new address, who changed it.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="address--change-address-not-shipped">Change address, not shipped</h3>
+<p>Code: <code>MA-ADR-01</code></p>
+<p><strong>Leggings (ShiptQuick)</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Get and check the full address. Hold in Shopify and ShipHero.</td>
+<td><a href="templates.html#address--ab--address--change--ask-for-address">Ask for Address</a> if incomplete</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Update the address in Shopify and ShipHero. Label already created → ask Rocky / Lindsey in #mamafique_shiptquick to update or stop it.</td>
+<td>Waiting on ShiptQuick: <a href="templates.html#address--ab--address--change--request-sent-to-fulfillment-team">Request Sent to Fulfillment Team</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Release the hold. Timeline comment. Close.</td>
+<td><a href="templates.html#address--ab--address--change--unfulfilled--address-updated">Unfulfilled – Address Updated</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>ShiptQuick says it already shipped → <a href="#address--change-address-shipped">MA-ADR-03</a>.</td>
+<td><a href="templates.html#address--ab--address--change--fulfillment-team-could-not-update">Fulfillment Team Could Not Update</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zendrop items</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Get and check the full address. Hold in Shopify, then check the order in the <strong>Zendrop app</strong>.</td>
+<td><a href="templates.html#address--ab--address--change--ask-for-address">Ask for Address</a> if incomplete</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>Not paid and not fulfilled in the app:</strong> update the address in Shopify and in the Zendrop app (customer details); check it took in the app. Then post a plain message in #mamafique_zendrop (order #, what you changed) so Zendrop has it on record. <strong>Paid in the app:</strong> send a /ZD Ticket in #mamafique_zendrop with the new address, update Shopify too; snooze 24 hrs, follow up in the thread.</td>
+<td>Waiting on Zendrop: <a href="templates.html#address--ab--address--change--request-sent-to-fulfillment-team">Request Sent to Fulfillment Team</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Done (by you or Zendrop) → timeline comment. Close.</td>
+<td><a href="templates.html#address--ab--address--change--unfulfilled--address-updated">Unfulfilled – Address Updated</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Too late / shipped → <a href="#address--change-address-shipped">MA-ADR-03</a>.</td>
+<td><a href="templates.html#address--ab--address--change--fulfillment-team-could-not-update">Fulfillment Team Could Not Update</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Mixed order:</strong> do both. Confirm to the customer once both are done.</p>
+<p>📞 <strong>Phone</strong></p>
+<ul>
+<li>Leggings: ✅ finish on the call once Shopify and ShipHero are updated.</li>
+</ul>
+<hr />
+<h3 id="address--change-address-shipped">Change address, shipped</h3>
+<p>Code: <code>MA-ADR-03</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Give tracking (<code>TRK</code>) and the courier's contact for a redirect (not guaranteed). Suggest picking it up at the old address, or asking whoever is there to hold or refuse it. Snooze until delivery or update.</td>
+<td><a href="templates.html#address--ab--address--change--shipped--contact-courier">Shipped – Contact Courier</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Redirect not possible → one-time courtesy reshipment to the new address: CS Order Request (reship). Close.</td>
+<td><a href="templates.html#address--ab--address--change--shipped--one-time-courtesy-reshipment">Shipped – One-Time Courtesy Reshipment</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Comes back to sender → <a href="templates.html#delivery--5-delivery-problem">Delivery</a> (<code>MA-DLV</code>).</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ S1 on the call. ↪️ hand off if a reshipment is needed later.</p>
+<hr />
+<h3 id="address--address-problem-found-by-us">Address problem found by us</h3>
+<p>Code: <code>MA-ADR-04</code> (from #cs-order-alerts: <code>OA-ADR-02</code> Address Issue Detected)</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Check the hold in Shopify. Try to fix it yourself: Shopify suggestion, past orders, Maps, USPS.</td>
+<td></td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>Fixable:</strong> update it (leggings: Shopify + ShipHero; Zendrop: Shopify + the Zendrop app, or a /ZD Ticket if paid in the app). No email needed.</td>
+<td></td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>Not fixable:</strong> email the customer. Snooze 1 day, one follow-up.</td>
+<td><a href="templates.html#address--ab--address--outbound--incomplete-address">Outbound – Incomplete Address</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Address received → as <code>MA-ADR-01</code> S2. No reply after the follow-up → keep the hold, tag "unresponsive", Shopify timeline note.</td>
+<td></td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Release: leggings → Shopify + ShipHero (if ShiptQuick placed the hold, ask Rocky / Lindsey). Zendrop → release in Shopify and check the app; Zendrop placed the hold → only after Zendrop confirms.</td>
+<td></td>
+</tr>
+<tr>
+<td>—</td>
+<td>Comment in the alert's Slack thread for every action.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> outbound email only. If the customer calls about it, take the address on the call and finish as <code>MA-ADR-01</code>.</p>
+<hr />
+<h3 id="address--billing-address">Billing address</h3>
+<p>Code: <code>MA-ADR-06</code></p>
+<p>Billing doesn't affect shipping. Reply with <a href="templates.html#address--ab--address--change-billing-address">Change Billing Address</a>. A CA billing address makes it a California customer (#cs-ca-orders for any request).</p>
+<p>📞 <strong>Phone:</strong> ✅ finish on the call.</p>
+<hr />
+<h3 id="address--internal-note">Internal note</h3>
+<pre><code>CA Customer? No
+Concern/s: Address change, Zendrop item, unfulfilled
+Action Taken / Path: MA-ADR-01 S3 → updated by Zendrop
+Checked: SPY, MA-ZD (processing)
+Slack/Reign Link: [#mamafique_zendrop thread]
+Status: Closed
+</code></pre></section><section id="delivery"><h2><span class="n">05</span>Mamafique: Delivery (MA-DLV)</h2><blockquote>
+<p><strong>Start here</strong></p>
+<ol>
+<li>Open the order in Shopify (<code>SPY</code>). Leggings = ShiptQuick (<code>MA-SH</code>), everything else = Zendrop (<code>MA-ZD</code>). Mixed orders ship as <strong>two parcels</strong>: leggings arrive first.</li>
+<li>Open the tracking (<code>TRK</code>), local carrier site if there is one.</li>
+<li>Check Gorgias for an open ticket on the same order. Continue there.</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tracking shows</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not shipped / no label</td>
+<td><a href="#delivery--not-shipped-yet">MA-DLV-01</a></td>
+</tr>
+<tr>
+<td>Label created, no carrier scan</td>
+<td><a href="#delivery--label-created-no-scan">MA-DLV-02</a></td>
+</tr>
+<tr>
+<td>Moving</td>
+<td><a href="#delivery--in-transit-or-delayed">MA-DLV-03</a></td>
+</tr>
+<tr>
+<td>No new scan for days</td>
+<td><a href="#delivery--no-movement-or-lost">MA-DLV-04</a></td>
+</tr>
+<tr>
+<td>Failed attempt, pickup, returning to sender</td>
+<td><a href="#delivery--delivery-problem">MA-DLV-05</a></td>
+</tr>
+<tr>
+<td>Delivered, customer doesn't have it</td>
+<td><a href="#delivery--delivered-not-received-dnr">MA-DLV-06</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<h3 id="delivery--who-to-ask">Who to ask</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Not shipped / label only</th>
+<th>Moving or stuck at the carrier</th>
+<th>Reship</th>
+<th>Refund (customer declines reship + SPECIAL25)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leggings (ShiptQuick)</td>
+<td>Rocky / Lindsey in #mamafique_shiptquick</td>
+<td><strong>Courier only.</strong> ShiptQuick has no control over the carrier.</td>
+<td>CS Order Request</td>
+<td>CS Order Request, right away</td>
+</tr>
+<tr>
+<td>Zendrop items</td>
+<td>/ZD Ticket in #mamafique_zendrop</td>
+<td>/ZD Ticket in #mamafique_zendrop</td>
+<td>Send a /ZD Ticket</td>
+<td><strong>Supplier first:</strong> report it with a /ZD Ticket; refund once Zendrop confirms. Customer escalates over the wait → tag Steve, who decides on an early refund. Agent or @processor monitors until Zendrop confirms</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="delivery--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Never confirm what the route hasn't confirmed</td>
+<td>"I've asked our warehouse team and will update you within 24–48 hours."</td>
+</tr>
+<tr>
+<td>Refund asked on Lost, RTS or DNR mismatch</td>
+<td>Offer a free reship first, plus: <strong>leggings</strong> (US-based) → the customer's choice of one free item or <strong>SPECIAL25</strong>; <strong>Zendrop items</strong> (China-based) → <strong>SPECIAL25</strong> only. Refund only if they decline.</td>
+</tr>
+<tr>
+<td>Reships</td>
+<td>First one free. Second reship for the same order: Agent Form in #cs-general (Goodwill Approval).</td>
+</tr>
+<tr>
+<td>Shipping fee refund</td>
+<td>Only if the customer asks or complains about paying shipping.</td>
+</tr>
+<tr>
+<td>High risk</td>
+<td>Level 3 (bank, dispute or chargeback, BBB, regulator, lawyer, false advertising) → full refund, no offers, request type ESC/HR. See <a href="templates.html#escalation">Escalation</a>.</td>
+</tr>
+<tr>
+<td>Wording</td>
+<td>"our warehouse team", "international shipment". Never China or Amazon.</td>
+</tr>
+<tr>
+<td>California</td>
+<td>Requests go to #cs-ca-orders.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="delivery--not-shipped-yet">Not shipped yet</h3>
+<p>Code: <code>MA-DLV-01</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Within processing time → reassure. Close.</td>
+<td><a href="templates.html#delivery--ab--delivery--order-still-processing">Order Still Processing</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Past processing time → ask the route (table above). Snooze 1 day.</td>
+<td><a href="templates.html#delivery--ab--delivery--checking-with-our-team">Checking With Our Team</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Out of stock found → <a href="templates.html#out-of-stock">Out of stock</a> (<code>MA-OOS</code>). Otherwise give the update.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ S1. ↪️ S2: hand off and post to the route linking the handoff.</p>
+<hr />
+<h3 id="delivery--label-created-no-scan">Label created, no scan</h3>
+<p>Code: <code>MA-DLV-02</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Under 48 hrs → reassure. Close.</td>
+<td><a href="templates.html#delivery--ab--delivery--awaiting-carrier-pickup">Awaiting Carrier Pickup</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>48+ hrs → ask the route (leggings: Rocky / Lindsey; Zendrop: /ZD Ticket). Snooze 1 day.</td>
+<td><a href="templates.html#delivery--ab--delivery--checking-with-our-team">Checking With Our Team</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ S1. ↪️ S2.</p>
+<hr />
+<h3 id="delivery--in-transit-or-delayed">In transit or delayed</h3>
+<p>Code: <code>MA-DLV-03</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Within the delivery window → give tracking. Close.</td>
+<td><a href="templates.html#delivery--ab--delivery--in-transit--on-track">In Transit – On Track</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Past the window → explain the delay, tracking link. Shipping refund only if asked (CS Order Request).</td>
+<td><a href="templates.html#delivery--ab--delivery--in-transit--delayed">In Transit – Delayed</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Still unhappy → <strong>MAMA10</strong> code. Still upset after that → $10 store credit (CS Order Request). Close.</td>
+<td><a href="templates.html#delivery--ma--delivery--in-transit--delayed--goodwill">MA Delayed – Goodwill</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Wants to cancel → <a href="#cancellation--cancel-shipped">MA-CXL-03</a>.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ finish on the call (phone agent submits the request for a shipping refund or credit).</p>
+<hr />
+<h3 id="delivery--no-movement-or-lost">No movement or lost</h3>
+<p>Code: <code>MA-DLV-04</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>No scan 3–4 days → monitor. Snooze.</td>
+<td><a href="templates.html#delivery--ab--delivery--no-movement--monitoring">No Movement – Monitoring</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>5+ days (or "Info Received" 48+ hrs) → leggings: check the carrier's site / contact the carrier; Zendrop: ask Zendrop with a /ZD Ticket. Snooze 1 day.</td>
+<td><a href="templates.html#delivery--ab--delivery--checking-with-our-team">Checking With Our Team</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>10+ calendar days and it can't be located → lost. Zendrop: report it with a /ZD Ticket. Offer a free reship.</td>
+<td><a href="templates.html#delivery--ab--delivery--lost--free-reshipment">Lost – Free Reshipment</a></td>
+</tr>
+<tr>
+<td>S4a</td>
+<td>Accepts → reship (leggings: CS Order Request; Zendrop: send a /ZD Ticket). Close.</td>
+<td></td>
+</tr>
+<tr>
+<td>S4b</td>
+<td>Wants a refund → reship + offer (leggings: free item or SPECIAL25, their choice; Zendrop: SPECIAL25). Snooze 1 day.</td>
+<td><a href="templates.html#delivery--ab--delivery--refund-request--reshipment--special25">Refund Request – Reshipment + SPECIAL25</a></td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Declines → leggings: CS Order Request (refund), close. Zendrop: request the refund with a /ZD Ticket; refund once Zendrop refunds us.</td>
+<td>Leggings: <a href="templates.html#delivery--ab--delivery--refund-processed">Refund Processed</a> · Zendrop: <a href="templates.html#delivery--ab--delivery--refund-submitted-to-warehouse-team">Refund Submitted to Warehouse Team</a>, then Refund Processed</td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ S1, and offers in S3–S4. ↪️ anything that needs a /ZD Ticket or the carrier.</p>
+<hr />
+<h3 id="delivery--delivery-problem">Delivery problem</h3>
+<p>Code: <code>MA-DLV-05</code> (from #cs-order-alerts: <code>OA-SHIP-01</code> to <code>-04</code>)</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Tracking shows</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Failed attempt (incl. invalid address)</td>
+<td>Customer contacts the courier. Snooze 1 day.</td>
+<td><a href="templates.html#delivery--ab--delivery--failed-delivery--contact-courier">Failed Delivery – Contact Courier</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Held for pickup</td>
+<td>Give the location and deadline. Snooze 1 day.</td>
+<td><a href="templates.html#delivery--ab--delivery--available-for-pickup">Available for Pickup</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Returning / returned to sender</td>
+<td>Confirm the address, then free reship (leggings: CS Order Request; Zendrop: send a /ZD Ticket). Refund asked → <code>MA-DLV-04</code> S4b–S5.</td>
+<td><a href="templates.html#delivery--ab--delivery--returned-to-sender--free-reshipment">Returned to Sender – Free Reshipment</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>From an order alert: email only if the customer needs to act. Comment in the alert thread for every action.</p>
+<p>📞 <strong>Phone:</strong> ✅ S1–S2 on the call. S3: ✅ confirm the address on the call; ↪️ for a Zendrop reship.</p>
+<hr />
+<h3 id="delivery--delivered-not-received-dnr">Delivered not received (DNR)</h3>
+<p>Code: <code>MA-DLV-06</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S0</td>
+<td>Check the proof of delivery (POD) against the address (QA checks this). Always include the POD in the first reply. <strong>Doesn't match</strong> → report to the carrier (leggings) or Zendrop (/ZD Ticket), free reship; refund asked → reship + offer, then refund. <strong>No POD</strong> → ask the carrier (leggings) or Zendrop (/ZD Ticket), snooze 1 day.</td>
+<td><a href="templates.html#delivery--ab--delivery--dnr--pod-mismatch--free-reshipment">POD Mismatch</a> · <a href="templates.html#delivery--ab--delivery--dnr--no-pod-available">No POD</a> · <a href="templates.html#delivery--ab--delivery--refund-request--reshipment--special25">Reshipment + SPECIAL25</a></td>
+</tr>
+<tr>
+<td>S1</td>
+<td><strong>POD matches:</strong> help them look (household, neighbors, mailroom) and ask them to contact the courier. Snooze 1 day.</td>
+<td><a href="templates.html#delivery--ab--delivery--dnr--stage-1--initial-check">DNR – Stage 1</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Still missing and they complain → <strong>one-time reship at our cost</strong>, no claim needed. Confirm the address → CS Order Request (leggings) or send a /ZD Ticket in #mamafique_zendrop (Zendrop). Close.</td>
+<td><a href="templates.html#delivery--ab--delivery--dnr--stage-2--one-time-reshipment">DNR – Stage 2 – One-Time Reshipment</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Asks for a <strong>refund</strong> → they file a claim with the courier and send us a copy. Snooze 1 day. Copy received → CS Order Request (refund). <strong>Zendrop items:</strong> also send the claim in a /ZD Ticket and request the refund from Zendrop.</td>
+<td><a href="templates.html#delivery--ab--delivery--dnr--stage-3--refund--claim-copy-needed">DNR – Stage 3 – Claim Copy</a> → <a href="templates.html#delivery--ab--delivery--refund-processed">Refund Processed</a></td>
+</tr>
+<tr>
+<td>CA</td>
+<td><strong>California:</strong> reship or refund, their choice, no claim needed.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ S0–S2 on the call. ↪️ S3 (the claim copy comes by email).</p>
+<hr />
+<h3 id="delivery--internal-note">Internal note</h3>
+<pre><code>CA Customer? No
+Concern/s: Lost in transit, Zendrop item, no scan 12 days
+Action Taken / Path: MA-DLV-04 S5 (reship + SPECIAL25 declined) → refund submitted via /ZD Ticket
+Checked: SPY, TRK (last scan [date]), MA-ZD
+Slack/Reign Link: [#mamafique_zendrop thread]
+Status: Snoozed (waiting on Zendrop refund)
+</code></pre></section><section id="returns"><h2><span class="n">06</span>Mamafique: Returns &amp; refunds (MA-RTN)</h2><p>Damaged, wrong or missing items aren't returns: <a href="#damage">damage.md</a> / <a href="#wrong-missing">wrong-missing.md</a>. Size or style swap: <a href="#exchange">exchange.md</a>.</p>
+<blockquote>
+<p><strong>Start here</strong></p>
+<ol>
+<li>Open the order in Shopify (<code>SPY</code>). Note the <strong>delivery date</strong> (tracking) and which items are leggings (<code>MA-SH</code>) or Zendrop (<code>MA-ZD</code>). Check Gorgias for past exchanges or returns on these items (<code>GRS</code>).</li>
+<li>No reason given → <a href="templates.html#returns--ab--returns--ask-for-reason">Ask for Reason</a> (<code>MA-RTN-01</code>).</li>
+<li>Pick the path:</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comfort, fit or wearability issue, within 45 days of delivery, not a sale item</td>
+<td><a href="#returns--comfort-guarantee-return">MA-RTN-02</a></td>
+</tr>
+<tr>
+<td>Over 45 days, no comfort issue, sale item, already exchanged</td>
+<td><a href="#returns--not-eligible">MA-RTN-03</a></td>
+</tr>
+<tr>
+<td>Miscarriage</td>
+<td><a href="#returns--miscarriage">MA-RTN-04</a></td>
+</tr>
+<tr>
+<td>Refund sent but not received</td>
+<td><a href="#returns--refund-not-received">MA-RTN-05</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<h3 id="returns--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Our fault (damaged, wrong, defect)</td>
+<td>Not a return. No offers, no fees.</td>
+</tr>
+<tr>
+<td>Ladder</td>
+<td>Educate → free exchange → 25% keep-it → (asks for more) 40% → return. Above 40%: Agent Form in #cs-general (Goodwill Approval).</td>
+</tr>
+<tr>
+<td>California</td>
+<td>One 35% offer, then honor. Requests go to #cs-ca-orders.</td>
+</tr>
+<tr>
+<td>Fees</td>
+<td>$5 for 1 item, $4 per item for 2+. Leggings return shipping is the customer's (USPS label cost deducted, or own courier). No fee on our error or miscarriage.</td>
+</tr>
+<tr>
+<td>Where to submit</td>
+<td>Returns, refunds, partial refunds and return label (RL) requests: <strong>Returns Log in #cs-returns</strong> (CA: #cs-ca-orders). Exchanges: #cs-ma-exchanges.</td>
+</tr>
+<tr>
+<td>VIP</td>
+<td>Submit the VIP cancellation on every return (VIP playbook).</td>
+</tr>
+<tr>
+<td>Chargeback threat</td>
+<td>Early: stay calm, keep to the ladder. Several rounds in and high risk, or dispute filed → <a href="templates.html#escalation">Escalation</a>.</td>
+</tr>
+<tr>
+<td>Close</td>
+<td>Once the return is approved, the label or address is sent, and it's logged. Octo checks in on the return.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="returns--comfort-guarantee-return">Comfort Guarantee return</h3>
+<p>Code: <code>MA-RTN-02</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Educate with the fit tip for their reason. Snooze 1 day.</td>
+<td><a href="templates.html#returns--2a-educate-by-reason-step-1">2a. Educate by reason</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Still not right → offer a free exchange. Accepts → <a href="#exchange">MA-EXC</a>.</td>
+<td><a href="templates.html#returns--ma--returns--comfort-guarantee--free-exchange">Comfort Guarantee – Free Exchange</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Declines → 25% to keep it, with return info for the items in the order. Snooze 1 day.</td>
+<td><a href="templates.html#returns--2c-25-keep-it-offer--return-info-step-3">2c. 25% Keep-It</a> (Leggings / Zendrop / Mixed)</td>
+</tr>
+<tr>
+<td>S3a</td>
+<td>Asks for more → 40%. Snooze 1 day. More than 40% → Agent Form first.</td>
+<td><a href="templates.html#returns--ab--returns--40-final-offer">40% Final Offer</a></td>
+</tr>
+<tr>
+<td>S3b</td>
+<td>Accepts 25% or 40% → Returns Log (partial refund). VIP cancellation. Close.</td>
+<td><a href="templates.html#returns--ab--returns--partial-refund-processed">Partial Refund Processed</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Declines → return by route (below).</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>S4: return by route</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Items</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leggings</td>
+<td>Customer chooses: USPS label (Returns Log RL request; cost deducted) or own courier (give the return address). Ships within 7 days. VIP cancellation. Close once logged. Refund (minus fee and label cost) once received.</td>
+<td><a href="templates.html#returns--ma--returns--return-label-sent">Return Label Sent</a> / <a href="templates.html#returns--ma--returns--return-address--own-courier">Own Courier</a> → <a href="templates.html#returns--ab--returns--full-refund-processed">Full Refund Processed</a></td>
+</tr>
+<tr>
+<td>Zendrop items</td>
+<td>No return. Refund minus the fee via Returns Log. VIP cancellation. Close.</td>
+<td><a href="templates.html#returns--ab--returns--refund-processed--no-return-needed">Refund Processed – No Return Needed</a></td>
+</tr>
+<tr>
+<td>Mixed</td>
+<td>Leggings back as above; Zendrop items kept, refunded minus fee now.</td>
+<td>Both</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Return not shipped after 4 days</strong> (Octo check-in): <a href="templates.html#returns--ab--returns--return-follow-up--return-within-7-days">Return Follow-up – Return Within 7 Days</a>. Day 11 with no return → closed.</p>
+<p>📞 <strong>Phone:</strong> ✅ S1–S3 and Zendrop-only refunds on the call (phone agent submits the Returns Log). ↪️ label or address by email: hand off.</p>
+<hr />
+<h3 id="returns--not-eligible">Not eligible</h3>
+<p>Code: <code>MA-RTN-03</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Over 45 days from delivery</td>
+<td><a href="templates.html#returns--ma--returns--not-eligible--outside-45-days">Not Eligible – Outside 45 Days</a></td>
+</tr>
+<tr>
+<td>No comfort issue (changed mind, no longer needed, gift)</td>
+<td><a href="templates.html#returns--ma--returns--not-eligible--no-comfort-issue">Not Eligible – No Comfort Issue</a></td>
+</tr>
+<tr>
+<td>Sale / BFCM item</td>
+<td><a href="templates.html#returns--ma--returns--sale-item--final-sale--15-code">Sale Item – Final Sale + 15% Code</a></td>
+</tr>
+<tr>
+<td>Item already exchanged once</td>
+<td><a href="templates.html#exchange--ma--exchange--previously-exchanged--not-eligible">Previously Exchanged – Not Eligible</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Still insists, or a one-time exception looks right → Agent Form in #cs-general (Goodwill Approval). California → one 35% offer, then honor. High risk → <a href="templates.html#escalation">Escalation</a>.</p>
+<p>📞 <strong>Phone:</strong> ✅ explain on the call.</p>
+<hr />
+<h3 id="returns--miscarriage">Miscarriage</h3>
+<p>Code: <code>MA-RTN-04</code></p>
+<p>No offers, no fees, no questions beyond what's needed.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Leggings: free return label (Returns Log RL, no cost deducted). Zendrop items: kept. Full refund: Zendrop now; leggings once received (standard refund timing). VIP cancellation.</td>
+<td><a href="templates.html#returns--ma--returns--miscarriage--no-fees">Miscarriage – No Fees</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ Zendrop-only on the call. ↪️ leggings label by email.</p>
+<hr />
+<h3 id="returns--refund-not-received">Refund not received</h3>
+<p>Code: <code>MA-RTN-05</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Under 5 business days → explain bank timing. 5+ → check the refund in Shopify; open an investigation (Returns Log / CS Order Request with the refund details). Snooze 1 day.</td>
+<td><a href="templates.html#returns--ab--refund--not-received--investigation-opened">Refund – Not Received – Investigation Opened</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Didn't go through → reprocess. Close.</td>
+<td><a href="templates.html#returns--ab--refund--not-received--refund-reprocessed">Refund Reprocessed</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ S1 explanation; ↪️ investigation.</p>
+<hr />
+<h3 id="returns--internal-note">Internal note</h3>
+<pre><code>CA Customer? No
+Concern/s: Return, leggings too snug, delivered 12 days ago
+Action Taken / Path: MA-RTN-02 S4 (exchange and 25% declined) → USPS label, cost deducted
+Checked: SPY, TRK (delivered [date]), GRS (no past exchange)
+Slack/Reign Link: [Returns Log link]
+Status: Closed
+</code></pre></section><section id="exchange"><h2><span class="n">07</span>Mamafique: Exchanges (MA-EXC)</h2><p>Not delivered yet → <a href="#change-order">Change order</a>. Damaged or wrong item → <a href="#damage">damage.md</a> / <a href="#wrong-missing">wrong-missing.md</a>.</p>
+<blockquote>
+<p><strong>Start here</strong></p>
+<ol>
+<li>Open the order in Shopify (<code>SPY</code>). Check the delivery date (<code>TRK</code>) and Gorgias for a past exchange on the same item (<code>GRS</code>).</li>
+<li>Check eligibility:</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Fails →</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Within 45 days of delivery</td>
+<td><a href="#returns--not-eligible">Returns – Not Eligible</a></td>
+</tr>
+<tr>
+<td>Comfort or fit issue</td>
+<td><a href="#returns--not-eligible">Returns – Not Eligible</a></td>
+</tr>
+<tr>
+<td>Not a sale / BFCM item (one-time exception OK if they insist)</td>
+<td><a href="#returns--not-eligible">Returns – Not Eligible</a></td>
+</tr>
+<tr>
+<td>Not exchanged before (one exchange per item)</td>
+<td><a href="templates.html#exchange--ma--exchange--previously-exchanged--not-eligible">Previously Exchanged</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<h3 id="exchange--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Always free</td>
+<td>No fee, no shipping, no price difference, any item in the collection. Never invoice.</td>
+</tr>
+<tr>
+<td>Same quantity</td>
+<td>Wants more → new order + invoice (<a href="#change-order--add-items">MA-CHG-02</a>).</td>
+</tr>
+<tr>
+<td>Final sale after</td>
+<td>The new item can't be exchanged, returned or refunded.</td>
+</tr>
+<tr>
+<td>New item out of stock</td>
+<td><a href="templates.html#out-of-stock">Out of stock</a> (<code>MA-OOS</code>).</td>
+</tr>
+<tr>
+<td>Submit</td>
+<td>CS Exchange Request in <strong>#cs-ma-exchanges</strong>. Log in the Returns Log. California: #cs-ca-orders.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="exchange--ask-and-check">Ask and check</h3>
+<p>Code: <code>MA-EXC-01</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Ask the reason and the new item, size and color. Educate first if a fit tip could solve it (<a href="templates.html#returns--2a-educate-by-reason-step-1">Returns 2a</a>). Snooze 2 days.</td>
+<td><a href="templates.html#exchange--ma--exchange--ask-reason--item-details">Ask Reason + Item Details</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="exchange--approve">Approve</h3>
+<p>Code: <code>MA-EXC-02</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What's being sent back</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Any Zendrop item, or 1 leggings unit</td>
+<td>Customer keeps the original. Go to <code>MA-EXC-03</code>.</td>
+<td><a href="templates.html#exchange--ma--exchange--approved--keep-original">Approved – Keep Original</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>2+ leggings units</td>
+<td>Free return label (Returns Log RL request, no cost). Snooze 7 days. Octo checks in on day 4. Once tracking shows it moving back → <code>MA-EXC-03</code>.</td>
+<td><a href="templates.html#exchange--ma--exchange--approved--return-first">Approved – Return First</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="exchange--place-the-exchange">Place the exchange</h3>
+<p>Code: <code>MA-EXC-03</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Submit the CS Exchange Request in #cs-ma-exchanges. Log it. Shopify timeline comment. Close.</td>
+<td><a href="templates.html#exchange--ma--exchange--order-placed">Order Placed</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ Keep-original exchanges finish on the call (phone agent submits the CS Exchange Request). ↪️ Return-first (label by email): hand off.</p>
+<hr />
+<h3 id="exchange--internal-note">Internal note</h3>
+<pre><code>CA Customer? No
+Concern/s: Exchange, leggings M → L, 1 unit
+Action Taken / Path: MA-EXC-02 S1 → MA-EXC-03 (keeps original)
+Checked: SPY, TRK (delivered [date]), GRS (no past exchange)
+Slack/Reign Link: [#cs-ma-exchanges link]
+Status: Closed
+</code></pre></section><section id="damage"><h2><span class="n">08</span>Mamafique: Damaged item (MA-DMG)</h2><p>Wrong or missing items: <a href="#wrong-missing">wrong-missing.md</a>. Fit or comfort: <a href="#returns">returns.md</a>.</p>
+<blockquote>
+<p><strong>Start here</strong></p>
+<ol>
+<li>Open the order in Shopify (<code>SPY</code>). Which item is damaged: leggings (<code>MA-SH</code>) or Zendrop (<code>MA-ZD</code>)?</li>
+<li>Pick the path:</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Customer says</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bag or box arrived crushed or torn</td>
+<td><a href="#damage--damaged-on-arrival">MA-DMG-01</a></td>
+</tr>
+<tr>
+<td>Item arrived torn, stained, broken</td>
+<td><a href="#damage--damaged-on-arrival">MA-DMG-02</a></td>
+</tr>
+<tr>
+<td>Hole or loose seam <strong>after wearing</strong></td>
+<td><a href="#damage--wear-and-tear">MA-DMG-04</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<h3 id="damage--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No proof, no action</td>
+<td>Snooze 2 days for photos. One follow-up. Nothing → note "Damage claimed, no proof provided. No action taken." Close.</td>
+</tr>
+<tr>
+<td>Our fault</td>
+<td>No fee, no retention offers. Customer <strong>keeps</strong> the item.</td>
+</tr>
+<tr>
+<td>Replacement first</td>
+<td>Refund asked → offer the replacement plus: leggings (US-based) one free item <strong>or</strong> SPECIAL25, customer's choice; Zendrop (China-based) SPECIAL25 only. Declined → refund.</td>
+</tr>
+<tr>
+<td>Leggings</td>
+<td>Replacement or refund via CS Order Request, right away (CA: #cs-ca-orders).</td>
+</tr>
+<tr>
+<td>Zendrop</td>
+<td>Send a /ZD Ticket with proof in #mamafique_zendrop. Zendrop reships once confirmed. Refund: report it with a /ZD Ticket first, refund once Zendrop confirms. Customer escalates over the wait → tag Steve.</td>
+</tr>
+<tr>
+<td>Replacement out of stock</td>
+<td><a href="templates.html#out-of-stock">Out of stock</a> (<code>MA-OOS</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="damage--damaged-on-arrival">Damaged on arrival</h3>
+<p>Codes: <code>MA-DMG-01</code> (packaging) · <code>MA-DMG-02</code> (product)</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Ask for photos of the item, packaging and shipping label. Snooze 2 days.</td>
+<td><a href="templates.html#damage--ab--damaged--packaging--request-photos">Damaged Packaging – Request Photos</a> / <a href="templates.html#damage--ab--damaged--product--request-photos">Damaged Product – Request Photos</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Leggings: CS Order Request (replacement). Close. Zendrop: send a /ZD Ticket with the photos, snooze 2 days, follow up in the thread.</td>
+<td>Leggings: <a href="templates.html#damage--ab--damaged--replacement-arranged">Replacement Arranged</a> · Zendrop: <a href="templates.html#damage--ab--damaged--replacement-request-submitted">Replacement Request Submitted</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Zendrop confirms → close.</td>
+<td><a href="templates.html#damage--ab--damaged--replacement-arranged">Replacement Arranged</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Wants a refund instead → replacement offer. Declined → leggings: CS Order Request (refund). Zendrop: ask Zendrop with a /ZD Ticket; refund once Zendrop confirms.</td>
+<td><a href="templates.html#damage--ab--damaged-wrong-or-missing--refund-asked--replacement-offer">Refund Asked – Replacement Offer</a> → <a href="templates.html#damage--ab--damaged-wrong-or-missing--refund-requested-instead">Refund Requested Instead</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Packaging damaged but the item is fine → apologize, no replacement or refund. Close. <a href="templates.html#damage--ab--damaged--packaging-only--item-fine">Packaging Only – Item Fine</a></p>
+<p>📞 <strong>Phone:</strong> ↪️ photos come by email: hand off ("reply to our email with photos").</p>
+<hr />
+<h3 id="damage--wear-and-tear">Wear and tear</h3>
+<p>Code: <code>MA-DMG-04</code></p>
+<p>Covered <strong>within 45 days of delivery</strong>. After 45 days: not covered; the 15% stitching courtesy only if Steve approves.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Ask for photos. Snooze 2 days.</td>
+<td><a href="templates.html#damage--ab--damaged--product--request-photos">Damaged Product – Request Photos</a></td>
+</tr>
+<tr>
+<td>S2a</td>
+<td><strong>Minor</strong> (small hole, loose seam after a few wears) → 15% on that item "for stitching". Snooze 1 day. Accepts → CS Order Request (partial refund). Close.</td>
+<td><a href="templates.html#damage--ma--damaged--wear-and-tear--15-for-stitching">Wear and Tear – 15% for Stitching</a></td>
+</tr>
+<tr>
+<td>S2b</td>
+<td>Declines → replacement as <code>MA-DMG-02</code> S2. Asks for money instead → 25% on that item.</td>
+<td><a href="templates.html#damage--ab--damaged--replacement-arranged">Replacement Arranged</a></td>
+</tr>
+<tr>
+<td>S2c</td>
+<td><strong>Clear defect</strong> (big tear, structural fault) → replacement straight away as <code>MA-DMG-02</code> S2.</td>
+<td><a href="templates.html#damage--ma--damaged--clear-defect--replacement">Clear Defect – Replacement</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ↪️ photos by email: hand off.</p>
+<hr />
+<h3 id="damage--internal-note">Internal note</h3>
+<pre><code>CA Customer? No
+Concern/s: Damaged on arrival, leggings, photos received
+Action Taken / Path: MA-DMG-02 S2 → replacement
+Checked: SPY, MA-SH
+Slack/Reign Link: [CS Order Request link]
+Status: Closed
+</code></pre></section><section id="wrong-missing"><h2><span class="n">09</span>Mamafique: Wrong or missing item (MA-WRG)</h2><blockquote>
+<p><strong>Start here</strong></p>
+<ol>
+<li>Open the order in Shopify (<code>SPY</code>). Check what was really ordered (line items) and which route each item ships from.</li>
+<li>Pick the path:</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Customer says</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Got a different item, size or color</td>
+<td><a href="#wrong-missing--wrong-item">MA-WRG-01</a></td>
+</tr>
+<tr>
+<td>Leggings arrived, the rest hasn't (mixed order)</td>
+<td><a href="#wrong-missing--missing-item">MA-WRG-02</a> → Ships Separately</td>
+</tr>
+<tr>
+<td>Something's missing from the package</td>
+<td><a href="#wrong-missing--missing-item">MA-WRG-02</a></td>
+</tr>
+<tr>
+<td>Free / bundle item missing</td>
+<td><a href="#wrong-missing--bundle-item-missing">MA-WRG-03</a></td>
+</tr>
+<tr>
+<td>Whole package never arrived</td>
+<td><a href="#delivery--delivered-not-received-dnr">Delivery – DNR</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<h3 id="wrong-missing--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No proof, no action</td>
+<td>Snooze 2 days for photos. One follow-up. Nothing → note "Wrong/missing item claimed, no proof provided. No action taken." Close.</td>
+</tr>
+<tr>
+<td>Our fault</td>
+<td>No fee, no retention offers. Customer keeps the wrong item (except 2+ wrong leggings).</td>
+</tr>
+<tr>
+<td>Replacement first</td>
+<td>Refund asked → offer the replacement plus: leggings (US-based) one free item <strong>or</strong> SPECIAL25, customer's choice; Zendrop (China-based) SPECIAL25 only. Declined → refund.</td>
+</tr>
+<tr>
+<td>Leggings</td>
+<td><strong>Always log the error in #cs-sq-issues.</strong> Replacement or refund: CS Order Request (CA: #cs-ca-orders).</td>
+</tr>
+<tr>
+<td>Zendrop</td>
+<td><strong>Always report it</strong>: send a /ZD Ticket with proof in #mamafique_zendrop. Zendrop reships once confirmed. Refund: report it with a /ZD Ticket first, refund once Zendrop confirms. Customer escalates over the wait → tag Steve.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="wrong-missing--wrong-item">Wrong item</h3>
+<p>Code: <code>MA-WRG-01</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Ask for photos of the item and its label/tag, and the packing slip. Snooze 2 days.</td>
+<td><a href="templates.html#wrong-missing--ab--wrong-item--request-photos">Wrong Item – Request Photos</a></td>
+</tr>
+<tr>
+<td>S2a</td>
+<td><strong>Leggings, 1 unit:</strong> log in #cs-sq-issues. CS Order Request (send the correct item). Customer keeps the wrong one. Close.</td>
+<td><a href="templates.html#wrong-missing--ab--wrong-item--correct-item-arranged">Correct Item Arranged</a></td>
+</tr>
+<tr>
+<td>S2b</td>
+<td><strong>Leggings, 2+ units:</strong> log in #cs-sq-issues. Free return label (RL in the Returns Log, #cs-returns). Snooze 7 days. Once the return is moving → CS Order Request (correct items).</td>
+<td><a href="templates.html#wrong-missing--ma--wrong-item--2-leggings--return-label">2+ Leggings – Return Label</a> → <a href="templates.html#wrong-missing--ab--wrong-item--correct-item-arranged">Correct Item Arranged</a></td>
+</tr>
+<tr>
+<td>S2c</td>
+<td><strong>Zendrop:</strong> send a /ZD Ticket with the photos. Snooze 2 days, follow up in the thread. Confirmed → Zendrop sends the correct item. Close.</td>
+<td><a href="templates.html#wrong-missing--ab--wrong-item--correct-item-arranged">Correct Item Arranged</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Wants a refund instead → replacement offer. Declined → leggings: CS Order Request (refund). Zendrop: ask Zendrop with a /ZD Ticket; refund once Zendrop confirms.</td>
+<td><a href="templates.html#damage--ab--damaged-wrong-or-missing--refund-asked--replacement-offer">Refund Asked – Replacement Offer</a> → <a href="templates.html#damage--ab--damaged-wrong-or-missing--refund-requested-instead">Refund Requested Instead</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ↪️ photos by email: hand off.</p>
+<hr />
+<h3 id="wrong-missing--missing-item">Missing item</h3>
+<p>Code: <code>MA-WRG-02</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S0</td>
+<td><strong>Mixed order, leggings came first:</strong> the Zendrop items ship separately. Give their tracking. Close. Stuck → ask Zendrop with a /ZD Ticket; delivered → <a href="#delivery--delivered-not-received-dnr">DNR</a>.</td>
+<td><a href="templates.html#wrong-missing--ma--missing-item--ships-separately">Ships Separately</a></td>
+</tr>
+<tr>
+<td>S1</td>
+<td>Really missing → ask for photos of the package contents and the packing slip. Snooze 2 days.</td>
+<td><a href="templates.html#wrong-missing--ab--missing-item--request-photos">Missing Item – Request Photos</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Leggings: log in #cs-sq-issues, CS Order Request (send it). Zendrop: send a /ZD Ticket, Zendrop sends it once confirmed. Close.</td>
+<td><a href="templates.html#wrong-missing--ab--missing-item--missing-item-arranged">Missing Item Arranged</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Wants a refund instead → as <code>MA-WRG-01</code> S3.</td>
+<td><a href="templates.html#damage--ab--damaged-wrong-or-missing--refund-asked--replacement-offer">Refund Asked – Replacement Offer</a> → <a href="templates.html#damage--ab--damaged-wrong-or-missing--refund-requested-instead">Refund Requested Instead</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ S0 on the call. ↪️ S1 onward: hand off.</p>
+<hr />
+<h3 id="wrong-missing--bundle-item-missing">Bundle item missing</h3>
+<p>Code: <code>MA-WRG-03</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>The free / bundle item is a line item → treat as <code>MA-WRG-02</code>. Not a line item (promo not applied at checkout) → send it once as a courtesy: CS Order Request. Note: "Bundle not applied at checkout. Courtesy item sent as a one-time exception." Close.</td>
+<td><a href="templates.html#wrong-missing--ab--missing-item--bundle-not-applied--one-time-courtesy">Bundle Not Applied – One-Time Courtesy</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ finish on the call.</p>
+<hr />
+<h3 id="wrong-missing--internal-note">Internal note</h3>
+<pre><code>CA Customer? No
+Concern/s: Wrong size leggings (ordered M, got S), 1 unit, photos received
+Action Taken / Path: MA-WRG-01 S2a → correct size sent, customer keeps wrong item
+Checked: SPY, MA-SH
+Slack/Reign Link: [#cs-sq-issues post] · [CS Order Request]
+Status: Closed
+</code></pre></section><section id="out-of-stock"><h2><span class="n">10</span>Mamafique: Out of stock (MA-OOS)</h2><p>Leggings only (ShiptQuick). A Zendrop item that can't ship: ask Zendrop with a /ZD Ticket, then <a href="#cancellation">Cancellation</a> or <a href="#change-order">Change order</a>.</p>
+<blockquote>
+<p><strong>Start here</strong></p>
+<ol>
+<li>Check the out-of-stock announcement in <strong>#cx_team</strong> for the item and restock date. None → ask Rocky / Lindsey in #mamafique_shiptquick. Never guess a date.</li>
+<li>Confirm the order is held (Shopify and ShipHero).</li>
+<li>Pick the path:</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leggings on backorder, restock expected</td>
+<td><a href="#out-of-stock--backorder-ladder">MA-OOS-01</a></td>
+</tr>
+<tr>
+<td>Item discontinued / no restock, we reach out first</td>
+<td><a href="#out-of-stock--item-unavailable">MA-OOS-02</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<h3 id="out-of-stock--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cancel last</td>
+<td>Work the ladder in order. Cancel only when every offer is declined.</td>
+</tr>
+<tr>
+<td>Never mention Amazon</td>
+<td>Backup stock = "we found remaining stock".</td>
+</tr>
+<tr>
+<td>Backup stock</td>
+<td>MF-AMZ form in <strong>#cs-ma-amz</strong>. Ships in about 3–5 days.</td>
+</tr>
+<tr>
+<td>Store credit</td>
+<td>CS Order Request (tag Neil) with the reason, e.g. "OOS – willing to wait, $10 store credit accepted". CA: #cs-ca-orders.</td>
+</tr>
+<tr>
+<td>Notes</td>
+<td>Shopify order note at every step (e.g. "OOS – customer willing to wait").</td>
+</tr>
+<tr>
+<td>Snooze</td>
+<td>1 day after each offer. Close once the customer picks an option and the request is in.</td>
+</tr>
+<tr>
+<td>California</td>
+<td>One offer, then honor (cancel if they still want to).</td>
+</tr>
+<tr>
+<td>Medical / miscarriage / high risk</td>
+<td>No ladder → cancel (<a href="#cancellation--cancel-whole-order-not-shipped">MA-CXL-01</a> S4b).</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="out-of-stock--backorder-ladder">Backorder ladder</h3>
+<p>Code: <code>MA-OOS-01</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Tell them it's on backorder with the restock date; offer to wait or swap. Snooze 1 day.</td>
+<td><a href="templates.html#out-of-stock--ma--oos--wait-or-swap">Wait or Swap</a></td>
+</tr>
+<tr>
+<td>S2A</td>
+<td>Waits → order note. Keep the hold until restock. Close.</td>
+<td><a href="templates.html#out-of-stock--ma--oos--wait-confirmed">Wait Confirmed</a></td>
+</tr>
+<tr>
+<td>S2B</td>
+<td>Swaps → update the item as <a href="#change-order--swap-or-fewer-items-not-shipped">MA-CHG-01</a>. Close.</td>
+<td><a href="templates.html#out-of-stock--ma--oos--swap-confirmed">Swap Confirmed</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Wants to cancel → $10 store credit to wait. Accepts → store credit request + Wait Confirmed.</td>
+<td><a href="templates.html#out-of-stock--ma--oos--10-store-credit">$10 Store Credit</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Declines → backup stock offer. Accepts → MF-AMZ form. Close.</td>
+<td><a href="templates.html#out-of-stock--ma--oos--ships-sooner-offer">Ships Sooner Offer</a> → <a href="templates.html#out-of-stock--ma--oos--ships-sooner--confirmed">Ships Sooner – Confirmed</a></td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Declines → $15 credit + backup stock. Accepts → store credit request + MF-AMZ form. Close.</td>
+<td><a href="templates.html#out-of-stock--ma--oos--15-credit--ships-sooner">$15 Credit + Ships Sooner</a></td>
+</tr>
+<tr>
+<td>S6</td>
+<td>Declines → cancel as <a href="#cancellation--cancel-whole-order-not-shipped">MA-CXL-01</a> S4b (no further retention offers).</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--cancelled">Whole Order – Cancelled</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Mixed order: only the OOS leggings are held. Zendrop items keep going unless the customer cancels everything.</p>
+<hr />
+<h3 id="out-of-stock--item-unavailable">Item unavailable</h3>
+<p>Code: <code>MA-OOS-02</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Reach out: the item is no longer available; ask them to choose another. Snooze 1 day. One follow-up.</td>
+<td><a href="templates.html#out-of-stock--ma--oos--item-unavailable--choose-another">Item Unavailable – Choose Another</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Picks another → as <a href="#change-order--swap-or-fewer-items-not-shipped">MA-CHG-01</a>.</td>
+<td><a href="templates.html#out-of-stock--ma--oos--swap-confirmed">Swap Confirmed</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>No reply after the follow-up, or wants to cancel → cancel the item (not shipped → honor the cancel).</td>
+<td><a href="templates.html#cancellation--ab--cancellation--add-on--cancelled">Add-on – Cancelled</a> / <a href="templates.html#cancellation--ab--cancellation--whole-order--cancelled">Whole Order – Cancelled</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ finish on the call.</p>
+<hr />
+<h3 id="out-of-stock--internal-note">Internal note</h3>
+<pre><code>CA Customer? No
+Concern/s: OOS leggings (backorder), wanted to cancel
+Action Taken / Path: MA-OOS-01 S4 ($10 credit declined) → backup stock accepted
+Checked: SPY, MA-SH (on hold), #cx_team restock [date]
+Slack/Reign Link: [MF-AMZ link]
+Status: Closed
+</code></pre></section><section id="product-general"><h2><span class="n">11</span>Mamafique: Product questions &amp; general (MA-GEN, MA-QLT)</h2><p>Short page: most of these are one reply and close. The all-brand rules live in the template pages; this page only adds what is different for Mamafique.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Customer asks</th>
+<th>Do</th>
+<th>Template</th>
+<th>📞</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leggings fabric, care, see-through</td>
+<td>Answer. Comfort issue after delivery → <a href="#returns--comfort-guarantee-return">MA-RTN-02</a>.</td>
+<td><a href="templates.html#product--ma--product--leggings-fabric">MA Leggings Fabric</a></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Which size to order / sizing concern</td>
+<td>Answer with the size chart. Already delivered and doesn't fit → <a href="#exchange">MA-EXC</a>.</td>
+<td><a href="templates.html#product--ma--product--sizing-concern">MA Sizing Concern</a></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Product quality or "not as described" (not damage)</td>
+<td>Ask for details and photos. Then damage / wrong / comfort path as it fits.</td>
+<td><a href="templates.html#product--ab--quality--request-information">Quality – Request Information</a></td>
+<td>↪️</td>
+</tr>
+<tr>
+<td>Discount code</td>
+<td><code>MAMA10</code>. Didn't work and they already ordered → refund 10% (CS Order Request).</td>
+<td><a href="templates.html#general--ab--general--discount-code-request">Discount Code Request</a> / <a href="templates.html#general--ab--general--discount-code-not-working">Not Working</a></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Charged shipping on a free-shipping order</td>
+<td>Refund the shipping (CS Order Request).</td>
+<td><a href="templates.html#general--ab--general--free-shipping-charged">Free Shipping Charged</a></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Payment won't go through</td>
+<td>Suggest bank check; invoice if they want (CS Order Request).</td>
+<td><a href="templates.html#general--ab--general--payment-not-going-through">Payment Not Going Through</a></td>
+<td>✅ / ↪️ invoice</td>
+</tr>
+<tr>
+<td>Charge they don't recognize, no order found</td>
+<td>Search by name, email, phone, address. Not ours → advise the bank.</td>
+<td><a href="templates.html#general--ab--general--not-our-order">Not Our Order</a></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Account / order details asked by someone else</td>
+<td>Verify first.</td>
+<td><a href="templates.html#general--ab--general--order-verification">Order Verification</a></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Shipping times before ordering</td>
+<td>Leggings ship from the US; other items ship from the international warehouse and take longer.</td>
+<td><a href="templates.html#delivery--ab--delivery--shipping-times">Shipping Times</a></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Unsubscribe</td>
+<td>#cs-unsubscribe-me workflow, tell the customer. Nothing in Klaviyo or Shopify.</td>
+<td>(universal <code>AB-UNS-01</code>)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>VIP membership charge</td>
+<td>VIP playbook.</td>
+<td>—</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table></div>
+<p>Follow-up and closing on every ticket: <a href="templates.html#general--ab--general--follow-up">Follow-Up</a> after 1 day, then <a href="templates.html#general--ab--general--unresponsive--closing-ticket">Unresponsive – Closing Ticket</a>.</p></section></main>
+<footer class="wrap foot">CS Hub for the CS team. Questions or a page looks wrong? Ask in #cs-general.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>{
+  // Open a template fold when a link or the address bar points at it.
+  const openTarget = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ behavior: 'instant' }); }
+  };
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+
+  // Copy a template's customer text (its quoted block), not the internal notes around it.
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.copy');
+    if (!b) return;
+    const body = b.closest('.body');
+    const q = [...body.querySelectorAll('blockquote')];
+    const text = (q.length ? q : [body]).map(n => n.innerText.trim()).join('\n\n');
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy by hand'; }
+    setTimeout(() => (b.textContent = 'Copy text'), 1600);
+  });
+
+  // Find on this page: keep only the sections and folds that match, and open matching folds.
+  const q = document.getElementById('q');
+  if (q) {
+    const count = document.createElement('span');
+    count.className = 'count';
+    q.after(count);
+    const folds = [...document.querySelectorAll('details.fold')];
+    const secs = [...document.querySelectorAll('main section')];
+    q.addEventListener('input', () => {
+      const t = q.value.trim().toLowerCase();
+      let n = 0;
+      folds.forEach(f => {
+        const hit = !t || f.textContent.toLowerCase().includes(t);
+        f.classList.toggle('hide', !hit);
+        if (t && hit) { f.open = true; n++; }
+      });
+      secs.forEach(s => s.classList.toggle('hide', !!t && !s.textContent.toLowerCase().includes(t)));
+      count.textContent = t ? `${secs.filter(s => !s.classList.contains('hide')).length} sections` + (folds.length ? `, ${n} templates` : '') : '';
+    });
+  }
+
+  if (window.mermaid) {
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light'
+      || document.documentElement.dataset.theme === 'dark';
+    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral' });
+    mermaid.run({ querySelector: 'pre.mermaid' }).catch(() => {});
+  }
+}
+</script></body></html>

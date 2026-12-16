@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>VitalBloo playbook</title>
+<meta name="claude:search" content="VitalBloo playbook: the CS team&#x27;s private playbook page with paths, steps, codes and links to templates, laid out like an internal handbook with a sticky section bar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"><style>
+/* Palette and type from the VIP playbook pages. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --sunk:#eef0f4; --line:#dde1e8; --fg:#18202c; --muted:#5b6577;
+  --accent:#1f5f8b; --accent-soft:#e4eef6;
+  --l1:#8a6a00; --l1-bg:#fff4cc; --l1-edge:#e0b400;
+  --l2:#a64f00; --l2-bg:#ffe6cf; --l2-edge:#e57a14;
+  --l3:#a3221b; --l3-bg:#fde0dd; --l3-edge:#d6372e;
+  --cz:#b0261d; --cz-bg:#fbdedb;
+  --sz:#1f6b43; --sz-bg:#d9f0e2;
+  --ty:#7a5230; --ty-bg:#f1e4d3;
+  --sc:#5b3fa8; --sc-bg:#ece6fb;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-code:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header.top .wrap{padding-block:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.brandmark{font-weight:700;font-size:16px;margin-right:auto}
+nav.sections{display:flex;flex-wrap:wrap;gap:2px;counter-reset:n}
+nav.sections a{counter-increment:n;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.sections a::before{content:counter(n) " ";font-family:var(--f-code);font-size:11px;opacity:.7}
+nav.sections a:hover,nav.sections a:focus-visible{background:var(--sunk);color:var(--fg);outline:none}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+h2{font-size:22px;display:flex;align-items:baseline;gap:10px}
+h2 .n{font-family:var(--f-code);font-size:13px;color:var(--muted);font-weight:600}
+h3{font-size:15px;font-weight:600}
+section{padding-top:44px;scroll-margin-top:80px}
+.lede{color:var(--muted);max-width:66ch;margin:6px 0 18px}
+p{margin:0}
+code{font-family:var(--f-code);font-size:12.5px;font-weight:600;background:var(--sunk);padding:1px 5px;border-radius:4px}
+.chip{display:inline-block;font-family:var(--f-code);font-size:12px;font-weight:600;line-height:1.6;padding:0 7px;border-radius:5px;background:var(--sunk);color:var(--fg);white-space:nowrap;vertical-align:baseline}
+.l1{--cb:var(--l1-bg);--cf:var(--l1)} .l2{--cb:var(--l2-bg);--cf:var(--l2)} .l3{--cb:var(--l3-bg);--cf:var(--l3)}
+.cz{--cb:var(--cz-bg);--cf:var(--cz)} .sz{--cb:var(--sz-bg);--cf:var(--sz)}
+.ty{--cb:var(--ty-bg);--cf:var(--ty)} .sc{--cb:var(--sc-bg);--cf:var(--sc)} .acc{--cb:var(--accent-soft);--cf:var(--accent)}
+.chip.l1,.chip.l2,.chip.l3,.chip.cz,.chip.sz,.chip.ty,.chip.sc,.chip.acc{background:var(--cb);color:var(--cf)}
+.chip.mix{background:linear-gradient(90deg,var(--cz-bg) 50%,var(--sz-bg) 50%);color:var(--fg)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 13px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--sunk);font-weight:600}
+a{color:var(--accent)}
+.brandmark{text-decoration:none;color:var(--fg)}
+nav.pages{display:flex;flex-wrap:wrap;gap:2px}
+nav.pages a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.pages a[aria-current]{background:var(--accent-soft);color:var(--accent)}
+nav.pages a:hover{background:var(--sunk);color:var(--fg)}
+header.top .wrap.sub{padding-block:0 8px;border-top:1px solid var(--line)}
+header.top .wrap.sub nav.sections{flex-wrap:nowrap;overflow-x:auto;padding-top:6px}
+nav.sections a{white-space:nowrap}
+main section{padding-top:40px}
+main h1{font-size:34px;margin-top:28px}
+main h3{font-size:18px;margin:26px 0 8px}
+main h4{font-size:15.5px;margin:20px 0 6px}
+main h5,main h6{font-size:14.5px;margin:16px 0 6px}
+main p{margin:8px 0}
+main ul,main ol{padding-left:22px;margin:8px 0}
+main li+li{margin-top:3px}
+.src{font-size:12.5px;color:var(--muted)}
+blockquote{margin:12px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:6px 16px}
+pre{overflow-x:auto;background:var(--sunk);border-radius:8px;padding:12px 14px;font-size:13px}
+pre code{background:none;padding:0;font-weight:500}
+pre.mermaid{background:var(--surface);border:1px solid var(--line)}
+.ext{border-bottom:1px dotted var(--muted)}
+.find{padding-top:18px}
+.find input{font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:min(100%,420px)}
+.find input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.find .count{font-size:13px;color:var(--muted);margin-left:10px}
+mark{background:var(--l1-bg);color:var(--fg);border-radius:3px}
+details.fold{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+details.fold summary{cursor:pointer;padding:11px 16px;font-weight:600;font-size:14.5px;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::before{content:"+";font-family:var(--f-code);color:var(--muted);width:12px;flex:none}
+details.fold[open] summary::before{content:"–"}
+details.fold summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+details.fold .body{padding:0 16px 14px 38px}
+details.fold .meta{font-size:13px;color:var(--muted)}
+details.fold blockquote{background:var(--sunk);border:0;border-radius:8px}
+.btn{font:inherit;font-size:13px;font-weight:500;padding:7px 12px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;min-height:36px}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:18px}
+.card{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent)}
+.card span{font-size:13px;color:var(--muted)}
+.foot{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;margin-top:40px}
+.hide{display:none!important}
+@media (max-width:700px){main h1{font-size:28px}}
+[id]{scroll-margin-top:120px}
+</style></head><body>
+<header class="top"><div class="wrap">
+<a class="brandmark" href="index.html">CS Hub</a>
+<nav class="pages" aria-label="Hub sections"><a href="brands.html" aria-current=page>Brands</a><a href="toolkit.html">Toolkit</a><a href="channels.html">Channels &amp; Alerts</a></nav>
+</div><div class="wrap sub"><nav class="pages" aria-label="In this group"><a href="mamafique.html">Mamafique</a><a href="vitalbloo.html" aria-current=page>VitalBloo</a><a href="xinyou.html">Senior brands</a></nav></div><div class="wrap sub"><nav class="sections" aria-label="Sections"><a href="#overview">VitalBloo (VB) playbook paths</a><a href="#cancellation">Cancellation</a><a href="#change-order">Change order</a><a href="#address">Address</a><a href="#delivery">Delivery</a><a href="#returns">Returns &amp; refunds</a><a href="#wrong-missing">Missing or wrong item</a><a href="#product-issue">Damaged, expired or quality issue (VB-DMG, VB-QLT)</a><a href="#product-general">Product questions &amp; general</a></nav></div></header>
+<main class="wrap"><div class="find"><input type="search" id="q" placeholder="Find on this page (code, template, word)" aria-label="Find on this page"></div><section id="overview"><h2><span class="n">01</span>VitalBloo (VB) playbook paths</h2><p>Each topic page gives the paths an agent follows, step by step. It starts from the <strong>order stage in Deposco</strong> and never assumes Shopify is where the change happens. Customer wording is in the <a href="templates.html#overview">Template Library</a> and the <a href="scripts.html#overview">Scripts Library</a>. These pages link to them and never copy them.</p>
+<h3 id="overview--route-check-first-every-time">Route (check first, every time)</h3>
+<p>One route: <strong>Launch Fulfillment</strong> (<code>VB-LF</code>), working in <strong>Deposco</strong>. Find the order's stage before you reply.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Where you see it</th>
+<th>What you can do</th>
+<th>Path suffix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unfulfilled, not in Deposco yet</td>
+<td>Shopify (<code>SPY</code>)</td>
+<td>Hold or change in Shopify</td>
+<td><code>-01</code></td>
+</tr>
+<tr>
+<td><strong>CO – Review / Sourced</strong></td>
+<td>Deposco</td>
+<td>Cancel the whole order or change the address <strong>in Deposco and Shopify</strong> (Shopify overwrites Deposco when the SO is created)</td>
+<td><code>-01</code></td>
+</tr>
+<tr>
+<td><strong>SO – New / Released</strong></td>
+<td>Deposco</td>
+<td>Nothing directly. <strong>LF Ticket Form</strong> in #cs-vb-lf to stop it (not guaranteed)</td>
+<td><code>-02</code></td>
+</tr>
+<tr>
+<td><strong>SO – Complete</strong></td>
+<td>Deposco + tracking (<code>TRK</code>)</td>
+<td>Shipped. Tracking only</td>
+<td><code>-03</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>LF releases the queue at <strong>6 AM and 12 PM MT</strong> (2-hour buffer). Act before the next release.</li>
+<li>An LF Ticket Form creates two Gorgias tickets (auto-response + main LF ticket). Keep them apart from the customer's ticket.</li>
+<li>To the customer, LF is "our fulfillment team". Never name LF or Deposco.</li>
+<li><strong>California:</strong> check shipping <strong>and</strong> billing address. Every CA request goes to #cs-ca-orders and follows the CA override on each page.</li>
+</ul>
+<h3 id="overview--where-requests-go">Where requests go</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#cs-order-requests</td>
+<td>CS Order Request: cancel + refund, cancellation retention refunds, reprocess, reship, missing item, invoice, product-issue reship or refund, MBG refund for consumed bags</td>
+</tr>
+<tr>
+<td>#cs-returns</td>
+<td>Returns Log: returns, return labels, return-related partial refunds</td>
+</tr>
+<tr>
+<td>#cs-ca-orders</td>
+<td>Every California request</td>
+</tr>
+<tr>
+<td>#cs-vb-lf</td>
+<td>LF Ticket Form (stop, label 48h+, no movement 5+ days, POD) and the VB-Claims workflow</td>
+</tr>
+<tr>
+<td>#cs-general</td>
+<td>Agent Form: approvals and not-SOP-covered cases</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="overview--topics">Topics</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Code</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cancellation</td>
+<td><code>VB-CXL</code></td>
+<td><a href="#cancellation">cancellation.md</a></td>
+</tr>
+<tr>
+<td>Change order</td>
+<td><code>VB-CHG</code></td>
+<td><a href="#change-order">change-order.md</a></td>
+</tr>
+<tr>
+<td>Address</td>
+<td><code>VB-ADR</code></td>
+<td><a href="#address">address.md</a></td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td><code>VB-DLV</code></td>
+<td><a href="#delivery">delivery.md</a></td>
+</tr>
+<tr>
+<td>Returns &amp; refunds</td>
+<td><code>VB-RTN</code></td>
+<td><a href="#returns">returns.md</a></td>
+</tr>
+<tr>
+<td>Damaged, expired or quality issue</td>
+<td><code>VB-DMG</code>, <code>VB-QLT</code></td>
+<td><a href="#product-issue">product-issue.md</a></td>
+</tr>
+<tr>
+<td>Missing or wrong item</td>
+<td><code>VB-WRG</code></td>
+<td><a href="#wrong-missing">wrong-missing.md</a></td>
+</tr>
+<tr>
+<td>Product questions &amp; general</td>
+<td><code>VB-GEN</code></td>
+<td><a href="#product-general">product-general.md</a></td>
+</tr>
+<tr>
+<td>Escalation</td>
+<td><code>AB-ESC</code></td>
+<td>all-brand: <a href="templates.html#escalation">templates/escalation.md</a></td>
+</tr>
+<tr>
+<td>Order alerts</td>
+<td><code>OA-</code></td>
+<td>all-brand: <a href="order-alerts.html#overview">order-alerts/README.md</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>No exchanges (one product) and no out-of-stock path in the VB sources.</p>
+<p>Codes and the internal note format: <a href="codes.html#codes">CODES.md</a>.</p></section><section id="cancellation"><h2><span class="n">02</span>VitalBloo: Cancellation (VB-CXL)</h2><blockquote>
+<p><strong>Start here</strong></p>
+<ol>
+<li>Open the order in Shopify (<code>SPY</code>), then find it in Deposco (<code>VB-LF</code>) and note the stage.</li>
+<li>Check Gorgias for an open ticket on the same order. Continue there.</li>
+<li>Pick the path:</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unfulfilled, or Deposco <strong>CO – Review / Sourced</strong></td>
+<td><a href="#cancellation--cancel-not-shipped">VB-CXL-01</a></td>
+</tr>
+<tr>
+<td>Deposco <strong>SO – New / Released</strong></td>
+<td><a href="#cancellation--cancel-so-new-or-released">VB-CXL-02</a></td>
+</tr>
+<tr>
+<td><strong>SO – Complete</strong> (shipped)</td>
+<td><a href="#cancellation--cancel-shipped">VB-CXL-03</a></td>
+</tr>
+<tr>
+<td>Duplicate order</td>
+<td><a href="#cancellation--duplicate-order">VB-CXL-04</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Removing some bags only (whole order stays) is a quantity change: <a href="#change-order--fewer-bags-not-shipped">Change order</a>.</p>
+</blockquote>
+<h3 id="cancellation--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No reason given</td>
+<td>Send <strong>Ask for Reason</strong> first.</td>
+</tr>
+<tr>
+<td>Offer ladder</td>
+<td><strong>Not shipped:</strong> 25% → 35% → cancel. Duplicate order: one 35% offer only. <strong>Shipped, in transit:</strong> 25% → 35% → 40% if asked → 50% final (no approval) → refuse or return.</td>
+</tr>
+<tr>
+<td>Asks for more than the current offer</td>
+<td><strong>40% Counter-Offer</strong>. Above 40%: Agent Form in #cs-general.</td>
+</tr>
+<tr>
+<td>Retention not appropriate (RNA)</td>
+<td>Medical reason, gift recipient unavailable, frustration after the first offer. No (more) offers: go straight to the cancel step.</td>
+</tr>
+<tr>
+<td>High risk (by level)</td>
+<td><strong>Level 1</strong> social-media review threat → keep handling, offers as normal. <strong>Level 2</strong> vague "I'll post this online" → ask in #cs-general. <strong>Level 3</strong> bank dispute or chargeback (threatened or filed), BBB, regulator, lawyer, false-ad report → full refund, no offers, no approval; request type <strong>ESC/HR</strong>. See <a href="templates.html#escalation">Escalation</a>.</td>
+</tr>
+<tr>
+<td>California</td>
+<td>One 35% offer, then honor. Requests go to #cs-ca-orders.</td>
+</tr>
+<tr>
+<td>No reply</td>
+<td>Snooze 1 day after every offer. One follow-up. Still no reply: <strong>not shipped → honor the cancel</strong>; shipped → close, offer left open.</td>
+</tr>
+<tr>
+<td>Whole order cancelled (incl. advised to refuse)</td>
+<td>Submit the VIP cancellation (VIP playbook).</td>
+</tr>
+<tr>
+<td>Every request</td>
+<td>CS Order Request in #cs-order-requests (CA: #cs-ca-orders).</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="cancellation--cancel-not-shipped">Cancel: not shipped</h3>
+<p>Code: <code>VB-CXL-01</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td><strong>Not in Deposco yet:</strong> put the order on hold in Shopify, timeline comment. <strong>In Deposco (CO – Review / Sourced):</strong> cancel the order in Deposco <strong>now</strong>, before the offers, so it can't be released.</td>
+<td>Ask for Reason if needed</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Offer 25%. Snooze 1 day.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--unfulfilled--25-retention-offer">Whole Order – Unfulfilled – 25%</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Declined → offer 35%. Snooze 1 day.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--unfulfilled--35-retention-offer">Whole Order – Unfulfilled – 35%</a></td>
+</tr>
+<tr>
+<td>S4a</td>
+<td><strong>Accepted:</strong> Shopify hold only → release the hold, CS Order Request (partial refund). Cancelled in Deposco → CS Order Request to <strong>reprocess</strong> the order with the partial refund. Close.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--retention-accepted">Retention Accepted</a></td>
+</tr>
+<tr>
+<td>S4b</td>
+<td><strong>Declined, RNA or no reply:</strong> CS Order Request (cancel + full refund). Shopify timeline comment. VIP cancellation. Close.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--cancelled">Whole Order – Cancelled</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ finish on the call (hold or Deposco cancel, 25% → 35%, request).</p>
+<hr />
+<h3 id="cancellation--cancel-so-new-or-released">Cancel: SO New or Released</h3>
+<p>Code: <code>VB-CXL-02</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>LF Ticket Form in #cs-vb-lf: <strong>stop</strong> the order. Don't ask LF to cancel yet. RNA or escalation → ask to stop <strong>and</strong> cancel at once.</td>
+<td><a href="templates.html#cancellation--vb--cancellation--so-new--released--stop-request-sent">SO New / Released – Stop Request Sent</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>While LF answers, run the offers as in <code>VB-CXL-01</code> S2–S3.</td>
+<td>25% → 35%</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>Stopped + accepted:</strong> ask LF in the same ticket to release it. CS Order Request (partial refund). Close.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--retention-accepted">Retention Accepted</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td><strong>Stopped + declined or no reply:</strong> ask LF to cancel. Once confirmed, finish as <code>VB-CXL-01</code> S4b.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--cancelled">Whole Order – Cancelled</a></td>
+</tr>
+<tr>
+<td>S5</td>
+<td><strong>Not stopped (shipped):</strong> go to <a href="#cancellation--cancel-shipped">VB-CXL-03</a> from the step after the last offer made.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ↪️ make the offers on the call, <a href="scripts.html#phone-basics--5-handoff-to-the-email-team">hand off</a>, then submit the LF Ticket Form linking the handoff.</p>
+<hr />
+<h3 id="cancellation--cancel-shipped">Cancel: shipped</h3>
+<p>Code: <code>VB-CXL-03</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Check tracking (<code>TRK</code>). Explain it can't be stopped. Offer 25%. Snooze 1 day.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--shipped--25-retention-offer">Whole Order – Shipped – 25%</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Declined → offer 35%. Snooze 1 day.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--shipped--35-retention-offer">Whole Order – Shipped – 35%</a></td>
+</tr>
+<tr>
+<td>S2b</td>
+<td>Asks for more → 40%. Declined at 35% or 40% → <strong>50% final</strong>, no approval (all brands, in transit). Snooze 1 day.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--40-counter-offer">40% Counter-Offer</a>, <a href="templates.html#cancellation--ab--cancellation--shipped--50-final-offer">Shipped – 50% Final Offer</a></td>
+</tr>
+<tr>
+<td>S3a</td>
+<td><strong>Accepted:</strong> CS Order Request (partial refund). Close.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--retention-accepted">Retention Accepted</a></td>
+</tr>
+<tr>
+<td>S3b</td>
+<td><strong>Declined:</strong> give the two options, refuse delivery or return. VIP cancellation. Snooze 5–7 business days.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--shipped--refuse-delivery-or-return">Shipped – Refuse Delivery or Return</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td><strong>Refused:</strong> once tracking shows it returning to sender, CS Order Request (refund). Close. <strong>Kept the package:</strong> go to <a href="#returns">Returns</a> (<code>VB-RTN</code>).</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--cancelled">Whole Order – Cancelled</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ offers and the refuse-or-return options on the call.</p>
+<hr />
+<h3 id="cancellation--duplicate-order">Duplicate order</h3>
+<p>Code: <code>VB-CXL-04</code></p>
+<ul>
+<li>Confirm which order to keep (check both in Shopify and Deposco).</li>
+<li>One <strong>35%</strong> offer on the order to cancel (<a href="templates.html#cancellation--ab--cancellation--duplicate--unfulfilled--35-retention-offer">Duplicate – Unfulfilled – 35%</a> / <a href="templates.html#cancellation--ab--cancellation--duplicate--shipped--35-retention-offer">Duplicate – Shipped – 35%</a>). Declined → follow <code>-01</code>, <code>-02</code> or <code>-03</code> for its stage from the cancel step.</li>
+<li>VIP cancellation only if the customer has no order left.</li>
+</ul>
+<hr />
+<h3 id="cancellation--internal-note">Internal note</h3>
+<pre><code>CA Customer? No
+Concern/s: Cancel whole order, CO – Review / Sourced
+Action Taken / Path: VB-CXL-01 S4b (25% and 35% declined) → cancelled
+Checked: SPY, VB-LF (CO – Review / Sourced, cancelled in Deposco)
+Slack/Reign Link: [#cs-order-requests thread]
+Status: Closed
+</code></pre></section><section id="change-order"><h2><span class="n">03</span>VitalBloo: Change order (VB-CHG)</h2><blockquote>
+<p><strong>Start here</strong></p>
+<ol>
+<li>Open the order in Shopify (<code>SPY</code>) and find its stage in Deposco (<code>VB-LF</code>).</li>
+<li>Unclear what they want → <a href="templates.html#change-order--ab--change-order--ask-for-details">Ask for Details</a>.</li>
+<li>Pick the path:</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>What the customer wants</th>
+<th>Stage</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fewer bags</td>
+<td>Unfulfilled or CO – Review / Sourced</td>
+<td><a href="#change-order--fewer-bags-not-shipped">VB-CHG-01</a></td>
+</tr>
+<tr>
+<td>More bags</td>
+<td>Any</td>
+<td><a href="#change-order--add-bags">VB-CHG-02</a></td>
+</tr>
+<tr>
+<td>Any change</td>
+<td>Shipped</td>
+<td><a href="#change-order--shipped">VB-CHG-03</a></td>
+</tr>
+<tr>
+<td>Any change</td>
+<td>SO – New / Released</td>
+<td><a href="#change-order--any-change-so-new-or-released">VB-CHG-04</a></td>
+</tr>
+<tr>
+<td>Expected Buy 2 Get 1 but didn't select the bundle</td>
+<td>Not shipped</td>
+<td><a href="#change-order--buy-2-get-1-not-selected">VB-CHG-05</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Address changes: <a href="#address">address.md</a>. Cancel the whole order: <a href="#cancellation">cancellation.md</a>.</p>
+</blockquote>
+<p>Codes match every brand: <code>-01</code> fewer or swap, <code>-02</code> add, <code>-03</code> shipped. VB only: <code>-04</code> SO New / Released, <code>-05</code> Buy 2 Get 1 not selected.</p>
+<h3 id="change-order--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fewer bags</td>
+<td>No fee, no retention offers. Refund the difference.</td>
+</tr>
+<tr>
+<td>More bags</td>
+<td>Invoice; the extra ships as a separate order.</td>
+</tr>
+<tr>
+<td>Deposco and Shopify</td>
+<td>A change made only in Deposco is overwritten when the SO is created. Change both, or cancel and reprocess.</td>
+</tr>
+<tr>
+<td>California</td>
+<td>Requests go to #cs-ca-orders.</td>
+</tr>
+<tr>
+<td>Every request</td>
+<td>CS Order Request in #cs-order-requests.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="change-order--fewer-bags-not-shipped">Fewer bags, not shipped</h3>
+<p>Code: <code>VB-CHG-01</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Confirm the new quantity. Put the order on hold in Shopify; if it's in Deposco (CO), cancel it there.</td>
+<td><a href="templates.html#change-order--ab--change-order--ask-for-details">Ask for Details</a> if needed</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>CS Order Request: cancel and <strong>reprocess</strong> with the new quantity, refund the difference. Close.</td>
+<td><a href="templates.html#change-order--vb--change-order--reducing-quantity--co-review--sourced--order-reprocessed">Reducing Quantity – Order Reprocessed</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ finish on the call.</p>
+<hr />
+<h3 id="change-order--any-change-so-new-or-released">Any change, SO New or Released</h3>
+<p>Code: <code>VB-CHG-04</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>LF Ticket Form in #cs-vb-lf: stop the order.</td>
+<td><a href="templates.html#change-order--vb--change-order--so-new--released--stop-request-sent">SO New / Released – Stop Request Sent</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>Stopped:</strong> follow <code>VB-CHG-01</code> (or <code>-05</code> / <code>-02</code>) as if not shipped.</td>
+<td></td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>Not stopped:</strong> go to <a href="#change-order--shipped">VB-CHG-03</a>.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ↪️ hand off, then submit the LF Ticket Form linking the handoff.</p>
+<hr />
+<h3 id="change-order--buy-2-get-1-not-selected">Buy 2 Get 1 not selected</h3>
+<p>Code: <code>VB-CHG-05</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Check Gorgias for an earlier B2G1 concern (<code>GRS</code>). First time → CS Order Request to reprocess the order with the free bag. Close.</td>
+<td><a href="templates.html#change-order--vb--change-order--buy-2-get-1-not-selected--order-reprocessed">Buy 2 Get 1 Not Selected – Order Reprocessed</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Had a B2G1 courtesy before, or signs of abuse → Agent Form in #cs-general. Follow Steve's answer.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Already shipped → <a href="#wrong-missing--buy-2-get-1-item-expected">Wrong or missing item: Buy 2 Get 1</a> (<code>VB-WRG-03</code>).</p>
+<hr />
+<h3 id="change-order--add-bags">Add bags</h3>
+<p>Code: <code>VB-CHG-02</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>CS Order Request for an invoice for the added bags. The original order is not changed. Snooze 2 days.</td>
+<td><a href="templates.html#change-order--ab--change-order--adding-items--invoice-sent">Adding Items – Invoice Sent</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Paid → close. Not paid after the follow-up → close, invoice left open.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="change-order--shipped">Shipped</h3>
+<p>Code: <code>VB-CHG-03</code></p>
+<p>Explain it can't be changed now. Extra bags → <code>VB-CHG-02</code>. Fewer bags → <a href="#returns">Returns</a> (<code>VB-RTN</code>). Template: <a href="templates.html#change-order--ab--change-order--shipped--cant-change">Shipped – Can't Change</a>.</p>
+<hr />
+<h3 id="change-order--internal-note">Internal note</h3>
+<pre><code>CA Customer? No
+Concern/s: Reduce 3 bags to 2, CO – Review / Sourced
+Action Taken / Path: VB-CHG-01 S2 → reprocessed
+Checked: SPY, VB-LF (cancelled in Deposco)
+Slack/Reign Link: [#cs-order-requests thread]
+Status: Closed
+</code></pre></section><section id="address"><h2><span class="n">04</span>VitalBloo: Address (VB-ADR)</h2><blockquote>
+<p><strong>Start here</strong></p>
+<ol>
+<li>Open the order in Shopify (<code>SPY</code>) and find its stage in Deposco (<code>VB-LF</code>).</li>
+<li>No full new address → <a href="templates.html#address--ab--address--change--ask-for-address">Ask for Address</a>.</li>
+<li>Pick the path:</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unfulfilled or CO – Review / Sourced</td>
+<td><a href="#address--change-address-not-shipped">VB-ADR-01</a></td>
+</tr>
+<tr>
+<td>SO – New / Released</td>
+<td><a href="#address--change-address-so-new-or-released">VB-ADR-02</a></td>
+</tr>
+<tr>
+<td>Shipped</td>
+<td><a href="#address--change-address-shipped">VB-ADR-03</a></td>
+</tr>
+<tr>
+<td>We found a problem with the address (order alert)</td>
+<td><a href="#address--address-problem-found-by-us">VB-ADR-04</a></td>
+</tr>
+<tr>
+<td>Billing address</td>
+<td><a href="#address--billing-address">VB-ADR-06</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<h3 id="address--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verify</td>
+<td>The change must come from the order's email, or pass verification (<a href="templates.html#general--ab--general--order-verification">Order Verification</a>).</td>
+</tr>
+<tr>
+<td>Shopify and Deposco</td>
+<td>Shopify overwrites Deposco at SO creation. Update <strong>both</strong>. If Deposco won't take it, cancel and reprocess.</td>
+</tr>
+<tr>
+<td>California</td>
+<td>Requests go to #cs-ca-orders.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="address--change-address-not-shipped">Change address, not shipped</h3>
+<p>Code: <code>VB-ADR-01</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Not in Deposco yet: hold in Shopify, update the address, release.</td>
+<td><a href="templates.html#address--ab--address--change--unfulfilled--address-updated">Address Updated</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>In Deposco (CO): update the address in <strong>Deposco and Shopify</strong>.</td>
+<td><a href="templates.html#address--ab--address--change--unfulfilled--address-updated">Address Updated</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Can't update it → cancel in Deposco and CS Order Request to reprocess with the new address. Close.</td>
+<td><a href="templates.html#address--vb--address--change--unfulfilled--order-reprocessed">Order Reprocessed</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ✅ finish on the call.</p>
+<hr />
+<h3 id="address--change-address-so-new-or-released">Change address, SO New or Released</h3>
+<p>Code: <code>VB-ADR-02</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>LF Ticket Form in #cs-vb-lf: stop the order and update the address.</td>
+<td><a href="templates.html#address--vb--address--change--so-new--released--stop-request-sent">SO New / Released – Stop Request Sent</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>Updated:</strong> confirm and close.</td>
+<td><a href="templates.html#address--ab--address--change--unfulfilled--address-updated">Address Updated</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>Not possible / shipped:</strong> go to <a href="#address--change-address-shipped">VB-ADR-03</a>.</td>
+<td><a href="templates.html#address--ab--address--change--fulfillment-team-could-not-update">Fulfillment Team Could Not Update</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>📞 <strong>Phone:</strong> ↪️ hand off, then submit the LF Ticket Form linking the handoff.</p>
+<hr />
+<h3 id="address--change-address-shipped">Change address, shipped</h3>
+<p>Code: <code>VB-ADR-03</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Give the courier's contact to ask for a redirect (not guaranteed). Snooze 2 days.</td>
+<td><a href="templates.html#address--ab--address--change--shipped--contact-courier">Shipped – Contact Courier</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Redirect not possible → one-time courtesy reshipment to the new address (CS Order Request).</td>
+<td><a href="templates.html#address--ab--address--change--shipped--one-time-courtesy-reshipment">One-Time Courtesy Reshipment</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Package comes back to us → <a href="#delivery--delivery-problem">Delivery: returned to sender</a>.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="address--address-problem-found-by-us">Address problem found by us</h3>
+<p>Code: <code>VB-ADR-04</code> (from #cs-order-alerts: <code>OA-ADR-02</code>)</p>
+<p>Ask the customer to confirm the full address, then fix it as in <code>VB-ADR-01</code> or <code>-02</code> for the stage. Template: <a href="templates.html#address--ab--address--outbound--incomplete-address">Outbound – Incomplete Address</a>.</p>
+<hr />
+<h3 id="address--billing-address">Billing address</h3>
+<p>Code: <code>VB-ADR-06</code></p>
+<p>Billing address changes need Steve's approval: Agent Form in #cs-general, then follow the answer. Template: <a href="templates.html#address--ab--address--change-billing-address">Change Billing Address</a>.</p>
+<hr />
+<h3 id="address--internal-note">Internal note</h3>
+<pre><code>CA Customer? No
+Concern/s: Address change, SO – New / Released
+Action Taken / Path: VB-ADR-02 S2 → updated by LF
+Checked: SPY, VB-LF
+Slack/Reign Link: [#cs-vb-lf ticket]
+Status: Closed
+</code></pre></section><section id="delivery"><h2><span class="n">05</span>VitalBloo: Delivery (VB-DLV)</h2><blockquote>
+<p><strong>Start here</strong></p>
+<ol>
+<li>Open the order in Shopify (<code>SPY</code>) and its stage in Deposco (<code>VB-LF</code>).</li>
+<li>Open the tracking (<code>TRK</code>). Note the last scan date and the ETA.</li>
+<li>Check Gorgias for an open ticket on the same order. Continue there.</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tracking shows</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not shipped (unfulfilled, CO, SO New / Released)</td>
+<td><a href="#delivery--not-shipped-yet">VB-DLV-01</a></td>
+</tr>
+<tr>
+<td>Label created, no scan for 48+ hours</td>
+<td><a href="#delivery--label-created-no-scan">VB-DLV-02</a></td>
+</tr>
+<tr>
+<td>Moving</td>
+<td><a href="#delivery--in-transit">VB-DLV-03</a></td>
+</tr>
+<tr>
+<td>No new scan for 72+ hours, or lost (10+ days)</td>
+<td><a href="#delivery--no-movement-or-lost">VB-DLV-04</a></td>
+</tr>
+<tr>
+<td>Failed attempt, pickup, returning to sender</td>
+<td><a href="#delivery--delivery-problem">VB-DLV-05</a></td>
+</tr>
+<tr>
+<td>Delivered, customer doesn't have it</td>
+<td><a href="#delivery--delivered-not-received-dnr">VB-DLV-06</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<h3 id="delivery--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wording</td>
+<td>LF is "our fulfillment team". Give the ETA from tracking when there is one.</td>
+</tr>
+<tr>
+<td>We don't call the courier</td>
+<td>The customer contacts the courier (identity checks). We keep monitoring.</td>
+</tr>
+<tr>
+<td>Refund asked on Lost, RTS or DNR mismatch</td>
+<td>Offer a free reship plus the customer's choice of <strong>one free bag</strong> or <strong>SPECIAL25</strong> (US-based); refund only if declined. <strong>California:</strong> no extra offer, refund on request.</td>
+</tr>
+<tr>
+<td>Reships and refunds</td>
+<td>CS Order Request in #cs-order-requests (CA: #cs-ca-orders).</td>
+</tr>
+<tr>
+<td>Lost or carrier-damaged parcel</td>
+<td><strong>VB-Claims</strong> form in #cs-vb-lf <strong>and</strong> a CS Order Request for the reship.</td>
+</tr>
+<tr>
+<td>Status checks with LF</td>
+<td>LF Ticket Form in #cs-vb-lf. Snooze the customer ticket while waiting.</td>
+</tr>
+<tr>
+<td>Shipping fee refund</td>
+<td>Only if the customer asks or complains about paying shipping.</td>
+</tr>
+<tr>
+<td>High risk</td>
+<td>Level 3 (bank, dispute or chargeback, BBB, regulator, lawyer, false advertising) → full refund, no offers, request type ESC/HR. See <a href="templates.html#escalation">Escalation</a>.</td>
+</tr>
+<tr>
+<td>No reply after an offer + one follow-up</td>
+<td>Close with the offer left open.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="delivery--not-shipped-yet">Not shipped yet</h3>
+<p>Code: <code>VB-DLV-01</code></p>
+<p>Not shipped yet (unfulfilled, CO – Review / Sourced or SO – New / Released): explain it's being prepared and ships within about 1 business day. Template: <a href="templates.html#delivery--ab--delivery--order-still-processing">Order Still Processing</a>. Shipped with no issue (SO – Complete): send the tracking link with <a href="templates.html#delivery--ab--delivery--in-transit--on-track">In Transit – On Track</a>. Close.</p>
+<hr />
+<h3 id="delivery--label-created-no-scan">Label created, no scan</h3>
+<p>Code: <code>VB-DLV-02</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Confirm "Label Created / Information Received" for <strong>48+ hours</strong> (don't count the weekend). Under 48 hours → explain it's waiting for pickup and close.</td>
+<td><a href="templates.html#delivery--ab--delivery--awaiting-carrier-pickup">Awaiting Carrier Pickup</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>48+ hours → LF Ticket Form in #cs-vb-lf (order #, status, hours without a scan). Snooze.</td>
+<td><a href="templates.html#delivery--ab--delivery--checking-with-our-team">Checking With Our Team</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>5+ days with no scan → go to <code>VB-DLV-04</code> S2.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="delivery--in-transit">In transit</h3>
+<p>Code: <code>VB-DLV-03</code></p>
+<p>On track → <a href="templates.html#delivery--ab--delivery--in-transit--on-track">In Transit – On Track</a>. Past the ETA but still moving → <a href="templates.html#delivery--ab--delivery--in-transit--delayed">In Transit – Delayed</a>. Close.</p>
+<hr />
+<h3 id="delivery--no-movement-or-lost">No movement or lost</h3>
+<p>Code: <code>VB-DLV-04</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td><strong>72 hours – 4 days</strong> without a scan: normal; monitor. Snooze until the next expected update.</td>
+<td><a href="templates.html#delivery--ab--delivery--no-movement--monitoring">No Movement – Monitoring</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>5+ days:</strong> LF Ticket Form in #cs-vb-lf (status check). Snooze.</td>
+<td><a href="templates.html#delivery--ab--delivery--checking-with-our-team">Checking With Our Team</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>10+ calendar days</strong> or LF confirms lost: offer a free reshipment, confirm the address (verify a new one). Accepted → <strong>VB-Claims</strong> form + CS Order Request (reship). Close.</td>
+<td><a href="templates.html#delivery--ab--delivery--lost--free-reshipment">Lost – Free Reshipment</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Wants a refund → reship + one free bag or SPECIAL25, their choice. Declined → VB-Claims + CS Order Request (refund). Close. CA: refund on request.</td>
+<td><a href="templates.html#delivery--ab--delivery--refund-request--reshipment--special25">Reshipment + SPECIAL25</a> · <a href="templates.html#delivery--ab--delivery--refund-processed">Refund Processed</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="delivery--delivery-problem">Delivery problem</h3>
+<p>Code: <code>VB-DLV-05</code> (from #cs-order-alerts: <code>OA-SHIP-01</code> to <code>-04</code>)</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tracking shows</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Failed attempt</td>
+<td>Ask them to contact the courier to rearrange. Couldn't reach the courier → LF Ticket Form (status + redelivery). Snooze.</td>
+<td><a href="templates.html#delivery--ab--delivery--failed-delivery--contact-courier">Failed Delivery – Contact Courier</a></td>
+</tr>
+<tr>
+<td>Held for pickup</td>
+<td>Give the pickup location and deadline.</td>
+<td><a href="templates.html#delivery--ab--delivery--available-for-pickup">Available for Pickup</a></td>
+</tr>
+<tr>
+<td>Returning / returned to sender (RTS)</td>
+<td>Explain the reason from tracking. Offer a free reshipment, confirm or verify the address. Accepted → CS Order Request. Refund asked → as <code>VB-DLV-04</code> S4.</td>
+<td><a href="templates.html#delivery--ab--delivery--returned-to-sender--free-reshipment">Returned to Sender – Free Reshipment</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="delivery--delivered-not-received-dnr">Delivered not received (DNR)</h3>
+<p>Code: <code>VB-DLV-06</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S0</td>
+<td>Check the proof of delivery (POD) against the address (QA checks this). Always include the POD in the first reply. <strong>Doesn't match</strong> → report to LF (LF Ticket Form in #cs-vb-lf), free reship; refund asked → reship + offer, then refund. <strong>No POD</strong> → ask LF (LF Ticket Form in #cs-vb-lf), snooze 1 day.</td>
+<td><a href="templates.html#delivery--ab--delivery--dnr--pod-mismatch--free-reshipment">POD Mismatch</a> · <a href="templates.html#delivery--ab--delivery--dnr--no-pod-available">No POD</a> · <a href="templates.html#delivery--ab--delivery--refund-request--reshipment--special25">Reshipment + SPECIAL25</a></td>
+</tr>
+<tr>
+<td>S1</td>
+<td><strong>POD matches:</strong> help them look (household, neighbors, mailroom) and ask them to contact the courier. Snooze 1 day.</td>
+<td><a href="templates.html#delivery--ab--delivery--dnr--stage-1--initial-check">DNR – Stage 1</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Still missing and they complain → <strong>one-time reship at our cost</strong>, no claim needed. Confirm the address → CS Order Request in #cs-order-requests. Close.</td>
+<td><a href="templates.html#delivery--ab--delivery--dnr--stage-2--one-time-reshipment">DNR – Stage 2 – One-Time Reshipment</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Asks for a <strong>refund</strong> → they file a claim with the courier and send us a copy. Snooze 1 day. Copy received → CS Order Request (refund).</td>
+<td><a href="templates.html#delivery--ab--delivery--dnr--stage-3--refund--claim-copy-needed">DNR – Stage 3 – Claim Copy</a> → <a href="templates.html#delivery--ab--delivery--refund-processed">Refund Processed</a></td>
+</tr>
+<tr>
+<td>CA</td>
+<td><strong>California:</strong> reship or refund, their choice, no claim needed.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Stolen after delivery (Porch Pirate Protection, PPP):</strong> PPP bought → reship straight away, no claim (<a href="templates.html#delivery--vb--delivery--dnr--porch-pirate-protection">Porch Pirate Protection</a>). Not bought → the flow above.</p>
+<p>No reply after the reship offer + one follow-up → close, offer left open.</p>
+<p>📞 <strong>Phone:</strong> ✅ S0–S2 on the call. ↪️ S3 (the claim copy comes by email).</p>
+<hr />
+<h3 id="delivery--internal-note">Internal note</h3>
+<pre><code>CA Customer? No
+Concern/s: DNR, POD matches, day 6 after delivery
+Action Taken / Path: VB-DLV-06 S6 → reshipment submitted
+Checked: SPY, TRK (POD photo), VB-LF
+Slack/Reign Link: [#cs-order-requests thread]
+Status: Closed
+</code></pre></section><section id="returns"><h2><span class="n">06</span>VitalBloo: Returns &amp; refunds (VB-RTN)</h2><p>Damaged, expired, off-quality or missing items aren't returns: <a href="#product-issue">product-issue.md</a> / <a href="#wrong-missing">wrong-missing.md</a>.</p>
+<blockquote>
+<p><strong>Start here</strong></p>
+<ol>
+<li>Open the order in Shopify (<code>SPY</code>). Note the <strong>delivery date</strong> and the number of bags. Check Gorgias for earlier return or free-bag tickets (<code>GRS</code>).</li>
+<li>California? (order note or Gorgias notice; check shipping <strong>and</strong> billing address). Use the CA lines on each path.</li>
+<li>No reason given → <a href="templates.html#returns--vb--returns--no-issue--ask-reason">No Issue – Ask Reason</a> (<code>VB-RTN-01</code>).</li>
+<li>Pick the path:</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Customer says</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not working / no results / money-back guarantee</td>
+<td><a href="#returns--not-effective-or-mbg">VB-RTN-02</a></td>
+</tr>
+<tr>
+<td>Just wants to return, no issue (incl. dislikes the taste)</td>
+<td><a href="#returns--just-wants-to-return">VB-RTN-03</a></td>
+</tr>
+<tr>
+<td>Can't take it for a medical reason, not unwell</td>
+<td><a href="#returns--medical-contraindication">VB-RTN-04</a></td>
+</tr>
+<tr>
+<td>Felt unwell after taking it</td>
+<td><a href="#returns--adverse-reaction">VB-RTN-05</a></td>
+</tr>
+<tr>
+<td>Wants a COA / third-party test / compliance proof</td>
+<td><a href="#returns--coa-or-compliance">VB-RTN-06</a></td>
+</tr>
+<tr>
+<td>Asks about a return or refund already in progress</td>
+<td><a href="#returns--return-or-refund-status">VB-RTN-07</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<h3 id="returns--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Window</td>
+<td><strong>14 calendar days</strong> from delivery. CA: 30 days. MBG and adverse reaction have their own rules.</td>
+</tr>
+<tr>
+<td>Retention first</td>
+<td>One offer at a time; never start at the top.</td>
+</tr>
+<tr>
+<td>Asks for more than the current offer</td>
+<td><strong>40% Final Offer</strong>. Above 40% → Agent Form in #cs-general.</td>
+</tr>
+<tr>
+<td>RNA (no offers)</td>
+<td>Adverse reaction, medical emergency, our verified error. Medical contraindication is deny-first (see <code>-04</code>), not RNA.</td>
+</tr>
+<tr>
+<td>VIP</td>
+<td>Submit the VIP cancellation on <strong>every</strong> return discussion, whatever the outcome (VIP playbook).</td>
+</tr>
+<tr>
+<td>Return terms</td>
+<td>Unopened bags only, back within 7 days of approval. Prepaid label cost and processing fee are deducted. Won't pay shipping → free label (fee stays). Won't pay the fee → fee waived, own courier.</td>
+</tr>
+<tr>
+<td>Refund timing</td>
+<td>Submit the refund once tracking shows the return <strong>delivered</strong> to LF. Not at approval.</td>
+</tr>
+<tr>
+<td>Where to submit</td>
+<td>Standard: Returns Log in #cs-returns. CA: #cs-ca-orders. MBG refund for fully consumed bags: #cs-order-requests.</td>
+</tr>
+<tr>
+<td>No reply</td>
+<td>One follow-up, then close with the offer or return option left open.</td>
+</tr>
+<tr>
+<td>Escalation</td>
+<td>Threats alone don't escalate. Filed dispute or legal action, bank contact, serious reaction → <a href="templates.html#escalation">Escalation</a> / #cs-general.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="returns--return-follow-up-any-path">Return follow-up (any path)</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Customer agrees to the terms → ask which method. Don't submit a refund yet.</td>
+<td><a href="templates.html#returns--vb--returns--standard-return-instructions">Standard Return Instructions</a></td>
+</tr>
+<tr>
+<td>R2</td>
+<td><strong>Prepaid label:</strong> Returns Log (label request). Send it when ready. Snooze 3 days. Not shipped → follow up, snooze 4 more days; still nothing → close (label still usable).</td>
+<td></td>
+</tr>
+<tr>
+<td>R3</td>
+<td><strong>Own courier:</strong> give the address; they send the tracking. Snooze 3 days, follow up, 4 more days, then close.</td>
+<td><a href="templates.html#returns--vb--returns--preferred-courier-return-instructions">Preferred Courier Return Instructions</a></td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Tracking shows delivered → Returns Log (refund, minus the agreed deductions). Close.</td>
+<td><a href="templates.html#returns--ab--returns--partial-refund-processed">Partial Refund Processed</a> / <a href="templates.html#returns--ab--returns--full-refund-processed">Full Refund Processed</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="returns--not-effective-or-mbg">Not effective or MBG</h3>
+<p>Code: <code>VB-RTN-02</code></p>
+<p>MBG = 60 days of consistent daily use <strong>and</strong> at least 2 bags fully consumed. Days since delivery alone don't count.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td><strong>One bag bought:</strong> offer one free bag (only offer). Accepted → CS Order Request (free bag, same address). Declined → full refund. Close.</td>
+<td><a href="templates.html#returns--vb--returns--not-effective--one-bag--free-bag-offer">One Bag – Free Bag Offer</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>More than one bag:</strong> educate, ask how long, bags consumed, bags unopened, photo of bags on hand (don't re-ask what they gave). Snooze 1 day.</td>
+<td><a href="templates.html#returns--vb--returns--not-effective--educate--usage-questions">Educate + Usage Questions</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>MBG not met:</strong> encourage consistent use (never agree it doesn't work). Wants a refund → 25%.</td>
+<td><a href="templates.html#returns--vb--returns--not-effective--consistent-use--25">Consistent Use + 25%</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Declined → 35%. Asks for more → 40%. Otherwise → refund consumed bags, return unopened bags (Return follow-up).</td>
+<td><a href="templates.html#returns--vb--returns--not-effective--35-refund-offer">35% Refund Offer</a> · <a href="templates.html#returns--ab--returns--40-final-offer">40% Final Offer</a></td>
+</tr>
+<tr>
+<td>S5</td>
+<td><strong>MBG met, all bags consumed:</strong> ask for the MBG documentation. Verified → refund consumed bags, <strong>no fee</strong> (#cs-order-requests).</td>
+<td><a href="templates.html#returns--vb--returns--mbg--documentation-request">MBG – Documentation Request</a></td>
+</tr>
+<tr>
+<td>S6</td>
+<td>No documentation → 35% of the order → 40% final → #cs-general.</td>
+<td><a href="templates.html#returns--vb--returns--mbg--no-documentation--35-refund-offer">No Documentation – 35%</a> · <a href="templates.html#returns--vb--returns--mbg--no-documentation--40-final-offer">No Documentation – 40%</a></td>
+</tr>
+<tr>
+<td>S7</td>
+<td><strong>MBG met, some bags unopened:</strong> refund consumed bags (no fee), return the unopened ones (Return follow-up).</td>
+<td><a href="templates.html#returns--vb--returns--mbg--consumed-bags-refund--unopened-bags-return">Consumed Bags Refund + Unopened Bags Return</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>California:</strong> same steps; requests in #cs-ca-orders.</p>
+<hr />
+<h3 id="returns--just-wants-to-return">Just wants to return</h3>
+<p>Code: <code>VB-RTN-03</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Don't agree to the return yet. Ask the reason. A real product issue → that path.</td>
+<td><a href="templates.html#returns--vb--returns--no-issue--ask-reason">No Issue – Ask Reason</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>Within 14 days:</strong> offer 25%. Snooze 1 day.</td>
+<td><a href="templates.html#returns--vb--returns--no-issue--25-retention-offer">No Issue – 25%</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Declined → 35%. Asks for more → 40%. Otherwise → photo of all products on hand → approve the return (Return follow-up). Opened or used bags aren't refunded.</td>
+<td><a href="templates.html#returns--vb--returns--no-issue--35-retention-offer">No Issue – 35%</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td><strong>Over 14 days:</strong> explain the window. Frustrated → 15% goodwill. Still insists → Agent Form in #cs-general to allow the return.</td>
+<td><a href="templates.html#returns--vb--returns--outside-14-day-window">Outside 14-Day Window</a> · <a href="templates.html#returns--vb--returns--outside-14-day-window--15-goodwill">15% Goodwill</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>California (up to 30 days):</strong> one 35% offer → (40% if asked) → photo → return. Over 30 days → outside the window.</p>
+<hr />
+<h3 id="returns--medical-contraindication">Medical contraindication</h3>
+<p>Code: <code>VB-RTN-04</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Deny first: a contraindication isn't a defect and isn't covered. Don't question their doctor.</td>
+<td><a href="templates.html#returns--vb--returns--medical-contraindication--policy">Medical Contraindication – Policy</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Insists → 15% courtesy refund, best and final.</td>
+<td><a href="templates.html#returns--vb--returns--medical-contraindication--15-courtesy-refund">15% Courtesy Refund</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Declined → photo of bags on hand → return unopened bags (Return follow-up).</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>California:</strong> offer the 15% in the first reply, then the return.</p>
+<hr />
+<h3 id="returns--adverse-reaction">Adverse reaction</h3>
+<p>Code: <code>VB-RTN-05</code></p>
+<p>No offers. This is a documentation flow first. Decide by what the customer asks.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S0</td>
+<td><strong>Mild or unclear, mentioned only, no refund asked:</strong> stop use, see a doctor if it continues. Close.</td>
+<td><a href="templates.html#returns--ab--returns--reaction--mentioned-only">Reaction – Mentioned Only</a></td>
+</tr>
+<tr>
+<td>S1</td>
+<td>Tell them to stop using it. Ask for: gummies taken and when, other supplements or medication, symptoms and when they started, opened and unopened bags, photo of all bags with the <strong>batch / lot code</strong> visible. Don't go on without the lot photo.</td>
+<td><a href="templates.html#returns--vb--returns--adverse-reaction--information-request">Adverse Reaction – Information Request</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Share the details for quality review (see the template section note).</td>
+<td></td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>Mild or unclear, refund asked:</strong> after the lot number and photo, refund the <strong>unopened</strong> bags minus $4 per item once they're back.</td>
+<td><a href="templates.html#returns--vb--returns--mild-reaction--unopened-bags-back">Mild Reaction – Unopened Bags Back</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td><strong>Severe or clear:</strong> details to the quality partners via #cs-vb-lf → full refund of the order once the unopened bags are back.</td>
+<td><a href="templates.html#returns--vb--returns--adverse-reaction--full-refund-after-return">Full Refund After Return</a></td>
+</tr>
+<tr>
+<td>S5</td>
+<td><strong>Serious, medical attention or hospital:</strong> Agent Form in #cs-general at once.</td>
+<td><a href="templates.html#escalation--ab--escalation--forwarded-to-management">Escalation – Forwarded to Management</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>California:</strong> full refund whatever the severity, unopened bags returned.</p>
+<hr />
+<h3 id="returns--coa-or-compliance">COA or compliance</h3>
+<p>Code: <code>VB-RTN-06</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Explain supplement rules, quality control and what documents are available.</td>
+<td><a href="templates.html#returns--vb--returns--coa-request--explanation">COA Request – Explanation</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Insists on a refund → 25% → 35%. Asks for more → 40%. Otherwise → photo → return (Return follow-up).</td>
+<td><a href="templates.html#returns--vb--returns--coa-request--25-retention-offer">COA – 25%</a> · <a href="templates.html#returns--vb--returns--coa-request--35-retention-offer">COA – 35%</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>California:</strong> follows the CA no-issue ladder (one 35% offer).</p>
+<hr />
+<h3 id="returns--return-or-refund-status">Return or refund status</h3>
+<p>Code: <code>VB-RTN-07</code></p>
+<ul>
+<li>LF processes returns in about <strong>3 business days</strong> after arrival (SLA up to 7). Check the Customer Return linked to the SO in Deposco (<code>VB-LF</code>) for the receipt date and condition.</li>
+<li>Refund sent but not received: under 5 business days → ask them to wait (3–5 business days); 5+ → <a href="templates.html#returns--ab--refund--not-received--investigation-opened">Investigation Opened</a>.</li>
+</ul>
+<hr />
+<h3 id="returns--internal-note">Internal note</h3>
+<pre><code>CA Customer? No
+Concern/s: Not effective, 3 bags, 5 weeks of use
+Action Taken / Path: VB-RTN-02 S4 (25% and 35% declined) → return approved, 1 unopened bag
+Checked: SPY, GRS, VB-LF
+Slack/Reign Link: [#cs-returns thread]
+Status: Snoozed (waiting for return tracking)
+</code></pre></section><section id="wrong-missing"><h2><span class="n">07</span>VitalBloo: Missing or wrong item (VB-WRG)</h2><blockquote>
+<p><strong>Start here</strong></p>
+<ol>
+<li>Open the order in Shopify (<code>SPY</code>): quantity ordered, amount paid, and whether the <strong>Buy 2 Get 1 bundle</strong> was selected at checkout.</li>
+<li>Pick the path:</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>What happened</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Something other than VitalBloo arrived</td>
+<td><a href="#wrong-missing--wrong-item">VB-WRG-01</a></td>
+</tr>
+<tr>
+<td>Fewer bags than the order shows</td>
+<td><a href="#wrong-missing--missing-bags">VB-WRG-02</a></td>
+</tr>
+<tr>
+<td>Expected a free B2G1 bag, bundle wasn't selected</td>
+<td><a href="#wrong-missing--buy-2-get-1-item-expected">VB-WRG-03</a></td>
+</tr>
+<tr>
+<td>Received matches the order, no B2G1 concern</td>
+<td>Explain it matches. Close.</td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<h3 id="wrong-missing--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Our error</td>
+<td>Short shipment is a fulfillment error: reship free, we cover every fee. No offers.</td>
+</tr>
+<tr>
+<td>Requests</td>
+<td>CS Order Request in #cs-order-requests with the photos and the right issue type (CA: #cs-ca-orders).</td>
+</tr>
+<tr>
+<td>Always report packing errors</td>
+<td>Wrong or missing bags → also <strong>LF Ticket Form</strong> in #cs-vb-lf, so Launch Fulfillment fixes the cause.</td>
+</tr>
+<tr>
+<td>Refund asked instead</td>
+<td>Reship + the customer's choice of one free bag <strong>or</strong> SPECIAL25. Declined → refund the affected bags.</td>
+</tr>
+<tr>
+<td>No reply</td>
+<td>One follow-up after the photo request, then close.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="wrong-missing--wrong-item">Wrong item</h3>
+<p>Code: <code>VB-WRG-01</code></p>
+<p>The Notion VB playbook has no wrong-item section (one product). All-brand path: ask for photos → CS Order Request for the correct bags + LF Ticket Form → close.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Ask for photos of what arrived and the packing slip.</td>
+<td><a href="templates.html#wrong-missing--ab--wrong-item--request-photos">Wrong Item – Request Photos</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>CS Order Request (correct bags) + LF Ticket Form in #cs-vb-lf. Close.</td>
+<td><a href="templates.html#wrong-missing--ab--wrong-item--correct-item-arranged">Correct Item Arranged</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="wrong-missing--missing-bags">Missing bags</h3>
+<p>Code: <code>VB-WRG-02</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Ask for photos or video of what arrived, the packing label and the outer packaging.</td>
+<td><a href="templates.html#wrong-missing--ab--missing-item--request-photos">Missing Item – Request Photos</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Proof matches → CS Order Request (ship the missing bags, no charge) with the photos + LF Ticket Form in #cs-vb-lf. Close.</td>
+<td><a href="templates.html#wrong-missing--ab--missing-item--missing-item-arranged">Missing Item Arranged</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Can't send proof → one-time courtesy shipment, same request. Close.</td>
+<td><a href="templates.html#wrong-missing--ab--missing-item--missing-item-arranged">Missing Item Arranged</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="wrong-missing--buy-2-get-1-item-expected">Buy 2 Get 1 item expected</h3>
+<p>Code: <code>VB-WRG-03</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Check Gorgias for an earlier B2G1 concern (<code>GRS</code>). First time → explain the bundle must be selected; CS Order Request for one courtesy bag. That order is then no longer eligible for return. Close.</td>
+<td><a href="templates.html#wrong-missing--ab--missing-item--bundle-not-applied--one-time-courtesy">Bundle Not Applied – One-Time Courtesy</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Courtesy given before, or signs of abuse → Agent Form in #cs-general.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Not shipped yet → <a href="#change-order--buy-2-get-1-not-selected">Change order: Buy 2 Get 1</a> (<code>VB-CHG-05</code>).</p>
+<hr />
+<h3 id="wrong-missing--internal-note">Internal note</h3>
+<pre><code>CA Customer? No
+Concern/s: Ordered 3 bags, received 2, photos sent
+Action Taken / Path: VB-WRG-02 S2 → missing bag shipment submitted
+Checked: SPY
+Slack/Reign Link: [#cs-order-requests thread]
+Status: Closed
+</code></pre></section><section id="product-issue"><h2><span class="n">08</span>VitalBloo: Damaged, expired or quality issue (VB-DMG, VB-QLT)</h2><blockquote>
+<p><strong>Start here</strong></p>
+<ol>
+<li>Open the order in Shopify (<code>SPY</code>): products and quantities. Check Gorgias for earlier issues on the same order or lot (<code>GRS</code>).</li>
+<li>California? Use the CA lines on each path. Requests: #cs-order-requests (CA: #cs-ca-orders), with the right issue type.</li>
+<li>Pick the path:</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Customer says</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Box or mailer damaged, product fine</td>
+<td><a href="#product-issue--damaged-packaging">VB-DMG-01</a></td>
+</tr>
+<tr>
+<td>Product broken, leaking, crushed, opened, unsealed</td>
+<td><a href="#product-issue--damaged-product">VB-DMG-02</a></td>
+</tr>
+<tr>
+<td>Expired, or too close to expiry</td>
+<td><a href="#product-issue--expired-or-near-expiry">VB-DMG-03</a></td>
+</tr>
+<tr>
+<td>Taste, smell, colour or texture is off (no symptoms)</td>
+<td><a href="#product-issue--quality-concern">VB-QLT-01</a></td>
+</tr>
+<tr>
+<td>Packaging looks different from the website</td>
+<td><a href="#product-general--product-questions">VB-GEN-05</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Felt unwell → <a href="#returns--adverse-reaction">Returns: adverse reaction</a>. Just dislikes the taste → <a href="#returns--just-wants-to-return">Returns: just wants to return</a>.</p>
+</blockquote>
+<h3 id="product-issue--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stop use</td>
+<td>Tell them not to use the affected product.</td>
+</tr>
+<tr>
+<td>Proof first</td>
+<td>Photos / video, how many are affected, batch or lot code, outer packaging, all bags on hand.</td>
+</tr>
+<tr>
+<td>Only what's affected</td>
+<td>Reship or refund the confirmed affected bags only, unless Steve approves more.</td>
+</tr>
+<tr>
+<td>Refund asked instead of a reship</td>
+<td>Standard: offer reship + the customer's choice of <strong>one free bag or SPECIAL25</strong>; still refund → refund affected bags only. CA: refund on request, no extra offer.</td>
+</tr>
+<tr>
+<td>Refund for the whole order</td>
+<td>Refund the affected bags; the rest follows <a href="#returns--just-wants-to-return">Returns: just wants to return</a>.</td>
+</tr>
+<tr>
+<td>No LF ticket</td>
+<td>Product quality issues never use the LF Ticket Form. Damaged by the carrier → also <strong>VB-Claims</strong> in #cs-vb-lf. Repeated issues on one lot → #cs-general for quality review.</td>
+</tr>
+<tr>
+<td>No reply</td>
+<td>One follow-up, then close with the offer left open.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="product-issue--damaged-packaging">Damaged packaging</h3>
+<p>Code: <code>VB-DMG-01</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Ask for photos of the packaging and of the product inside.</td>
+<td><a href="templates.html#damage--ab--damaged--packaging--request-photos">Packaging – Request Photos</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Product fine → it can still be used; the incident is documented with the fulfillment team. No replacement or refund. Close.</td>
+<td><a href="templates.html#damage--ab--damaged--packaging-only--item-fine">Packaging Only – Item Fine</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Product damaged, or they're not comfortable using it, or they ask to return → <a href="#product-issue--damaged-product">VB-DMG-02</a>.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="product-issue--damaged-product">Damaged product</h3>
+<p>Code: <code>VB-DMG-02</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Stop-use advice. Ask for proof.</td>
+<td><a href="templates.html#damage--ab--damaged--product--request-photos">Product – Request Photos</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>Confirmed damaged:</strong> offer a free reshipment of the affected bags, confirm or verify the address → CS Order Request with the photos. Close.</td>
+<td><a href="templates.html#damage--ab--damaged--replacement-arranged">Replacement Arranged</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Wants a refund → reship + one free bag or SPECIAL25 → still refund: CS Order Request (refund, affected bags).</td>
+<td><a href="templates.html#damage--ab--damaged-wrong-or-missing--refund-asked--replacement-offer">Refund Asked – Replacement Offer</a> → <a href="templates.html#damage--ab--damaged-wrong-or-missing--refund-requested-instead">Refund Requested Instead</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td><strong>Not damaged</strong> (gummies stuck together or a bit misshapen, seal intact): explain it's normal and safe. Close. Insists → Agent Form in #cs-general for a reship.</td>
+<td></td>
+</tr>
+<tr>
+<td>S5</td>
+<td><strong>Can't send proof:</strong> reship the affected bags at no cost; this reship can't be returned or refunded. Close.</td>
+<td><a href="templates.html#damage--ab--damaged--replacement-arranged">Replacement Arranged</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>California:</strong> no proof needed to go on. Insists after "not damaged" → reship. Refund on request (no extra-bag step).</p>
+<hr />
+<h3 id="product-issue--expired-or-near-expiry">Expired or near expiry</h3>
+<p>Code: <code>VB-DMG-03</code></p>
+<p><strong>Enough time left</strong> = the longer of: 90 days from delivery, or the time to finish the quantity per the label + 30 days.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Stop-use advice. Ask for the expiry date photo, lot code, count, all bags on hand.</td>
+<td><a href="templates.html#damage--ab--damaged--expired-or-near-expiry--request-photos">Expired or Near Expiry – Request Photos</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>Expired or not enough time:</strong> no return. Reship the affected bags (CS Order Request). Refund asked → as <code>VB-DMG-02</code> S3, no return.</td>
+<td><a href="templates.html#damage--ab--damaged--replacement-arranged">Replacement Arranged</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>Enough time:</strong> it can be used until the label date; documented with the fulfillment team. Close. Insists → <a href="#returns--just-wants-to-return">Returns: just wants to return</a> for those bags.</td>
+<td></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Can't send proof → as <code>VB-DMG-02</code> S5.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>California:</strong> no proof needed. Enough time but still uncomfortable → reship, or refund if preferred.</p>
+<hr />
+<h3 id="product-issue--quality-concern">Quality concern</h3>
+<p>Code: <code>VB-QLT-01</code></p>
+<p>Unusual or different from before / from the description (e.g. "tastes like soap") = quality concern. Just dislikes it = return. Any symptoms = adverse reaction.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Stop-use advice. Ask for a detailed description, count, packaging and close-up photos, all bags with the lot code. No photos → go on once the description is detailed.</td>
+<td><a href="templates.html#product--ab--quality--request-information">Quality – Request Information</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Agent Form in #cs-general with everything received. Snooze. Follow Steve's answer.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="product-issue--internal-note">Internal note</h3>
+<pre><code>CA Customer? No
+Concern/s: 1 of 3 bags arrived unsealed, lot code sent
+Action Taken / Path: VB-DMG-02 S2 → reshipment of 1 bag submitted
+Checked: SPY, GRS
+Slack/Reign Link: [#cs-order-requests thread]
+Status: Closed
+</code></pre></section><section id="product-general"><h2><span class="n">09</span>VitalBloo: Product questions &amp; general (VB-GEN)</h2><p>Short page: most of these are one reply and close. The all-brand rules live in the template pages; this page only adds what is different for VitalBloo.</p>
+<h3 id="product-general--product-questions">Product questions</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Customer asks</th>
+<th>Do</th>
+<th>Template</th>
+<th>📞</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where it's made / ships from</td>
+<td>Answer and close.</td>
+<td><a href="templates.html#product--vb--product--where-is-it-made">VB Where Is It Made</a> (<code>VB-GEN-01</code>)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Testing, safety</td>
+<td>Answer. Wants a COA and a refund → <a href="#returns--coa-or-compliance">VB-RTN-06</a>.</td>
+<td><a href="templates.html#product--ab--product--testing-and-safety">Testing and Safety</a></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>How to take it</td>
+<td>Answer and close.</td>
+<td><a href="templates.html#product--vb--product--how-to-take-it">VB How to Take It</a> (<code>VB-GEN-03</code>)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Ingredients, blue urine</td>
+<td>Answer. "No blue urine, so it doesn't work" → <a href="#returns--not-effective-or-mbg">VB-RTN-02</a>.</td>
+<td><a href="templates.html#product--ab--product--ingredient-question">Ingredient Question</a> · <a href="templates.html#product--ab--product--blue-urine">Blue Urine</a></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Packaging differs from the website</td>
+<td>Website shows the older design; formula and quality are the same. Insists on returning → <a href="#returns--just-wants-to-return">VB-RTN-03</a>.</td>
+<td><a href="templates.html#product--vb--product--packaging-looks-different">VB Packaging Looks Different</a> (<code>VB-GEN-05</code>)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Endorsement seen in an ad</td>
+<td>Answer and close.</td>
+<td><a href="templates.html#product--ab--product--joe-rogan--endorsement">Joe Rogan / Endorsement</a></td>
+<td>✅</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="product-general--orders-payment-and-account">Orders, payment and account</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Customer asks</th>
+<th>Do</th>
+<th>Template</th>
+<th>📞</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verification before sharing order details</td>
+<td>Last 4 of the card, or name + one matching detail.</td>
+<td><a href="templates.html#general--ab--general--order-verification">Order Verification</a></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Discount code</td>
+<td><code>WELCOME10</code>. Forgot it or it didn't apply on a placed order → refund the 10% (CS Order Request).</td>
+<td><a href="templates.html#general--ab--general--discount-code-request">Discount Code Request</a> / <a href="templates.html#general--ab--general--discount-code-not-working">Not Working</a> / <a href="templates.html#returns--ab--refund--discount-code-refund--welcome10">WELCOME10 Refund</a></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Missed a promotion</td>
+<td>Agent Form in #cs-general first; follow Steve's answer.</td>
+<td>—</td>
+<td>↪️</td>
+</tr>
+<tr>
+<td>Charged shipping</td>
+<td>Free shipping on 2+ bags and on B2G1. Charged anyway → refund the shipping (CS Order Request).</td>
+<td><a href="templates.html#general--ab--general--free-shipping-charged">Free Shipping Charged</a></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Payment won't go through</td>
+<td>Suggest a bank check; invoice if they want (CS Order Request).</td>
+<td><a href="templates.html#general--ab--general--payment-not-going-through">Payment Not Going Through</a></td>
+<td>✅ / ↪️ invoice</td>
+</tr>
+<tr>
+<td>Charge they don't recognize, no order found</td>
+<td>Search by name, email, phone, address. Not ours → advise the bank.</td>
+<td><a href="templates.html#general--ab--general--not-our-order">Not Our Order</a></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Our email bounces (inbox full)</td>
+<td>/Outbound Call Request.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Unsubscribe</td>
+<td>#cs-unsubscribe-me workflow; nothing in Klaviyo or Shopify.</td>
+<td>(universal <code>AB-UNS-01</code>)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>VIP membership charge</td>
+<td>VIP playbook.</td>
+<td>—</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table></div>
+<p>Follow-up and closing on every ticket: <a href="templates.html#general--ab--general--follow-up">Follow-Up</a> after 1 day, then <a href="templates.html#general--ab--general--unresponsive--closing-ticket">Unresponsive – Closing Ticket</a>.</p></section></main>
+<footer class="wrap foot">CS Hub for the CS team. Questions or a page looks wrong? Ask in #cs-general.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>{
+  // Open a template fold when a link or the address bar points at it.
+  const openTarget = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ behavior: 'instant' }); }
+  };
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+
+  // Copy a template's customer text (its quoted block), not the internal notes around it.
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.copy');
+    if (!b) return;
+    const body = b.closest('.body');
+    const q = [...body.querySelectorAll('blockquote')];
+    const text = (q.length ? q : [body]).map(n => n.innerText.trim()).join('\n\n');
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy by hand'; }
+    setTimeout(() => (b.textContent = 'Copy text'), 1600);
+  });
+
+  // Find on this page: keep only the sections and folds that match, and open matching folds.
+  const q = document.getElementById('q');
+  if (q) {
+    const count = document.createElement('span');
+    count.className = 'count';
+    q.after(count);
+    const folds = [...document.querySelectorAll('details.fold')];
+    const secs = [...document.querySelectorAll('main section')];
+    q.addEventListener('input', () => {
+      const t = q.value.trim().toLowerCase();
+      let n = 0;
+      folds.forEach(f => {
+        const hit = !t || f.textContent.toLowerCase().includes(t);
+        f.classList.toggle('hide', !hit);
+        if (t && hit) { f.open = true; n++; }
+      });
+      secs.forEach(s => s.classList.toggle('hide', !!t && !s.textContent.toLowerCase().includes(t)));
+      count.textContent = t ? `${secs.filter(s => !s.classList.contains('hide')).length} sections` + (folds.length ? `, ${n} templates` : '') : '';
+    });
+  }
+
+  if (window.mermaid) {
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light'
+      || document.documentElement.dataset.theme === 'dark';
+    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral' });
+    mermaid.run({ querySelector: 'pre.mermaid' }).catch(() => {});
+  }
+}
+</script></body></html>

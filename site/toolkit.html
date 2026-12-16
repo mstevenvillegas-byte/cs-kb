@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Toolkit | CS Hub</title>
+<meta name="claude:search" content="CS Hub Toolkit: Email templates, phone scripts and the codes for notes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"><style>
+/* Palette and type from the VIP playbook pages. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --sunk:#eef0f4; --line:#dde1e8; --fg:#18202c; --muted:#5b6577;
+  --accent:#1f5f8b; --accent-soft:#e4eef6;
+  --l1:#8a6a00; --l1-bg:#fff4cc; --l1-edge:#e0b400;
+  --l2:#a64f00; --l2-bg:#ffe6cf; --l2-edge:#e57a14;
+  --l3:#a3221b; --l3-bg:#fde0dd; --l3-edge:#d6372e;
+  --cz:#b0261d; --cz-bg:#fbdedb;
+  --sz:#1f6b43; --sz-bg:#d9f0e2;
+  --ty:#7a5230; --ty-bg:#f1e4d3;
+  --sc:#5b3fa8; --sc-bg:#ece6fb;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-code:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header.top .wrap{padding-block:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.brandmark{font-weight:700;font-size:16px;margin-right:auto}
+nav.sections{display:flex;flex-wrap:wrap;gap:2px;counter-reset:n}
+nav.sections a{counter-increment:n;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.sections a::before{content:counter(n) " ";font-family:var(--f-code);font-size:11px;opacity:.7}
+nav.sections a:hover,nav.sections a:focus-visible{background:var(--sunk);color:var(--fg);outline:none}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+h2{font-size:22px;display:flex;align-items:baseline;gap:10px}
+h2 .n{font-family:var(--f-code);font-size:13px;color:var(--muted);font-weight:600}
+h3{font-size:15px;font-weight:600}
+section{padding-top:44px;scroll-margin-top:80px}
+.lede{color:var(--muted);max-width:66ch;margin:6px 0 18px}
+p{margin:0}
+code{font-family:var(--f-code);font-size:12.5px;font-weight:600;background:var(--sunk);padding:1px 5px;border-radius:4px}
+.chip{display:inline-block;font-family:var(--f-code);font-size:12px;font-weight:600;line-height:1.6;padding:0 7px;border-radius:5px;background:var(--sunk);color:var(--fg);white-space:nowrap;vertical-align:baseline}
+.l1{--cb:var(--l1-bg);--cf:var(--l1)} .l2{--cb:var(--l2-bg);--cf:var(--l2)} .l3{--cb:var(--l3-bg);--cf:var(--l3)}
+.cz{--cb:var(--cz-bg);--cf:var(--cz)} .sz{--cb:var(--sz-bg);--cf:var(--sz)}
+.ty{--cb:var(--ty-bg);--cf:var(--ty)} .sc{--cb:var(--sc-bg);--cf:var(--sc)} .acc{--cb:var(--accent-soft);--cf:var(--accent)}
+.chip.l1,.chip.l2,.chip.l3,.chip.cz,.chip.sz,.chip.ty,.chip.sc,.chip.acc{background:var(--cb);color:var(--cf)}
+.chip.mix{background:linear-gradient(90deg,var(--cz-bg) 50%,var(--sz-bg) 50%);color:var(--fg)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 13px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--sunk);font-weight:600}
+a{color:var(--accent)}
+.brandmark{text-decoration:none;color:var(--fg)}
+nav.pages{display:flex;flex-wrap:wrap;gap:2px}
+nav.pages a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.pages a[aria-current]{background:var(--accent-soft);color:var(--accent)}
+nav.pages a:hover{background:var(--sunk);color:var(--fg)}
+header.top .wrap.sub{padding-block:0 8px;border-top:1px solid var(--line)}
+header.top .wrap.sub nav.sections{flex-wrap:nowrap;overflow-x:auto;padding-top:6px}
+nav.sections a{white-space:nowrap}
+main section{padding-top:40px}
+main h1{font-size:34px;margin-top:28px}
+main h3{font-size:18px;margin:26px 0 8px}
+main h4{font-size:15.5px;margin:20px 0 6px}
+main h5,main h6{font-size:14.5px;margin:16px 0 6px}
+main p{margin:8px 0}
+main ul,main ol{padding-left:22px;margin:8px 0}
+main li+li{margin-top:3px}
+.src{font-size:12.5px;color:var(--muted)}
+blockquote{margin:12px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:6px 16px}
+pre{overflow-x:auto;background:var(--sunk);border-radius:8px;padding:12px 14px;font-size:13px}
+pre code{background:none;padding:0;font-weight:500}
+pre.mermaid{background:var(--surface);border:1px solid var(--line)}
+.ext{border-bottom:1px dotted var(--muted)}
+.find{padding-top:18px}
+.find input{font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:min(100%,420px)}
+.find input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.find .count{font-size:13px;color:var(--muted);margin-left:10px}
+mark{background:var(--l1-bg);color:var(--fg);border-radius:3px}
+details.fold{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+details.fold summary{cursor:pointer;padding:11px 16px;font-weight:600;font-size:14.5px;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::before{content:"+";font-family:var(--f-code);color:var(--muted);width:12px;flex:none}
+details.fold[open] summary::before{content:"–"}
+details.fold summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+details.fold .body{padding:0 16px 14px 38px}
+details.fold .meta{font-size:13px;color:var(--muted)}
+details.fold blockquote{background:var(--sunk);border:0;border-radius:8px}
+.btn{font:inherit;font-size:13px;font-weight:500;padding:7px 12px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;min-height:36px}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:18px}
+.card{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent)}
+.card span{font-size:13px;color:var(--muted)}
+.foot{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;margin-top:40px}
+.hide{display:none!important}
+@media (max-width:700px){main h1{font-size:28px}}
+[id]{scroll-margin-top:120px}
+</style></head><body>
+<header class="top"><div class="wrap">
+<a class="brandmark" href="index.html">CS Hub</a>
+<nav class="pages" aria-label="Hub sections"><a href="brands.html">Brands</a><a href="toolkit.html" aria-current=page>Toolkit</a><a href="channels.html">Channels &amp; Alerts</a></nav>
+</div></header>
+<main class="wrap"><section id="start"><h1>Toolkit</h1><p class="lede">Email templates, phone scripts and the codes for notes.</p><div class="cards"><a class="card" href="templates.html"><b>Templates</b><span>16 pages</span></a><a class="card" href="scripts.html"><b>Phone scripts</b><span>14 pages</span></a><a class="card" href="codes.html"><b>Codes</b><span>1 page</span></a></div></section></main>
+<footer class="wrap foot">CS Hub for the CS team. Questions or a page looks wrong? Ask in #cs-general.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>{
+  // Open a template fold when a link or the address bar points at it.
+  const openTarget = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ behavior: 'instant' }); }
+  };
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+
+  // Copy a template's customer text (its quoted block), not the internal notes around it.
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.copy');
+    if (!b) return;
+    const body = b.closest('.body');
+    const q = [...body.querySelectorAll('blockquote')];
+    const text = (q.length ? q : [body]).map(n => n.innerText.trim()).join('\n\n');
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy by hand'; }
+    setTimeout(() => (b.textContent = 'Copy text'), 1600);
+  });
+
+  // Find on this page: keep only the sections and folds that match, and open matching folds.
+  const q = document.getElementById('q');
+  if (q) {
+    const count = document.createElement('span');
+    count.className = 'count';
+    q.after(count);
+    const folds = [...document.querySelectorAll('details.fold')];
+    const secs = [...document.querySelectorAll('main section')];
+    q.addEventListener('input', () => {
+      const t = q.value.trim().toLowerCase();
+      let n = 0;
+      folds.forEach(f => {
+        const hit = !t || f.textContent.toLowerCase().includes(t);
+        f.classList.toggle('hide', !hit);
+        if (t && hit) { f.open = true; n++; }
+      });
+      secs.forEach(s => s.classList.toggle('hide', !!t && !s.textContent.toLowerCase().includes(t)));
+      count.textContent = t ? `${secs.filter(s => !s.classList.contains('hide')).length} sections` + (folds.length ? `, ${n} templates` : '') : '';
+    });
+  }
+
+  if (window.mermaid) {
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light'
+      || document.documentElement.dataset.theme === 'dark';
+    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral' });
+    mermaid.run({ querySelector: 'pre.mermaid' }).catch(() => {});
+  }
+}
+</script></body></html>

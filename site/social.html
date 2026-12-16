@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Social media (Brandwise) playbook</title>
+<meta name="claude:search" content="Social media (Brandwise) playbook: the CS team&#x27;s private playbook page with paths, steps, codes and links to templates, laid out like an internal handbook with a sticky section bar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"><style>
+/* Palette and type from the VIP playbook pages. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --sunk:#eef0f4; --line:#dde1e8; --fg:#18202c; --muted:#5b6577;
+  --accent:#1f5f8b; --accent-soft:#e4eef6;
+  --l1:#8a6a00; --l1-bg:#fff4cc; --l1-edge:#e0b400;
+  --l2:#a64f00; --l2-bg:#ffe6cf; --l2-edge:#e57a14;
+  --l3:#a3221b; --l3-bg:#fde0dd; --l3-edge:#d6372e;
+  --cz:#b0261d; --cz-bg:#fbdedb;
+  --sz:#1f6b43; --sz-bg:#d9f0e2;
+  --ty:#7a5230; --ty-bg:#f1e4d3;
+  --sc:#5b3fa8; --sc-bg:#ece6fb;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-code:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header.top .wrap{padding-block:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.brandmark{font-weight:700;font-size:16px;margin-right:auto}
+nav.sections{display:flex;flex-wrap:wrap;gap:2px;counter-reset:n}
+nav.sections a{counter-increment:n;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.sections a::before{content:counter(n) " ";font-family:var(--f-code);font-size:11px;opacity:.7}
+nav.sections a:hover,nav.sections a:focus-visible{background:var(--sunk);color:var(--fg);outline:none}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+h2{font-size:22px;display:flex;align-items:baseline;gap:10px}
+h2 .n{font-family:var(--f-code);font-size:13px;color:var(--muted);font-weight:600}
+h3{font-size:15px;font-weight:600}
+section{padding-top:44px;scroll-margin-top:80px}
+.lede{color:var(--muted);max-width:66ch;margin:6px 0 18px}
+p{margin:0}
+code{font-family:var(--f-code);font-size:12.5px;font-weight:600;background:var(--sunk);padding:1px 5px;border-radius:4px}
+.chip{display:inline-block;font-family:var(--f-code);font-size:12px;font-weight:600;line-height:1.6;padding:0 7px;border-radius:5px;background:var(--sunk);color:var(--fg);white-space:nowrap;vertical-align:baseline}
+.l1{--cb:var(--l1-bg);--cf:var(--l1)} .l2{--cb:var(--l2-bg);--cf:var(--l2)} .l3{--cb:var(--l3-bg);--cf:var(--l3)}
+.cz{--cb:var(--cz-bg);--cf:var(--cz)} .sz{--cb:var(--sz-bg);--cf:var(--sz)}
+.ty{--cb:var(--ty-bg);--cf:var(--ty)} .sc{--cb:var(--sc-bg);--cf:var(--sc)} .acc{--cb:var(--accent-soft);--cf:var(--accent)}
+.chip.l1,.chip.l2,.chip.l3,.chip.cz,.chip.sz,.chip.ty,.chip.sc,.chip.acc{background:var(--cb);color:var(--cf)}
+.chip.mix{background:linear-gradient(90deg,var(--cz-bg) 50%,var(--sz-bg) 50%);color:var(--fg)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 13px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--sunk);font-weight:600}
+a{color:var(--accent)}
+.brandmark{text-decoration:none;color:var(--fg)}
+nav.pages{display:flex;flex-wrap:wrap;gap:2px}
+nav.pages a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.pages a[aria-current]{background:var(--accent-soft);color:var(--accent)}
+nav.pages a:hover{background:var(--sunk);color:var(--fg)}
+header.top .wrap.sub{padding-block:0 8px;border-top:1px solid var(--line)}
+header.top .wrap.sub nav.sections{flex-wrap:nowrap;overflow-x:auto;padding-top:6px}
+nav.sections a{white-space:nowrap}
+main section{padding-top:40px}
+main h1{font-size:34px;margin-top:28px}
+main h3{font-size:18px;margin:26px 0 8px}
+main h4{font-size:15.5px;margin:20px 0 6px}
+main h5,main h6{font-size:14.5px;margin:16px 0 6px}
+main p{margin:8px 0}
+main ul,main ol{padding-left:22px;margin:8px 0}
+main li+li{margin-top:3px}
+.src{font-size:12.5px;color:var(--muted)}
+blockquote{margin:12px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:6px 16px}
+pre{overflow-x:auto;background:var(--sunk);border-radius:8px;padding:12px 14px;font-size:13px}
+pre code{background:none;padding:0;font-weight:500}
+pre.mermaid{background:var(--surface);border:1px solid var(--line)}
+.ext{border-bottom:1px dotted var(--muted)}
+.find{padding-top:18px}
+.find input{font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:min(100%,420px)}
+.find input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.find .count{font-size:13px;color:var(--muted);margin-left:10px}
+mark{background:var(--l1-bg);color:var(--fg);border-radius:3px}
+details.fold{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+details.fold summary{cursor:pointer;padding:11px 16px;font-weight:600;font-size:14.5px;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::before{content:"+";font-family:var(--f-code);color:var(--muted);width:12px;flex:none}
+details.fold[open] summary::before{content:"–"}
+details.fold summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+details.fold .body{padding:0 16px 14px 38px}
+details.fold .meta{font-size:13px;color:var(--muted)}
+details.fold blockquote{background:var(--sunk);border:0;border-radius:8px}
+.btn{font:inherit;font-size:13px;font-weight:500;padding:7px 12px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;min-height:36px}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:18px}
+.card{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent)}
+.card span{font-size:13px;color:var(--muted)}
+.foot{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;margin-top:40px}
+.hide{display:none!important}
+@media (max-width:700px){main h1{font-size:28px}}
+[id]{scroll-margin-top:120px}
+</style></head><body>
+<header class="top"><div class="wrap">
+<a class="brandmark" href="index.html">CS Hub</a>
+<nav class="pages" aria-label="Hub sections"><a href="brands.html">Brands</a><a href="toolkit.html">Toolkit</a><a href="channels.html" aria-current=page>Channels &amp; Alerts</a></nav>
+</div><div class="wrap sub"><nav class="pages" aria-label="In this group"><a href="order-alerts.html">Order Alerts</a><a href="social.html" aria-current=page>Social</a><a href="slack.html">Slack &amp; Gorgias</a></nav></div><div class="wrap sub"><nav class="sections" aria-label="Sections"><a href="#overview">Social media in Brandwise</a></nav></div></header>
+<main class="wrap"><div class="find"><input type="search" id="q" placeholder="Find on this page (code, template, word)" aria-label="Find on this page"></div><section id="overview"><h2><span class="n">01</span>Social media in Brandwise (SOC)</h2><p>Brandwise holds the Facebook and Instagram <strong>comments</strong> and <strong>DMs</strong> for Mamafique, TrueHealthic, VitalBloo and Hematos in one inbox (app.brandwise.ai → Social Inbox). Email and live chat in Brandwise aren't part of this process. Questions about the tool → <strong>#cs-brandwise</strong>.</p>
+<blockquote>
+<p><strong>Start here</strong></p>
+<ol>
+<li>Social Inbox → <strong>Comments</strong> or <strong>DMs</strong>. Pages: pick the brand, or all. The Facebook / Instagram icon on the profile picture shows the platform. The <strong>Seniors Health Report</strong> page is TrueHealthic.</li>
+<li>Read the post or ad, the whole thread, and check nobody has answered yet.</li>
+<li>Pick the path:</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>What it is</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public comment</td>
+<td><a href="#overview--comments">SOC-CMT-01</a></td>
+</tr>
+<tr>
+<td>Direct message</td>
+<td><a href="#overview--direct-messages">SOC-DM-01</a></td>
+</tr>
+<tr>
+<td>Escalating language (bank, dispute, lawyer, BBB, scam threat, harm) in either</td>
+<td><a href="#overview--escalating-messages">SOC-ESC-01</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<h3 id="overview--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Never in public</td>
+<td>Never ask for order numbers, emails or other private details in a comment.</td>
+</tr>
+<tr>
+<td>One reply</td>
+<td>Check nobody (person or Brandwise AI) has answered; never send the same reply twice. Someone else is on it → coordinate before acting.</td>
+</tr>
+<tr>
+<td>Tone</td>
+<td>Short, casual yet professional; proofread; no placeholders left.</td>
+</tr>
+<tr>
+<td>Product claims</td>
+<td>Results vary. Never diagnose, promise results, say it treats or cures a condition, or clear it with a medication or condition: "check with your doctor or pharmacist". Facts only from the label or the official site.</td>
+</tr>
+<tr>
+<td>Email support</td>
+<td>Needs looking into → short acknowledgement + the brand's support email (below).</td>
+</tr>
+<tr>
+<td>Meta's 7-day window</td>
+<td>After 7 days a comment can't get a DM and a DM can't get a reply; <strong>Send DM</strong> is greyed out.</td>
+</tr>
+<tr>
+<td>AI credits</td>
+<td>Brandwise AI moderation, replies and labels use monthly credits (top right). Don't run AI actions you don't need.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="overview--comments">Comments</h3>
+<p>Code: <code>SOC-CMT-01</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Comments → read the post or ad and the whole thread. Still <strong>Live</strong>, or already deleted? Already answered?</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>Delete</strong> what Brandwise AI missed: malicious comments, negative reviews, comments that tell other buyers it doesn't work. Hover → trash icon → <strong>OK</strong>.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>Reply in public:</strong> thank people for positive feedback; for a question, answer from the label or site, or point to the support email.</td>
+</tr>
+<tr>
+<td>S4</td>
+<td><strong>Reply via DM:</strong> when it should be handled privately and <strong>Send DM</strong> is still active.</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Check it went through: deleted or sent, once.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="overview--direct-messages">Direct messages</h3>
+<p>Code: <code>SOC-DM-01</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>DMs → <strong>Needs Reply</strong>. (Some stay there after the 7-day window; they can't be answered.)</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Read the whole conversation. Right brand? Already answered? Escalating → <a href="#overview--escalating-messages">SOC-ESC-01</a>.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>Handle:</strong> product questions, VIP questions or concerns, order confirmation, cancellation, order status, Mamafique returns or exchanges. Look the customer up in Gorgias or Shopify and follow the brand's playbook.</td>
+</tr>
+<tr>
+<td>S4</td>
+<td><strong>Leave unanswered</strong> (unless escalating): general feedback, exchange requests other than Mamafique, TrueHealthic return or money-back guarantee requests.</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Can't finish in DM → short acknowledgement + the support email.</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>Before sending: right customer and brand, answers the concern, right email, no placeholders, proofread. After: it shows in the conversation.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="overview--escalating-messages">Escalating messages</h3>
+<p>Code: <code>SOC-ESC-01</code></p>
+<p>Never only point an escalating customer to email, and never leave it unanswered.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Find the customer in Gorgias or Shopify.</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>Found:</strong> contact them now and follow the <a href="templates.html#escalation">Escalation levels</a>.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>Not found:</strong> reply in Brandwise asking for the best email to reach them; no email → a phone number, as the last option.</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Raise it through the escalation channel (#cs-general, Agent Form → Escalation).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="overview--product-questions-guidance-not-scripts">Product questions (guidance, not scripts)</h3>
+<p>Personalize every reply; approved product information only.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does it work? Is it legit?</td>
+<td>Results vary; details and ingredients are on the official site. No guarantees.</td>
+</tr>
+<tr>
+<td>How many, chew or under the tongue?</td>
+<td>Follow the label. Never more than the label says.</td>
+</tr>
+<tr>
+<td>With medication, blood pressure, kidney / liver disease, transplant, diabetes, pregnant or breastfeeding?</td>
+<td>Check with their doctor, pharmacist or care team first. Never say it's safe.</td>
+</tr>
+<tr>
+<td>Helps sciatica, arthritis, neuropathy, pain?</td>
+<td>Don't confirm it treats a condition; results vary; see their doctor.</td>
+</tr>
+<tr>
+<td>Blue urine, tongue or teeth? (TrueHealthic)</td>
+<td>Temporary blue or blue-green colour can happen; it's strongly pigmented. Feels unwell → the adverse-reaction path.</td>
+</tr>
+<tr>
+<td>THC / CBD, drug test?</td>
+<td>Point to the ingredient list; never guarantee a drug-test result.</td>
+</tr>
+<tr>
+<td>Price, discounts, samples, stores?</td>
+<td>The official site for current prices and offers. No old prices, unverified codes or promised samples.</td>
+</tr>
+<tr>
+<td>Where's my order? Money-back guarantee?</td>
+<td>Never in public. Support email, or check Gorgias / Shopify in DM. Never promise a refund.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="overview--suggested-replies-truehealthic--vitalbloo-safe-versions">Suggested replies: TrueHealthic / VitalBloo (safe versions)</h4>
+<p>Rewritten from the Notion "TH/VB Suggested Responses" to fit the rules above. Personalize them; one reply per thread. The Notion originals clear blood thinners, claim results ("great for nerve function", "helps reduce inflammation") and say blue urine "means it's working". Don't use those.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Reply</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On blood thinners (any kind)?</td>
+<td>"Hi [Name]! Thanks for asking. Since blood thinners are involved, please check with your doctor or pharmacist before starting. They know your medications best and can tell you if it's a good fit."</td>
+</tr>
+<tr>
+<td>Help with sciatica / nerve pain?</td>
+<td>"Hi [Name]! Everyone's experience is different, so we can't say it will help a specific condition. Full product details are on our website, and your doctor can help you decide if it's right for you."</td>
+</tr>
+<tr>
+<td>Heart rhythm / arrhythmia?</td>
+<td>"Hi [Name]! For anything heart-related, please check with your doctor before starting. They can look at your health history and let you know."</td>
+</tr>
+<tr>
+<td>Bone-on-bone knee / joint pain?</td>
+<td>"Hi [Name]! We can't promise results for a specific condition, and results vary from person to person. Your doctor is the best person to talk to about your knees and whether this fits your plan."</td>
+</tr>
+<tr>
+<td>Ingredients / USP grade?</td>
+<td>"Hi [Name]! The full ingredient list and serving size are on the label and on our website: [product page link]." Only repeat facts from the current label or the official site (e.g. strength per gummy, the gummy base). No purity, testing or "same as prescription" claims unless the site states them.</td>
+</tr>
+<tr>
+<td>Chew or under the tongue?</td>
+<td>"Hi [Name]! Please follow the directions on the label. That's the best way to take it." Don't say one way works faster.</td>
+</tr>
+<tr>
+<td>Side effects?</td>
+<td>"Hi [Name]! It's strongly pigmented, so a temporary blue or blue-green color in urine or on the tongue can happen. If you feel unwell or notice anything unusual, please stop taking it, talk to your doctor and email us at [support email]." Then the adverse-reaction path. Never "it means it's working".</td>
+</tr>
+<tr>
+<td>How long to take it / maintenance?</td>
+<td>"Hi [Name]! Please follow the label, and talk with your doctor about how long is right for you." No 60 / 90-day protocols or "keeps the benefits going".</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="overview--support-contacts">Support contacts</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Brand</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Site</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mamafique</td>
+<td>support@mamafique.com</td>
+<td>(786) 767-7202</td>
+<td>mamafique.com</td>
+</tr>
+<tr>
+<td>TrueHealthic</td>
+<td>support@truehealthic.com</td>
+<td>(786) 460-4782</td>
+<td>truehealthic.com</td>
+</tr>
+<tr>
+<td>VitalBloo</td>
+<td>support@vitalbloo.com</td>
+<td>(346) 214-3712, (346) 214-3305</td>
+<td>get.vitalbloo.com</td>
+</tr>
+<tr>
+<td>Hematos</td>
+<td>support@myhematos.com</td>
+<td>(786) 755-3177</td>
+<td>get.myhematos.com</td>
+</tr>
+</tbody>
+</table></div></section></main>
+<footer class="wrap foot">CS Hub for the CS team. Questions or a page looks wrong? Ask in #cs-general.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>{
+  // Open a template fold when a link or the address bar points at it.
+  const openTarget = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ behavior: 'instant' }); }
+  };
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+
+  // Copy a template's customer text (its quoted block), not the internal notes around it.
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.copy');
+    if (!b) return;
+    const body = b.closest('.body');
+    const q = [...body.querySelectorAll('blockquote')];
+    const text = (q.length ? q : [body]).map(n => n.innerText.trim()).join('\n\n');
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy by hand'; }
+    setTimeout(() => (b.textContent = 'Copy text'), 1600);
+  });
+
+  // Find on this page: keep only the sections and folds that match, and open matching folds.
+  const q = document.getElementById('q');
+  if (q) {
+    const count = document.createElement('span');
+    count.className = 'count';
+    q.after(count);
+    const folds = [...document.querySelectorAll('details.fold')];
+    const secs = [...document.querySelectorAll('main section')];
+    q.addEventListener('input', () => {
+      const t = q.value.trim().toLowerCase();
+      let n = 0;
+      folds.forEach(f => {
+        const hit = !t || f.textContent.toLowerCase().includes(t);
+        f.classList.toggle('hide', !hit);
+        if (t && hit) { f.open = true; n++; }
+      });
+      secs.forEach(s => s.classList.toggle('hide', !!t && !s.textContent.toLowerCase().includes(t)));
+      count.textContent = t ? `${secs.filter(s => !s.classList.contains('hide')).length} sections` + (folds.length ? `, ${n} templates` : '') : '';
+    });
+  }
+
+  if (window.mermaid) {
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light'
+      || document.documentElement.dataset.theme === 'dark';
+    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral' });
+    mermaid.run({ querySelector: 'pre.mermaid' }).catch(() => {});
+  }
+}
+</script></body></html>

@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Senior brands playbook</title>
+<meta name="claude:search" content="Senior brands playbook: the CS team&#x27;s private playbook page with paths, steps, codes and links to templates, laid out like an internal handbook with a sticky section bar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"><style>
+/* Palette and type from the VIP playbook pages. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --sunk:#eef0f4; --line:#dde1e8; --fg:#18202c; --muted:#5b6577;
+  --accent:#1f5f8b; --accent-soft:#e4eef6;
+  --l1:#8a6a00; --l1-bg:#fff4cc; --l1-edge:#e0b400;
+  --l2:#a64f00; --l2-bg:#ffe6cf; --l2-edge:#e57a14;
+  --l3:#a3221b; --l3-bg:#fde0dd; --l3-edge:#d6372e;
+  --cz:#b0261d; --cz-bg:#fbdedb;
+  --sz:#1f6b43; --sz-bg:#d9f0e2;
+  --ty:#7a5230; --ty-bg:#f1e4d3;
+  --sc:#5b3fa8; --sc-bg:#ece6fb;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-code:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header.top .wrap{padding-block:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.brandmark{font-weight:700;font-size:16px;margin-right:auto}
+nav.sections{display:flex;flex-wrap:wrap;gap:2px;counter-reset:n}
+nav.sections a{counter-increment:n;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.sections a::before{content:counter(n) " ";font-family:var(--f-code);font-size:11px;opacity:.7}
+nav.sections a:hover,nav.sections a:focus-visible{background:var(--sunk);color:var(--fg);outline:none}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+h2{font-size:22px;display:flex;align-items:baseline;gap:10px}
+h2 .n{font-family:var(--f-code);font-size:13px;color:var(--muted);font-weight:600}
+h3{font-size:15px;font-weight:600}
+section{padding-top:44px;scroll-margin-top:80px}
+.lede{color:var(--muted);max-width:66ch;margin:6px 0 18px}
+p{margin:0}
+code{font-family:var(--f-code);font-size:12.5px;font-weight:600;background:var(--sunk);padding:1px 5px;border-radius:4px}
+.chip{display:inline-block;font-family:var(--f-code);font-size:12px;font-weight:600;line-height:1.6;padding:0 7px;border-radius:5px;background:var(--sunk);color:var(--fg);white-space:nowrap;vertical-align:baseline}
+.l1{--cb:var(--l1-bg);--cf:var(--l1)} .l2{--cb:var(--l2-bg);--cf:var(--l2)} .l3{--cb:var(--l3-bg);--cf:var(--l3)}
+.cz{--cb:var(--cz-bg);--cf:var(--cz)} .sz{--cb:var(--sz-bg);--cf:var(--sz)}
+.ty{--cb:var(--ty-bg);--cf:var(--ty)} .sc{--cb:var(--sc-bg);--cf:var(--sc)} .acc{--cb:var(--accent-soft);--cf:var(--accent)}
+.chip.l1,.chip.l2,.chip.l3,.chip.cz,.chip.sz,.chip.ty,.chip.sc,.chip.acc{background:var(--cb);color:var(--cf)}
+.chip.mix{background:linear-gradient(90deg,var(--cz-bg) 50%,var(--sz-bg) 50%);color:var(--fg)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 13px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--sunk);font-weight:600}
+a{color:var(--accent)}
+.brandmark{text-decoration:none;color:var(--fg)}
+nav.pages{display:flex;flex-wrap:wrap;gap:2px}
+nav.pages a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.pages a[aria-current]{background:var(--accent-soft);color:var(--accent)}
+nav.pages a:hover{background:var(--sunk);color:var(--fg)}
+header.top .wrap.sub{padding-block:0 8px;border-top:1px solid var(--line)}
+header.top .wrap.sub nav.sections{flex-wrap:nowrap;overflow-x:auto;padding-top:6px}
+nav.sections a{white-space:nowrap}
+main section{padding-top:40px}
+main h1{font-size:34px;margin-top:28px}
+main h3{font-size:18px;margin:26px 0 8px}
+main h4{font-size:15.5px;margin:20px 0 6px}
+main h5,main h6{font-size:14.5px;margin:16px 0 6px}
+main p{margin:8px 0}
+main ul,main ol{padding-left:22px;margin:8px 0}
+main li+li{margin-top:3px}
+.src{font-size:12.5px;color:var(--muted)}
+blockquote{margin:12px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:6px 16px}
+pre{overflow-x:auto;background:var(--sunk);border-radius:8px;padding:12px 14px;font-size:13px}
+pre code{background:none;padding:0;font-weight:500}
+pre.mermaid{background:var(--surface);border:1px solid var(--line)}
+.ext{border-bottom:1px dotted var(--muted)}
+.find{padding-top:18px}
+.find input{font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:min(100%,420px)}
+.find input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.find .count{font-size:13px;color:var(--muted);margin-left:10px}
+mark{background:var(--l1-bg);color:var(--fg);border-radius:3px}
+details.fold{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+details.fold summary{cursor:pointer;padding:11px 16px;font-weight:600;font-size:14.5px;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::before{content:"+";font-family:var(--f-code);color:var(--muted);width:12px;flex:none}
+details.fold[open] summary::before{content:"–"}
+details.fold summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+details.fold .body{padding:0 16px 14px 38px}
+details.fold .meta{font-size:13px;color:var(--muted)}
+details.fold blockquote{background:var(--sunk);border:0;border-radius:8px}
+.btn{font:inherit;font-size:13px;font-weight:500;padding:7px 12px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;min-height:36px}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:18px}
+.card{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent)}
+.card span{font-size:13px;color:var(--muted)}
+.foot{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;margin-top:40px}
+.hide{display:none!important}
+@media (max-width:700px){main h1{font-size:28px}}
+[id]{scroll-margin-top:120px}
+</style></head><body>
+<header class="top"><div class="wrap">
+<a class="brandmark" href="index.html">CS Hub</a>
+<nav class="pages" aria-label="Hub sections"><a href="brands.html" aria-current=page>Brands</a><a href="toolkit.html">Toolkit</a><a href="channels.html">Channels &amp; Alerts</a></nav>
+</div><div class="wrap sub"><nav class="pages" aria-label="In this group"><a href="mamafique.html">Mamafique</a><a href="vitalbloo.html">VitalBloo</a><a href="xinyou.html" aria-current=page>Senior brands</a></nav></div><div class="wrap sub"><nav class="sections" aria-label="Sections"><a href="#overview">Senior brands (XY) playbook paths</a><a href="#cancellation">Cancellation</a><a href="#change-order">Change order</a><a href="#address">Address</a><a href="#delivery">Delivery</a><a href="#returns">Returns &amp; refunds (XY-RTN, TH-RTN)</a><a href="#product-issue">Damaged, wrong or missing item (XY-DMG, XY-WRG)</a><a href="#product-general">Product questions &amp; general</a></nav></div></header>
+<main class="wrap"><div class="find"><input type="search" id="q" placeholder="Find on this page (code, template, word)" aria-label="Find on this page"></div><section id="overview"><h2><span class="n">01</span>Senior brands (XY) playbook paths</h2><p><strong>One page set for six brands:</strong> TrueHealthic (TH), Wellvi (WE), Hematos (HT), Hemaros (HR), Hemaris (HI), Karmi (KA). They share one supplier route, so the paths are the same. Where a brand differs, the step says so. Codes use <code>XY-</code>; a brand-only path uses the brand code (e.g. <code>HT-RTN-01</code>).</p>
+<p>Customer wording is in the <a href="templates.html#overview">Template Library</a> and the <a href="scripts.html#overview">Scripts Library</a>. These pages link to them and never copy them.</p>
+<h3 id="overview--route-check-first-every-time">Route (check first, every time)</h3>
+<p>One route: <strong>XinYou</strong> (<code>TH-XY</code>, <code>WE-XY</code>, <code>HT-XY</code>, <code>HR-XY</code>, <code>HI-XY</code>, <code>KA-XY</code>), shipping from an international warehouse.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Meaning</th>
+<th>Path suffix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shopify unfulfilled</td>
+<td>XinYou may already be picking it. <strong>A Shopify hold does not stop XinYou</strong></td>
+<td><code>-01</code></td>
+</tr>
+<tr>
+<td>Fulfilled, tracking "Info Received" / not scanned</td>
+<td>Label made, not handed over. Stop is possible but not guaranteed</td>
+<td><code>-02</code></td>
+</tr>
+<tr>
+<td>Tracking moving (<code>TRK</code>, 17Track)</td>
+<td>Shipped</td>
+<td><code>-03</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Supplier ticket:</strong> post in <strong>#cs-xy-requests</strong> and tag <strong>Susan and Lucy</strong>. Never use #truehealthic_xinyou.</li>
+<li>XinYou answers in 24–48 hours, Mon–Sat (Sundays and Chinese holidays don't count). Check the thread daily. Follow up once their timeframe passes, or after 24 hours with no timeframe. Still nothing: tag Steve in the thread.</li>
+<li><strong>Order of steps:</strong> supplier ticket → XinYou confirms → CS Order Request → tell the customer. Never confirm a cancel, change or reship before XinYou confirms.</li>
+<li>XinYou refuses, or offers only part (e.g. 50%), on a case that isn't the customer's fault: tag Steve in the thread.</li>
+<li>Reship tracking: after the first carrier scan, add it to the Shopify fulfillment with the customer notification on.</li>
+<li>To the customer, XinYou is "our fulfillment team" or "our warehouse team". Never name the supplier or the country.</li>
+<li><strong>California:</strong> check shipping <strong>and</strong> billing address. Every CA request goes to #cs-ca-orders and follows the CA override on each page.</li>
+</ul>
+<h3 id="overview--brands-at-a-glance">Brands at a glance</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Brand</th>
+<th>Product</th>
+<th>Guarantee</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TH</td>
+<td>Supplement</td>
+<td>60 days daily use (MBG)</td>
+<td>TH return templates</td>
+</tr>
+<tr>
+<td>WE</td>
+<td>Wellvi: Turmeric Curcumin capsules, Buy 2 Get 1</td>
+<td>30 days from delivery; damage photos accepted within the 30 days</td>
+<td>TH paths; refunds by paths A–D, no ship-back</td>
+</tr>
+<tr>
+<td>HT, HR, HI</td>
+<td>Hematite bracelet (non-magnetic)</td>
+<td>99 days from delivery</td>
+<td>Customers come through get.myhematos.com</td>
+</tr>
+<tr>
+<td>KA</td>
+<td>Abundance bracelet</td>
+<td>90 days from delivery</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>No physical returns for any XinYou brand. The customer keeps the item; refunds deduct <strong>$4 per item</strong> unless it's our or the supplier's fault.</p>
+<h3 id="overview--where-requests-go">Where requests go</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#cs-xy-requests (tag Susan and Lucy)</td>
+<td>Supplier ticket: stop shipment, cancel, address, quantity, lost / RTS / DNR checks, reships, damaged / wrong / missing, supplier refunds</td>
+</tr>
+<tr>
+<td>#cs-order-requests</td>
+<td>CS Order Request: cancel + refund, partial refunds, reprocess, reship</td>
+</tr>
+<tr>
+<td>#cs-ca-orders</td>
+<td>Every California request</td>
+</tr>
+<tr>
+<td>#cs-general</td>
+<td>Agent Form: approvals and not-SOP-covered cases</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="overview--topics">Topics</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Code</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cancellation</td>
+<td><code>XY-CXL</code></td>
+<td><a href="#cancellation">cancellation.md</a></td>
+</tr>
+<tr>
+<td>Change order</td>
+<td><code>XY-CHG</code></td>
+<td><a href="#change-order">change-order.md</a></td>
+</tr>
+<tr>
+<td>Address</td>
+<td><code>XY-ADR</code></td>
+<td><a href="#address">address.md</a></td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td><code>XY-DLV</code></td>
+<td><a href="#delivery">delivery.md</a></td>
+</tr>
+<tr>
+<td>Returns &amp; refunds</td>
+<td><code>XY-RTN</code>, <code>TH-RTN</code></td>
+<td><a href="#returns">returns.md</a></td>
+</tr>
+<tr>
+<td>Damaged, wrong or missing item</td>
+<td><code>XY-DMG</code>, <code>XY-WRG</code></td>
+<td><a href="#product-issue">product-issue.md</a></td>
+</tr>
+<tr>
+<td>Product questions &amp; general</td>
+<td><code>XY-GEN</code></td>
+<td><a href="#product-general">product-general.md</a></td>
+</tr>
+<tr>
+<td>Escalation</td>
+<td><code>AB-ESC</code></td>
+<td>all-brand: <a href="templates.html#escalation">templates/escalation.md</a></td>
+</tr>
+<tr>
+<td>Order alerts</td>
+<td><code>OA-</code></td>
+<td>all-brand: <a href="order-alerts.html#overview">order-alerts/README.md</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>No exchanges and no out-of-stock path in the XinYou sources.</p>
+<p>Codes and the internal note format: <a href="codes.html#codes">CODES.md</a>.</p></section><section id="cancellation"><h2><span class="n">02</span>Senior brands: Cancellation (XY-CXL)</h2><blockquote>
+<p><strong>Start here</strong></p>
+<ol>
+<li>Open the order in Shopify (<code>SPY</code>) and check tracking (<code>TRK</code>, 17Track).</li>
+<li>Check Gorgias for an open ticket on the same order. Continue there.</li>
+<li>Pick the path:</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unfulfilled</td>
+<td><a href="#cancellation--cancel-not-shipped">XY-CXL-01</a></td>
+</tr>
+<tr>
+<td>Fulfilled, "Info Received" / no carrier scan</td>
+<td><a href="#cancellation--cancel-info-received">XY-CXL-02</a></td>
+</tr>
+<tr>
+<td>Tracking moving</td>
+<td><a href="#cancellation--cancel-shipped">XY-CXL-03</a></td>
+</tr>
+<tr>
+<td>Wants to cancel because the order is late</td>
+<td><a href="#cancellation--cancel-because-of-a-delay">XY-CXL-04</a></td>
+</tr>
+<tr>
+<td>Address can't be served (P.O. Box, area not covered)</td>
+<td><a href="#cancellation--destination-not-serviceable">XY-CXL-05</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Removing some items only is a quantity change: <a href="#change-order--fewer-items-not-shipped">Change order</a>.</p>
+</blockquote>
+<h3 id="cancellation--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stop the order first</td>
+<td>Put it on hold in Shopify <strong>and</strong> send a stop-shipment supplier ticket at once, before the offers. A Shopify hold alone does not stop XinYou.</td>
+</tr>
+<tr>
+<td>No reason given</td>
+<td>Send <strong>Ask for Reason</strong> first.</td>
+</tr>
+<tr>
+<td>Offer ladder</td>
+<td><strong>Not shipped:</strong> 25% → 35% → cancel. Duplicate order: one 35% offer only. <strong>Shipped, in transit:</strong> 25% → 35% → 40% if asked → 50% final (no approval) → refuse or return.</td>
+</tr>
+<tr>
+<td>High risk (by level)</td>
+<td><strong>Level 1</strong> social-media review threat → keep handling, offers as normal. <strong>Level 2</strong> vague "I'll post this online" → ask in #cs-general. <strong>Level 3</strong> bank dispute or chargeback (threatened or filed), BBB, regulator, lawyer, false-ad report → full refund, no offers, no approval; request type <strong>ESC/HR</strong>. See <a href="templates.html#escalation">Escalation</a>.</td>
+</tr>
+<tr>
+<td>Asks for more than the current offer</td>
+<td><strong>40% Counter-Offer</strong>. Above 40%: Agent Form in #cs-general.</td>
+</tr>
+<tr>
+<td>Retention not appropriate (RNA)</td>
+<td>Medical reason, gift recipient unavailable, frustration after the first offer. No (more) offers.</td>
+</tr>
+<tr>
+<td>California</td>
+<td>One 35% offer, then honor. Requests go to #cs-ca-orders.</td>
+</tr>
+<tr>
+<td>No reply</td>
+<td>Snooze 1 day after every offer. One follow-up. Still no reply: <strong>not shipped → honor the cancel</strong>; shipped → close, offer left open.</td>
+</tr>
+<tr>
+<td>Never confirm early</td>
+<td>Tell the customer "cancelled" only after XinYou confirms.</td>
+</tr>
+<tr>
+<td>Whole order cancelled (incl. advised to refuse)</td>
+<td>Submit the VIP cancellation (VIP playbook).</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="cancellation--cancel-not-shipped">Cancel: not shipped</h3>
+<p>Code: <code>XY-CXL-01</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Hold in Shopify, timeline comment. Supplier ticket: <strong>stop shipment</strong> for the order.</td>
+<td>Ask for Reason if needed</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Offer 25%. Snooze 1 day.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--unfulfilled--25-retention-offer">Whole Order – Unfulfilled – 25%</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Declined → offer 35%. Snooze 1 day.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--unfulfilled--35-retention-offer">Whole Order – Unfulfilled – 35%</a></td>
+</tr>
+<tr>
+<td>S4a</td>
+<td><strong>Accepted:</strong> tell XinYou in the thread to release the order, release the Shopify hold, CS Order Request (partial refund). Close.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--retention-accepted">Retention Accepted</a></td>
+</tr>
+<tr>
+<td>S4b</td>
+<td><strong>Declined, RNA or no reply:</strong> ask XinYou in the thread to cancel.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--request-sent-to-fulfillment-team">Request Sent to Fulfillment Team</a></td>
+</tr>
+<tr>
+<td>S5</td>
+<td>XinYou confirms → CS Order Request (cancel + full refund), timeline comment, VIP cancellation. Close. XinYou says it already shipped → <a href="#cancellation--cancel-shipped">XY-CXL-03</a>. XinYou says the order isn't in their system → agree in the thread before cancelling in Shopify.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--cancelled">Whole Order – Cancelled</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Add-on only: same steps with the add-on templates (<a href="templates.html#cancellation--ab--cancellation--add-on--unfulfilled--25-retention-offer">25%</a>, <a href="templates.html#cancellation--ab--cancellation--add-on--unfulfilled--35-retention-offer">35%</a>, <a href="templates.html#cancellation--ab--cancellation--add-on--cancelled">Cancelled</a>). Duplicate: <a href="templates.html#cancellation--ab--cancellation--duplicate--unfulfilled--35-retention-offer">Duplicate – Unfulfilled – 35%</a>.</p>
+<p>📞 <strong>Phone:</strong> 🔁 start on the call (hold, ticket, offers). The cancel waits for XinYou: tell the caller you'll email once it's confirmed.</p>
+<hr />
+<h3 id="cancellation--cancel-info-received">Cancel: Info Received</h3>
+<p>Code: <code>XY-CXL-02</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Supplier ticket: <strong>stop shipment</strong>. Not guaranteed.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--request-sent-to-fulfillment-team">Request Sent to Fulfillment Team</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>XinYou stopped it → continue at <a href="#cancellation--cancel-not-shipped">XY-CXL-01 S2</a>.</td>
+<td></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Already handed to the carrier → <a href="#cancellation--cancel-shipped">XY-CXL-03</a>.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="cancellation--cancel-shipped">Cancel: shipped</h3>
+<p>Code: <code>XY-CXL-03</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Offer 25%. Snooze 1 day.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--shipped--25-retention-offer">Whole Order – Shipped – 25%</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Declined → offer 35%. Snooze 1 day.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--shipped--35-retention-offer">Whole Order – Shipped – 35%</a></td>
+</tr>
+<tr>
+<td>S2b</td>
+<td>Asks for more → 40%. Declined at 35% or 40% → <strong>50% final</strong>, no approval (all brands, in transit). Snooze 1 day.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--40-counter-offer">40% Counter-Offer</a>, <a href="templates.html#cancellation--ab--cancellation--shipped--50-final-offer">Shipped – 50% Final Offer</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Accepted → CS Order Request (partial refund). Close.</td>
+<td><a href="templates.html#cancellation--ab--cancellation--retention-accepted">Retention Accepted</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Declined → advise to <strong>refuse the delivery</strong>. Refund once tracking shows it going back. Delivered anyway → the brand's return path in <a href="#returns">returns.md</a> (no item sent back; $4 per item fee).</td>
+<td><a href="templates.html#cancellation--ab--cancellation--shipped--refuse-delivery-or-return">Shipped – Refuse Delivery or Return</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="cancellation--cancel-because-of-a-delay">Cancel because of a delay</h3>
+<p>Code: <code>XY-CXL-04</code></p>
+<p>Late = past the 13th business day after shipping. Check tracking first: no movement 10+ days or XinYou says lost → <a href="#delivery--lost">Delivery</a> instead. The offer depends on what the customer is asking for:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>The customer</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is just following up</td>
+<td>Set the timeline from the latest scan. Late with no new scans, or stalled after customs → supplier ticket.</td>
+<td><a href="templates.html#delivery--ab--delivery--in-transit--delayed">In Transit – Delayed</a></td>
+</tr>
+<tr>
+<td>Asks for goodwill or complains about the shipping fee</td>
+<td>Refund the shipping fee, or $10 store credit if shipping was free.</td>
+<td><a href="templates.html#delivery--ab--delivery--delay--shipping-fee-refund-or-store-credit">Delay – Shipping Fee Refund or Store Credit</a></td>
+</tr>
+<tr>
+<td>Wants to cancel or a refund while it's moving</td>
+<td>Can't intercept → 25% → 35% → 40% if asked → 50% final → refuse delivery; refund once tracking shows it going back (<code>XY-CXL-03</code>).</td>
+<td><a href="templates.html#cancellation--ab--cancellation--whole-order--shipped--25-retention-offer">Shipped – 25%</a> → <a href="templates.html#cancellation--ab--cancellation--whole-order--shipped--35-retention-offer">Shipped – 35%</a> → <a href="templates.html#cancellation--ab--cancellation--shipped--50-final-offer">Shipped – 50% Final</a> → <a href="templates.html#cancellation--ab--cancellation--shipped--refuse-delivery-or-return">Refuse or Return</a></td>
+</tr>
+<tr>
+<td>Is Level 3 high risk</td>
+<td>Full refund, no offers, request type ESC/HR; request the refund from XinYou.</td>
+<td><a href="templates.html#escalation--ab--escalation--high-risk--full-refund">High Risk – Full Refund</a></td>
+</tr>
+<tr>
+<td>Is in California</td>
+<td>One 35% offer → refund.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="cancellation--destination-not-serviceable">Destination not serviceable</h3>
+<p>Code: <code>XY-CXL-05</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>XinYou or the carrier says it can't deliver to the address (P.O. Box / APO / FPO, area not covered). Ask for a street address first.</td>
+<td><a href="templates.html#address--xy--address--outbound--cannot-ship-to-po-box--apo--fpo">Cannot Ship to PO Box / APO / FPO</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>No other address → supplier ticket to cancel → CS Order Request (cancel + full refund), VIP cancellation.</td>
+<td><a href="templates.html#cancellation--xy--cancellation--destination-not-serviceable">Destination Not Serviceable</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="cancellation--internal-note">Internal note</h3>
+<pre><code>CA Customer? Yes/No
+Concern/s: Cancellation – [reason]
+Action Taken / Path: XY-CXL-0N S#
+Checked: SPY, TRK, [TH-XY / WE-XY / HT-XY / HR-XY / HI-XY / KA-XY]
+Slack/Reign Link: [supplier thread] [CS Order Request]
+Status: [waiting on XinYou / offer sent / cancelled]
+</code></pre></section><section id="change-order"><h2><span class="n">03</span>Senior brands: Change order (XY-CHG)</h2><blockquote>
+<p><strong>Start here</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remove items, not shipped</td>
+<td><a href="#change-order--fewer-items-not-shipped">XY-CHG-01</a></td>
+</tr>
+<tr>
+<td>Buy 2 Get 1 (or BOGO) missed, not shipped</td>
+<td><a href="#change-order--bogo-missed">XY-CHG-02</a></td>
+</tr>
+<tr>
+<td>Add items</td>
+<td><a href="#change-order--add-items">XY-CHG-03</a></td>
+</tr>
+<tr>
+<td>Already shipped</td>
+<td><a href="#change-order--shipped">XY-CHG-04</a></td>
+</tr>
+<tr>
+<td>Address change</td>
+<td><a href="#address">Address</a></td>
+</tr>
+<tr>
+<td>Whole order cancel</td>
+<td><a href="#cancellation">Cancellation</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<h3 id="change-order--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stop first</td>
+<td>Hold in Shopify <strong>and</strong> supplier ticket (stop shipment) before anything else.</td>
+</tr>
+<tr>
+<td>Never confirm early</td>
+<td>Confirm the change only after XinYou confirms.</td>
+</tr>
+<tr>
+<td>No reply from XinYou in time</td>
+<td>Order ships as placed. Tell the customer and move to <a href="#change-order--shipped">XY-CHG-04</a>.</td>
+</tr>
+<tr>
+<td>California</td>
+<td>Requests go to #cs-ca-orders.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="change-order--fewer-items-not-shipped">Fewer items: not shipped</h3>
+<p>Code: <code>XY-CHG-01</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Unclear request → ask what to remove.</td>
+<td><a href="templates.html#change-order--ab--change-order--ask-for-details">Ask for Details</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Hold + supplier ticket: reduce quantity to [n].</td>
+<td><a href="templates.html#change-order--ab--change-order--request-sent-to-fulfillment-team">Request Sent to Fulfillment Team</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>XinYou confirms → CS Order Request (refund the removed items), release the hold, timeline comment. Close.</td>
+<td><a href="templates.html#change-order--ab--change-order--unfulfilled--order-updated">Unfulfilled – Order Updated</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>XinYou can't (already packed or shipped) → <a href="#change-order--shipped">XY-CHG-04</a>.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="change-order--bogo-missed">BOGO missed</h3>
+<p>Code: <code>XY-CHG-02</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>First time for this customer: hold + supplier ticket to cancel → XinYou confirms → CS Order Request to cancel and <strong>reprocess with the free item</strong>. Repeat customer → Agent Form in #cs-general.</td>
+<td><a href="templates.html#change-order--ab--change-order--request-sent-to-fulfillment-team">Request Sent to Fulfillment Team</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Reprocessed. Close.</td>
+<td><a href="templates.html#change-order--ab--change-order--unfulfilled--order-updated">Unfulfilled – Order Updated</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Already shipped → courtesy path in <a href="#product-issue--missing-item">Product issue</a>.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="change-order--add-items">Add items</h3>
+<p>Code: <code>XY-CHG-03</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Suggest a separate order, or send an invoice for the extra items (CS Order Request). Don't edit the original order.</td>
+<td><a href="templates.html#change-order--ab--change-order--adding-items--invoice-sent">Adding Items – Invoice Sent</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="change-order--shipped">Shipped</h3>
+<p>Code: <code>XY-CHG-04</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Can't change. Removing items → the brand's <a href="#returns">returns path</a> (keep, $4 per item fee).</td>
+<td><a href="templates.html#change-order--ab--change-order--shipped--cant-change">Shipped – Can't Change</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="change-order--internal-note">Internal note</h3>
+<pre><code>CA Customer? Yes/No
+Concern/s: Change order – [what]
+Action Taken / Path: XY-CHG-0N S#
+Checked: SPY, TRK, [brand]-XY
+Slack/Reign Link: [supplier thread] [CS Order Request]
+Status: [waiting on XinYou / updated / shipped as placed]
+</code></pre></section><section id="address"><h2><span class="n">04</span>Senior brands: Address (XY-ADR)</h2><blockquote>
+<p><strong>Start here</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unfulfilled</td>
+<td><a href="#address--change-not-shipped">XY-ADR-01</a></td>
+</tr>
+<tr>
+<td>"Info Received" / no carrier scan</td>
+<td><a href="#address--change-info-received">XY-ADR-02</a></td>
+</tr>
+<tr>
+<td>Tracking moving</td>
+<td><a href="#address--change-shipped">XY-ADR-03</a></td>
+</tr>
+<tr>
+<td>Address incomplete or can't be verified</td>
+<td><a href="#address--incomplete-address">XY-ADR-04</a></td>
+</tr>
+<tr>
+<td>P.O. Box / APO / FPO</td>
+<td><a href="#address--po-box">XY-ADR-05</a></td>
+</tr>
+<tr>
+<td>Billing address</td>
+<td><a href="#address--billing-address">XY-ADR-06</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<h3 id="address--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stop first</td>
+<td>Hold in Shopify <strong>and</strong> supplier ticket with the new address. A Shopify edit alone does not reach XinYou.</td>
+</tr>
+<tr>
+<td>Verify</td>
+<td>Check the new address (USPS lookup or a map) before sending it.</td>
+</tr>
+<tr>
+<td>Never confirm early</td>
+<td>Confirm only after XinYou confirms.</td>
+</tr>
+<tr>
+<td>California</td>
+<td>Requests go to #cs-ca-orders.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="address--change-not-shipped">Change: not shipped</h3>
+<p>Code: <code>XY-ADR-01</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>No full address yet → ask for it.</td>
+<td><a href="templates.html#address--ab--address--change--ask-for-address">Ask for Address</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Hold, verify, update Shopify, supplier ticket with the new address.</td>
+<td><a href="templates.html#address--ab--address--change--request-sent-to-fulfillment-team">Request Sent to Fulfillment Team</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>XinYou confirms → release the hold, timeline comment. Close.</td>
+<td><a href="templates.html#address--ab--address--change--unfulfilled--address-updated">Unfulfilled – Address Updated</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>XinYou couldn't → <a href="#address--change-shipped">XY-ADR-03</a>.</td>
+<td><a href="templates.html#address--ab--address--change--fulfillment-team-could-not-update">Fulfillment Team Could Not Update</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="address--change-info-received">Change: Info Received</h3>
+<p>Code: <code>XY-ADR-02</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Supplier ticket with the new address (stop or relabel). Not guaranteed.</td>
+<td><a href="templates.html#address--ab--address--change--request-sent-to-fulfillment-team">Request Sent to Fulfillment Team</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Updated → close. Already with the carrier → <a href="#address--change-shipped">XY-ADR-03</a>.</td>
+<td><a href="templates.html#address--ab--address--change--fulfillment-team-could-not-update">Fulfillment Team Could Not Update</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="address--change-shipped">Change: shipped</h3>
+<p>Code: <code>XY-ADR-03</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Ask the customer to contact the courier for a redirect.</td>
+<td><a href="templates.html#address--ab--address--change--shipped--contact-courier">Shipped – Contact Courier</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Customer frustrated, redirect failed → one-time courtesy reship to the new address: supplier ticket, CS Order Request. Non-CA: not returnable.</td>
+<td><a href="templates.html#address--ab--address--change--shipped--one-time-courtesy-reshipment">One-Time Courtesy Reshipment</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="address--incomplete-address">Incomplete address</h3>
+<p>Code: <code>XY-ADR-04</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Supplier ticket (stop shipment) at once, then ask the customer.</td>
+<td><a href="templates.html#address--ab--address--outbound--incomplete-address">Outbound – Incomplete Address</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Reply → <a href="#address--change-not-shipped">XY-ADR-01 S2</a>. No reply after one follow-up → <a href="order-alerts.html#overview">Order alerts</a>.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="address--po-box">P.O. Box</h3>
+<p>Code: <code>XY-ADR-05</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>XinYou can't ship to P.O. Box / APO / FPO. Hold + stop-shipment ticket, ask for a street address.</td>
+<td><a href="templates.html#address--xy--address--outbound--cannot-ship-to-po-box--apo--fpo">Cannot Ship to PO Box / APO / FPO</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Street address → <a href="#address--change-not-shipped">XY-ADR-01 S2</a>. None → <a href="#cancellation--destination-not-serviceable">Destination not serviceable</a>.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="address--billing-address">Billing address</h3>
+<p>Code: <code>XY-ADR-06</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Billing address can't be changed. Valid legal or payment reason → Agent Form in #cs-general.</td>
+<td><a href="templates.html#address--ab--address--change-billing-address">Change Billing Address</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="address--internal-note">Internal note</h3>
+<pre><code>CA Customer? Yes/No
+Concern/s: Address – [change / incomplete / P.O. Box]
+Action Taken / Path: XY-ADR-0N S#
+Checked: SPY, TRK, [brand]-XY
+Slack/Reign Link: [supplier thread]
+Status: [waiting on XinYou / updated / courier redirect]
+</code></pre></section><section id="delivery"><h2><span class="n">05</span>Senior brands: Delivery (XY-DLV)</h2><blockquote>
+<p><strong>Start here</strong></p>
+<ol>
+<li>Check Shopify (<code>SPY</code>) and tracking (<code>TRK</code>: 17Track, then the local carrier once handed over).</li>
+<li>Pick the path:</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unfulfilled, within 1–3 business days</td>
+<td><a href="#delivery--still-processing">XY-DLV-01</a></td>
+</tr>
+<tr>
+<td>"Info Received"</td>
+<td><a href="#delivery--info-received">XY-DLV-02</a></td>
+</tr>
+<tr>
+<td>Moving, on time or late</td>
+<td><a href="#delivery--in-transit">XY-DLV-03</a></td>
+</tr>
+<tr>
+<td>No new scan for 3+ days</td>
+<td><a href="#delivery--no-movement">XY-DLV-04</a></td>
+</tr>
+<tr>
+<td>10+ days no scan, or XinYou says lost</td>
+<td><a href="#delivery--lost">XY-DLV-05</a></td>
+</tr>
+<tr>
+<td>Returned to sender</td>
+<td><a href="#delivery--returned-to-sender">XY-DLV-06</a></td>
+</tr>
+<tr>
+<td>Delivered, not received (DNR)</td>
+<td><a href="#delivery--delivered-not-received">XY-DLV-07</a></td>
+</tr>
+<tr>
+<td>Failed delivery / pickup notice</td>
+<td><a href="#delivery--failed-delivery-or-pickup">XY-DLV-08</a></td>
+</tr>
+<tr>
+<td>Wants to cancel because it's late</td>
+<td><a href="#cancellation--cancel-because-of-a-delay">Cancellation XY-CXL-04</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<h3 id="delivery--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Timeline</td>
+<td>Processing 1–3 business days; delivery <strong>8–13 business days</strong> after shipping. <strong>Late only after the 13th business day</strong>; before that, set the timeline. The Hematos and Karmi store pages still show 3–5 / 4–6 days: a customer quoting them gets the real timeline, and the order is late only after the 13th business day.</td>
+</tr>
+<tr>
+<td>Never say</td>
+<td>The supplier's name or the country. Say "international warehouse" only if needed.</td>
+</tr>
+<tr>
+<td>Refund asked on lost, RTS or DNR mismatch</td>
+<td>Free reship + <strong>SPECIAL25</strong> only (China-based: no free item, the supplier may still recover the parcel); refund if declined.</td>
+</tr>
+<tr>
+<td>When the refund happens</td>
+<td><strong>Supplier first, then us:</strong> request the refund from XinYou in the thread; refund once XinYou confirms. Customer escalates over the wait → tag Steve, who decides on an early refund. Agent or @processor monitors until XinYou refunds.</td>
+</tr>
+<tr>
+<td>Supplier refuses or offers part</td>
+<td>Tag Steve in the supplier thread.</td>
+</tr>
+<tr>
+<td>California</td>
+<td>Reship or refund, the customer's choice, on lost, RTS and DNR. Requests go to #cs-ca-orders.</td>
+</tr>
+<tr>
+<td>High risk</td>
+<td>Level 3 (bank, dispute or chargeback, BBB, regulator, lawyer, false advertising) → full refund, no offers, request type ESC/HR; also request the refund from XinYou. See <a href="templates.html#escalation">Escalation</a>.</td>
+</tr>
+<tr>
+<td>Goodwill on a delay</td>
+<td>Only if the customer asks: refund the shipping fee, or <strong>$10 store credit</strong> if shipping was free. Never up front.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="delivery--still-processing">Still processing</h3>
+<p>Code: <code>XY-DLV-01</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Within 1–3 business days → explain. Past 3 business days → supplier ticket.</td>
+<td><a href="templates.html#delivery--ab--delivery--order-still-processing">Order Still Processing</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="delivery--info-received">Info Received</h3>
+<p>Code: <code>XY-DLV-02</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Under 48 hours → explain.</td>
+<td><a href="templates.html#delivery--ab--delivery--awaiting-carrier-pickup">Awaiting Carrier Pickup</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>48+ hours → supplier ticket.</td>
+<td><a href="templates.html#delivery--ab--delivery--checking-with-our-team">Checking With Our Team</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="delivery--in-transit">In transit</h3>
+<p>Code: <code>XY-DLV-03</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Moving, within 13 business days of shipping → set the timeline.</td>
+<td><a href="templates.html#delivery--ab--delivery--in-transit--on-track">In Transit – On Track</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Customer asks about customs / where it ships from, or it's in customs.</td>
+<td><a href="templates.html#delivery--xy--delivery--in-transit--international">In Transit – International</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>Late</strong> (past the 13th business day). Still moving → no supplier ticket. <strong>No new scans, or stalled after customs clearance</strong> → supplier ticket in #cs-xy-requests. Snooze and monitor.</td>
+<td><a href="templates.html#delivery--ab--delivery--in-transit--delayed">In Transit – Delayed</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Asks for goodwill or complains about the shipping fee → shipping-fee refund, or $10 store credit if shipping was free.</td>
+<td><a href="templates.html#delivery--ab--delivery--delay--shipping-fee-refund-or-store-credit">Delay – Shipping Fee Refund or Store Credit</a></td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Wants to cancel or a refund while it's moving → <a href="#cancellation--cancel-because-of-a-delay">XY-CXL-04</a>.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="delivery--no-movement">No movement</h3>
+<p>Code: <code>XY-DLV-04</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>3–4 days no scan → monitor. Snooze 2 days.</td>
+<td><a href="templates.html#delivery--ab--delivery--no-movement--monitoring">No Movement – Monitoring</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>5+ days → supplier ticket.</td>
+<td><a href="templates.html#delivery--ab--delivery--checking-with-our-team">Checking With Our Team</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>10+ days, or XinYou says lost → <a href="#delivery--lost">XY-DLV-05</a>.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="delivery--lost">Lost</h3>
+<p>Code: <code>XY-DLV-05</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>XinYou confirms lost → offer a free reship.</td>
+<td><a href="templates.html#delivery--ab--delivery--lost--free-reshipment">Lost – Free Reshipment</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Wants a refund → reship + SPECIAL25.</td>
+<td><a href="templates.html#delivery--ab--delivery--refund-request--reshipment--special25">Refund Request – Reshipment + SPECIAL25</a></td>
+</tr>
+<tr>
+<td>S3a</td>
+<td>Accepts → supplier ticket (reship), CS Order Request. Add the new tracking after the first scan. Close.</td>
+<td></td>
+</tr>
+<tr>
+<td>S3b</td>
+<td>Declines → refund request to XinYou in the thread, CS Order Request.</td>
+<td><a href="templates.html#delivery--ab--delivery--refund-submitted-to-warehouse-team">Refund Submitted to Warehouse Team</a> → <a href="templates.html#delivery--ab--delivery--refund-processed">Refund Processed</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Supplier agreement: XinYou covers lost parcels <strong>30 days</strong> after shipping (45 for remote areas). A reship or refund before that is brand goodwill. Never tell the customer this.</p>
+<hr />
+<h3 id="delivery--returned-to-sender">Returned to sender</h3>
+<p>Code: <code>XY-DLV-06</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Find the reason (tracking, XinYou). Carrier or supplier fault, incl. a carrier failing because of access details → XinYou covers. Customer fault (wrong address, refused, not picked up) → our cost.</td>
+<td></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Confirm the address, offer a free reship.</td>
+<td><a href="templates.html#delivery--ab--delivery--returned-to-sender--free-reshipment">Returned to Sender – Free Reshipment</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Wants a refund → reship + SPECIAL25 → refund if declined (as <a href="#delivery--lost">XY-DLV-05 S2–S3</a>). Customer fault → goodwill reship, no refund up front: Agent Form in #cs-general if they insist.</td>
+<td><a href="templates.html#delivery--ab--delivery--refund-request--reshipment--special25">Refund Request – Reshipment + SPECIAL25</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="delivery--delivered-not-received">Delivered not received</h3>
+<p>Code: <code>XY-DLV-07</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S0</td>
+<td>Check the proof of delivery (POD) against the address (QA checks this). Always include the POD in the first reply. <strong>Doesn't match</strong> → report to XinYou (supplier ticket in #cs-xy-requests), free reship; refund asked → reship + offer, then refund. <strong>No POD</strong> → ask XinYou (supplier ticket in #cs-xy-requests), snooze 1 day.</td>
+<td><a href="templates.html#delivery--ab--delivery--dnr--pod-mismatch--free-reshipment">POD Mismatch</a> · <a href="templates.html#delivery--ab--delivery--dnr--no-pod-available">No POD</a> · <a href="templates.html#delivery--ab--delivery--refund-request--reshipment--special25">Reshipment + SPECIAL25</a></td>
+</tr>
+<tr>
+<td>S1</td>
+<td><strong>POD matches:</strong> help them look (household, neighbors, mailroom) and ask them to contact the courier. Snooze 1 day.</td>
+<td><a href="templates.html#delivery--ab--delivery--dnr--stage-1--initial-check">DNR – Stage 1</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Still missing and they complain → <strong>one-time reship at our cost</strong>, no claim needed. Confirm the address → supplier ticket for the reship (XinYou covers a POD mismatch or unsafe / unclear POD; a matching POD is our cost) + CS Order Request. Close.</td>
+<td><a href="templates.html#delivery--ab--delivery--dnr--stage-2--one-time-reshipment">DNR – Stage 2 – One-Time Reshipment</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Asks for a <strong>refund</strong> → they file a claim with the courier and send us a copy. Snooze 1 day. Copy received → CS Order Request (refund). Also forward the claim in the supplier ticket and request the refund from XinYou.</td>
+<td><a href="templates.html#delivery--ab--delivery--dnr--stage-3--refund--claim-copy-needed">DNR – Stage 3 – Claim Copy</a> → <a href="templates.html#delivery--ab--delivery--refund-processed">Refund Processed</a></td>
+</tr>
+<tr>
+<td>CA</td>
+<td><strong>California:</strong> reship or refund, their choice, no claim needed.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="delivery--failed-delivery-or-pickup">Failed delivery or pickup</h3>
+<p>Code: <code>XY-DLV-08</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Failed attempt → customer contacts the local courier.</td>
+<td><a href="templates.html#delivery--ab--delivery--failed-delivery--contact-courier">Failed Delivery – Contact Courier</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Waiting at a pickup point.</td>
+<td><a href="templates.html#delivery--ab--delivery--available-for-pickup">Available for Pickup</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Not collected and returning → <a href="#delivery--returned-to-sender">XY-DLV-06</a>.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Customs duties charged to the customer:</strong> XinYou refunds them. Ask for the receipt → supplier ticket with the receipt → refund the duty once XinYou confirms (CS Order Request). <a href="templates.html#delivery--xy--delivery--customs-duty--receipt-needed">XY Customs Duty – Receipt Needed</a> → <a href="templates.html#delivery--ab--delivery--refund-processed">Refund Processed</a>.</p>
+<hr />
+<h3 id="delivery--internal-note">Internal note</h3>
+<pre><code>CA Customer? Yes/No
+Concern/s: Delivery – [WISMO / no movement / lost / RTS / DNR]
+Action Taken / Path: XY-DLV-0N S#
+Checked: SPY, TRK (17Track + local carrier), [brand]-XY
+Slack/Reign Link: [supplier thread] [CS Order Request]
+Status: [monitoring / waiting on XinYou / reship sent / refunded]
+</code></pre></section><section id="returns"><h2><span class="n">06</span>Senior brands: Returns &amp; refunds (XY-RTN, TH-RTN)</h2><blockquote>
+<p><strong>Start here:</strong> why does the customer want a refund?</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Not as advertised:</strong> not magnetic, "fake", not what the ad showed; hematite "didn't boost my testosterone, drive or libido"</td>
+<td><a href="#returns--a-not-as-advertised">XY-RTN-01</a></td>
+</tr>
+<tr>
+<td><strong>B. Preference:</strong> size, doesn't like it, changed mind, Karmi "no luck", supplement not working yet</td>
+<td><a href="#returns--b-preference">XY-RTN-02</a></td>
+</tr>
+<tr>
+<td><strong>C. Cites the refund policy or guarantee</strong>, within the window (TrueHealthic, Wellvi: their own steps, also for "not working")</td>
+<td><a href="#returns--c-guarantee-within-the-window">XY-RTN-03</a></td>
+</tr>
+<tr>
+<td><strong>D. High risk</strong> (Level 3)</td>
+<td><a href="templates.html#escalation">Escalation</a>: full refund, no offers</td>
+</tr>
+<tr>
+<td>Bracelet irritated their skin</td>
+<td><a href="#returns--bracelet-skin-reaction">XY-RTN-04</a></td>
+</tr>
+<tr>
+<td>Supplement (TH, Wellvi): felt unwell, medical reason, COA</td>
+<td><a href="#returns--supplement-medical-coa-or-reaction">TH-RTN-02</a></td>
+</tr>
+<tr>
+<td>Damaged, wrong or missing</td>
+<td><a href="#product-issue">Product issue</a></td>
+</tr>
+<tr>
+<td>Refund not received</td>
+<td><a href="#returns--refund-not-received">XY-RTN-05</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<h3 id="returns--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No ship-back</td>
+<td>Never ask for the item back and never send a label. The customer keeps it on every path.</td>
+</tr>
+<tr>
+<td>Windows from delivery</td>
+<td>Hematos, Hemaros, Hemaris <strong>99 days</strong> · Karmi <strong>90 days</strong> · TrueHealthic <strong>60 days</strong> · Wellvi <strong>30 days</strong>. Past the window: path B only.</td>
+</tr>
+<tr>
+<td>Store page vs. this page</td>
+<td>Store policy pages are a formality: follow this page. Customer cites the page against it (wants to ship it back, quotes the page's terms) → ask for approval in #cs-general first (Level 2).</td>
+</tr>
+<tr>
+<td>Karmi "send it back"</td>
+<td>The Karmi page says to send it back for a guarantee refund. No ship-back: the customer keeps it; if they ask where to send it, there's no need.</td>
+</tr>
+<tr>
+<td>Processing fee</td>
+<td><strong>$4 per item</strong>, every item, incl. Buy 2 Get 1 and free items. <strong>TrueHealthic: $5 per item, $4 each for 2 or more</strong>. Waiving 1–2 fees needs approval (#cs-general). No fee on paths A, C, D, or when it's our or XinYou's fault.</td>
+</tr>
+<tr>
+<td>Each offer is a new angle</td>
+<td>Tie it to the reason; the next offer continues the conversation (<a href="templates.html#tone--offering">TONE.md</a>).</td>
+</tr>
+<tr>
+<td>Never claim</td>
+<td>Health, magnetic, luck or money results.</td>
+</tr>
+<tr>
+<td>California</td>
+<td>Start at 35%, then the refund. Requests go to #cs-ca-orders.</td>
+</tr>
+<tr>
+<td>Every refund</td>
+<td>CS Order Request in #cs-order-requests. Request it from XinYou in the supplier thread when XinYou covers the case; refund once XinYou confirms, unless the path says to refund now.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="returns--a-not-as-advertised">A. Not as advertised</h3>
+<p>Code: <code>XY-RTN-01</code></p>
+<p>No approval needed for the full refund. Sale orders: don't decline on "not as advertised".</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Educate + 25% (apology for the confusion). Hematite: natural, non-magnetic. Snooze 1 day.</td>
+<td><a href="templates.html#returns--ht--returns--not-as-advertised--educate--25">HT – Not As Advertised – Educate + 25%</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Declined → 35%, new angle (they bought it based on what they saw). Snooze 1 day.</td>
+<td><a href="templates.html#returns--ht--returns--not-as-advertised--35">HT – Not As Advertised – 35%</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Declined or insisting → <strong>full refund, keeps it, no fee</strong>. Close.</td>
+<td><a href="templates.html#returns--xy--returns--not-as-advertised--full-refund">XY – Not As Advertised – Full Refund</a></td>
+</tr>
+<tr>
+<td>CA</td>
+<td>35% first, then the full refund.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>"Not real hematite" or "a lab test says so": path A, starting at S1.</p>
+<hr />
+<h3 id="returns--b-preference">B. Preference</h3>
+<p>Code: <code>XY-RTN-02</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S0</td>
+<td>No reason given → ask. A real issue → path A, C or product issue.</td>
+<td><a href="templates.html#returns--ab--returns--ask-for-reason">Ask for Reason</a></td>
+</tr>
+<tr>
+<td>S1</td>
+<td>Answer the reason (size, use, timing) + <strong>25%</strong> to keep it. Snooze 1 day.</td>
+<td><a href="templates.html#returns--xy--returns--preference--25-keep-it-offer">XY – Preference – 25%</a> · Karmi: <a href="templates.html#returns--ka--returns--results-concern--educate--25">KA – Results Concern – Educate + 25%</a> · TrueHealthic: use the <a href="#returns--c-guarantee-within-the-window">TH steps</a> instead</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Declined → <strong>35%</strong>. Snooze 1 day.</td>
+<td><a href="templates.html#returns--xy--returns--preference--35-keep-it-offer">XY – Preference – 35%</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Asks for more → <strong>40%</strong>.</td>
+<td><a href="templates.html#returns--ab--returns--40-final-offer">40% Final Offer</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Still declines → <strong>keep it, refund minus $4 per item</strong>. Close.</td>
+<td><a href="templates.html#returns--xy--returns--keep-it--refund-less-processing-fee">XY – Keep It – Refund Less Processing Fee</a></td>
+</tr>
+<tr>
+<td>CA</td>
+<td>35% first, then the refund.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Wellvi sale, promotional or free items, changed their mind</strong>. Not as advertised, damage and Level 3 follow their own paths.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WS1</td>
+<td>Decline and explain the policy. Snooze 1 day.</td>
+<td><a href="templates.html#returns--we--returns--sale-item--policy-decline">WE – Sale Item – Policy Decline</a></td>
+</tr>
+<tr>
+<td>WS2</td>
+<td>Upset → <strong>35%</strong> only, keeps it. Snooze 1 day.</td>
+<td><a href="templates.html#returns--xy--returns--preference--35-keep-it-offer">XY – Preference – 35%</a></td>
+</tr>
+<tr>
+<td>WS3</td>
+<td>Insisting or escalating → <strong>keep it, refund minus $4 per item</strong>. Close.</td>
+<td><a href="templates.html#returns--xy--returns--keep-it--refund-less-processing-fee">XY – Keep It – Refund Less Processing Fee</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="returns--c-guarantee-within-the-window">C. Guarantee within the window</h3>
+<p>Code: <code>XY-RTN-03</code></p>
+<p>The customer cites the refund policy or money-back guarantee and is inside the brand's window.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Check the delivery date. Within the window → <strong>full refund, keeps it, no fee</strong>. Close. TrueHealthic and Wellvi: use their steps below instead.</td>
+<td><a href="templates.html#returns--xy--returns--not-as-advertised--full-refund">XY – Not As Advertised – Full Refund</a> (path C line)</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Past the window → path B.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>TrueHealthic (gummies): not working or citing the guarantee</strong>. A supplement's guarantee depends on how much was used, so TH is handled by its product, not like the bracelets. Goal: avoid the full refund when they haven't given it the full time. The guarantee covers <strong>only finished bags</strong>; unopened bags are always refunded minus the fee ($5 per item, $4 each for 2+), and they keep them. 60 days ≈ 2 bags.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TH1</td>
+<td>First reply: how it works + how long, how many bags finished, how many unopened + <strong>a photo of all the bags</strong>. One email should tell you what was used. No photo back → ask once more. Snooze 1 day.</td>
+<td><a href="templates.html#returns--th--returns--not-effective--educate--usage-questions">TH – Not Effective – Educate + Usage Questions</a> · <a href="templates.html#returns--th--returns--request-photo">TH – Request Photo</a></td>
+</tr>
+<tr>
+<td>TH2</td>
+<td><strong>Part used</strong> (under ~2 bags): 25% → 35% (40% only if asked), keeps it. Snooze 1 day each.</td>
+<td><a href="templates.html#returns--th--returns--not-effective--25-refund-offer">TH – 25%</a> · <a href="templates.html#returns--th--returns--not-effective--35-refund-offer">TH – 35%</a></td>
+</tr>
+<tr>
+<td>TH3</td>
+<td>Declined → refund the <strong>unopened</strong> bags minus the fee ($5, or $4 each for 2+), keeps them (no return). Opened bags not refunded: "it didn't work for you, but you haven't had the full time yet". Close.</td>
+<td><a href="templates.html#returns--th--returns--partly-used--unopened-refund-less-fee">TH – Partly Used – Unopened Refund Less Fee</a></td>
+</tr>
+<tr>
+<td>TH4</td>
+<td><strong>About 2 bags or more finished</strong>: results vary from person to person → offer <strong>1 free bag</strong>. Snooze 1 day.</td>
+<td><a href="templates.html#returns--th--returns--mbg--free-bag-offer">TH – MBG – Free Bag Offer</a></td>
+</tr>
+<tr>
+<td>TH5</td>
+<td>Declined, still wants a refund → <strong>full refund of the finished bags</strong> (guarantee); any unopened ones minus the fee ($5, or $4 each for 2+), kept. Close.</td>
+<td><a href="templates.html#returns--th--returns--mbg--consumed-refund--unopened-keep-with-fee">TH – MBG – Consumed Refund + Unopened Keep With Fee</a></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>⚠️ The live refund policy (truehealthic.com/policies/refund-policy, read 2026-12-14) is vaguer: opened or partly used → "our team will review your request and work with you to reach a fair resolution"; packaging photo "if available". These steps are that review. Customer quotes the page → ask in #cs-general.</p>
+</blockquote>
+<p><strong>Wellvi (supplement, 30 days): not working or citing the guarantee</strong>. Same idea as TrueHealthic, but <strong>no photo</strong>: its page doesn't ask for one. It's an acknowledgement: it didn't work for them, which doesn't mean the product is faulty (many customers get results). Then retention offers. Goal: avoid the full refund.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WE1</td>
+<td>Acknowledge + ask how long they've taken it, how many finished, how many unopened. Then <strong>25%</strong>, keeps it. Snooze 1 day.</td>
+<td><a href="templates.html#returns--we--returns--not-working--acknowledge--25">WE – Not Working – Acknowledge + 25%</a></td>
+</tr>
+<tr>
+<td>WE2</td>
+<td>Declined → <strong>35%</strong> (40% only if asked). Snooze 1 day.</td>
+<td><a href="templates.html#returns--xy--returns--preference--35-keep-it-offer">XY – Preference – 35%</a></td>
+</tr>
+<tr>
+<td>WE3</td>
+<td><strong>Part used</strong>, declined → refund the <strong>unopened</strong> items minus $4 each, keeps them. Close.</td>
+<td><a href="templates.html#returns--we--returns--partly-used--unopened-refund-less-fee">WE – Partly Used – Unopened Refund Less Fee</a></td>
+</tr>
+<tr>
+<td>WE4</td>
+<td><strong>All finished</strong>, declined → 1 free item → declined, still wants a refund → full refund of the finished items. Close.</td>
+<td><a href="templates.html#returns--th--returns--mbg--free-bag-offer">TH – MBG – Free Bag Offer</a> → <a href="templates.html#returns--th--returns--mbg--consumed-refund--unopened-keep-with-fee">Consumed Refund</a></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>⚠️ The Wellvi refund page (get.trywellvi.com/policies/refund-policy, read 2026-12-15) is a plain 30-day <strong>return</strong> policy: opened or unopened, shipped back within 7 days of approval. We don't ship back. Customer quotes the page → ask in #cs-general.</p>
+</blockquote>
+<hr />
+<h3 id="returns--bracelet-skin-reaction">Bracelet skin reaction</h3>
+<p>Code: <code>XY-RTN-04</code> (Hematos, Hemaros, Hemaris, Karmi)</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Stop wearing it; see a healthcare provider if it doesn't settle. Refund minus $4 per item, keeps it. Close.</td>
+<td><a href="templates.html#returns--xy--returns--bracelet-skin-reaction--refund-less-fee">XY – Bracelet Skin Reaction – Refund Less Fee</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="returns--supplement-medical-coa-or-reaction">Supplement: medical, COA or reaction</h3>
+<p>Code: <code>TH-RTN-02</code> (TrueHealthic, Wellvi)</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td><strong>Medical reason</strong> (doctor said stop) → policy, then 15% courtesy.</td>
+<td><a href="templates.html#returns--th--returns--medical-contraindication--policy">Medical – Policy</a>, <a href="templates.html#returns--th--returns--medical-contraindication--15-courtesy-refund">Medical – 15%</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>COA / third-party test</strong> → 25% → 35% or keep with fee → 40% or keep with fee.</td>
+<td><a href="templates.html#returns--th--returns--coa-request--25-refund-offer">COA – 25%</a>, <a href="templates.html#returns--th--returns--coa-request--35-or-keep-with-fee">COA – 35%</a>, <a href="templates.html#returns--th--returns--coa-request--40-final-or-keep-with-fee">COA – 40%</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>Mild or unclear reaction, mentioned only</strong> → stop use, see a doctor. Close.</td>
+<td><a href="templates.html#returns--ab--returns--reaction--mentioned-only">Reaction – Mentioned Only</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td><strong>Mild or unclear, asks for a refund</strong> → lot number + photo (log it; repeat lots go to XinYou) → refund <strong>unopened</strong> items minus the fee (TH $5, or $4 each for 2+; Wellvi $4 per item), keeps them.</td>
+<td><a href="templates.html#returns--th--returns--adverse-reaction--information-request">Adverse Reaction – Information Request</a> → <a href="templates.html#returns--th--returns--mild-reaction--unopened-keep-with-fee">Mild Reaction – Unopened Keep With Fee</a></td>
+</tr>
+<tr>
+<td>S5</td>
+<td><strong>Severe or clear reaction</strong> → report to XinYou in the thread (lot number) → full refund, no fee, nothing sent back. Emergency → tell them to seek medical care.</td>
+<td><a href="templates.html#returns--th--returns--adverse-reaction--full-refund">Adverse Reaction – Full Refund</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="returns--refund-not-received">Refund not received</h3>
+<p>Code: <code>XY-RTN-05</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Check the refund in Shopify. Within 3–5 business days → explain. Past that → open an investigation.</td>
+<td><a href="templates.html#returns--ab--refund--not-received--investigation-opened">Refund – Not Received – Investigation Opened</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Refund failed → reprocess.</td>
+<td><a href="templates.html#returns--ab--refund--not-received--refund-reprocessed">Refund – Not Received – Refund Reprocessed</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="returns--internal-note">Internal note</h3>
+<pre><code>CA Customer? Yes/No
+Concern/s: Return – [brand] – [reason] – path [A/B/C/D]
+Action Taken / Path: XY-RTN-0N / TH-RTN-02 S#
+Checked: SPY, [brand]-XY, delivery date (window)
+Slack/Reign Link: [CS Order Request] [supplier thread]
+Status: [offer sent / keep with fee / refunded]
+</code></pre></section><section id="product-issue"><h2><span class="n">07</span>Senior brands: Damaged, wrong or missing item (XY-DMG, XY-WRG)</h2><blockquote>
+<p><strong>Start here</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Customer says</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Damaged packaging or product, defective, broken bracelet</td>
+<td><a href="#product-issue--damaged-or-defective">XY-DMG-01</a></td>
+</tr>
+<tr>
+<td>Supplement expired, near expiry, looks or tastes wrong</td>
+<td><a href="#product-issue--supplement-quality-or-expiry">XY-DMG-02</a></td>
+</tr>
+<tr>
+<td>Wrong item</td>
+<td><a href="#product-issue--wrong-item">XY-WRG-01</a></td>
+</tr>
+<tr>
+<td>Item missing (incl. pouch / cloth on Buy 2 Get 1)</td>
+<td><a href="#product-issue--missing-item">XY-WRG-02</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<h3 id="product-issue--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evidence</td>
+<td>Photos of the item <strong>and</strong> the package label. Supplements: the lot number too.</td>
+</tr>
+<tr>
+<td>Replacement first</td>
+<td>XinYou reships at its cost. Refund only if the customer asks.</td>
+</tr>
+<tr>
+<td>Refund timing</td>
+<td><strong>Supplier first:</strong> submit the refund to XinYou; refund the customer once XinYou confirms. Customer escalates over the wait → tag Steve, who decides on an early refund. Agent or @processor monitors until XinYou refunds.</td>
+</tr>
+<tr>
+<td>Refund asked instead of a replacement</td>
+<td>Replacement + <strong>SPECIAL25</strong> first (China-based: no free item); declined → refund.</td>
+</tr>
+<tr>
+<td>TrueHealthic and Wellvi damage</td>
+<td>Photos accepted within <strong>30 days of delivery</strong>; the sites' 48-hour rule isn't enforced, since the supplier is told anyway. Over 30 days → returns paths.</td>
+</tr>
+<tr>
+<td>No fee, nothing back</td>
+<td>Our or XinYou's fault: no $4 fee and nothing sent back.</td>
+</tr>
+<tr>
+<td>California</td>
+<td>Reship or refund, the customer's choice. Requests go to #cs-ca-orders.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="product-issue--damaged-or-defective">Damaged or defective</h3>
+<p>Code: <code>XY-DMG-01</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Ask for photos.</td>
+<td><a href="templates.html#damage--ab--damaged--packaging--request-photos">Packaging – Request Photos</a> or <a href="templates.html#damage--ab--damaged--product--request-photos">Product – Request Photos</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Photos in → supplier ticket (replacement) with the photos. Snooze 2 days.</td>
+<td><a href="templates.html#damage--ab--damaged--replacement-request-submitted">Replacement Request Submitted</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>XinYou confirms → CS Order Request (reship). Add tracking after the first scan. Close.</td>
+<td><a href="templates.html#damage--ab--damaged--replacement-arranged">Replacement Arranged</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Wants a refund instead → replacement + SPECIAL25. Declined → refund request to XinYou, refund once XinYou confirms.</td>
+<td><a href="templates.html#damage--ab--damaged-wrong-or-missing--refund-asked--replacement-offer">Refund Asked – Replacement Offer</a> → <a href="templates.html#damage--ab--damaged-wrong-or-missing--refund-requested-instead">Refund Requested Instead</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Damaged packaging only, product fine:</strong> apologize and close, no replacement. <a href="templates.html#damage--ab--damaged--packaging-only--item-fine">Packaging Only – Item Fine</a></p>
+<hr />
+<h3 id="product-issue--supplement-quality-or-expiry">Supplement quality or expiry</h3>
+<p>Code: <code>XY-DMG-02</code> (TH, Wellvi)</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Ask for photos incl. the lot number and expiry date. Tell them to stop using it.</td>
+<td><a href="templates.html#damage--ab--damaged--expired-or-near-expiry--request-photos">Expired or Near Expiry – Request Photos</a> or <a href="templates.html#product--ab--quality--request-information">Quality – Request Information</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Supplier ticket with the lot photo (quality review). Then as <a href="#product-issue--damaged-or-defective">XY-DMG-01 S2–S4</a>.</td>
+<td><a href="templates.html#damage--ab--damaged--replacement-request-submitted">Replacement Request Submitted</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Felt unwell → <a href="#returns--supplement-medical-coa-or-reaction">Returns TH-RTN-02</a>.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="product-issue--wrong-item">Wrong item</h3>
+<p>Code: <code>XY-WRG-01</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Ask for photos of the item and label.</td>
+<td><a href="templates.html#wrong-missing--ab--wrong-item--request-photos">Wrong Item – Request Photos</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>Always report it:</strong> supplier ticket in #cs-xy-requests → XinYou confirms → CS Order Request (reship the right item). Customer keeps the wrong one.</td>
+<td><a href="templates.html#wrong-missing--ab--wrong-item--correct-item-arranged">Wrong Item – Correct Item Arranged</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Wants a refund → as <a href="#product-issue--damaged-or-defective">XY-DMG-01 S4</a>.</td>
+<td><a href="templates.html#damage--ab--damaged-wrong-or-missing--refund-asked--replacement-offer">Refund Asked – Replacement Offer</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="product-issue--missing-item">Missing item</h3>
+<p>Code: <code>XY-WRG-02</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Check the order (Buy 2 Get 1 applied? pouch and cloth come <strong>only</strong> with Buy 2 Get 1 for hematite: 3 pouches, 3 cloths). The Men's Vitality Guide is an <strong>ebook</strong>, never in the parcel: "missing guide" is never a reship: send the download link with <a href="templates.html#wrong-missing--ht--missing-item--vitality-guide-ebook">HT – Missing Item – Vitality Guide</a>. Ask for photos of what arrived and the label.</td>
+<td><a href="templates.html#wrong-missing--ab--missing-item--request-photos">Missing Item – Request Photos</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Supplier ticket → XinYou confirms → CS Order Request (ship the missing item).</td>
+<td><a href="templates.html#wrong-missing--ab--missing-item--missing-item-arranged">Missing Item – Missing Item Arranged</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Free item not applied to the order (customer's mistake) → one-time courtesy.</td>
+<td><a href="templates.html#wrong-missing--ab--missing-item--bundle-not-applied--one-time-courtesy">Bundle Not Applied – One-Time Courtesy</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="product-issue--internal-note">Internal note</h3>
+<pre><code>CA Customer? Yes/No
+Concern/s: [Damaged / Wrong / Missing / Quality] – [item]
+Action Taken / Path: XY-DMG-0N / XY-WRG-0N S#
+Checked: SPY, TRK, [brand]-XY, photos (item + label + lot)
+Slack/Reign Link: [supplier thread] [CS Order Request]
+Status: [waiting on photos / waiting on XinYou / reship sent / refund after supplier]
+</code></pre></section><section id="product-general"><h2><span class="n">08</span>Senior brands: Product questions &amp; general (XY-GEN)</h2><h3 id="product-general--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Never claim</td>
+<td>Health, healing, magnetic, luck or money results.</td>
+</tr>
+<tr>
+<td>Where it's made</td>
+<td>Never name the supplier or the country. Use the XY "Where Is It Made" templates.</td>
+</tr>
+<tr>
+<td>Store page = CS reference</td>
+<td>Customers buy from the traffic store pages, so answer product questions from them: Hematos, Hemaros, Hemaris → <strong>get.myhematos.com</strong> (the three are the same bracelet); Karmi → <strong>get.mykarmi.com/pages/abundance-bracelet</strong>. Product facts only: never repeat the page's health, testosterone, luck or money claims. A customer saying the hematite didn't boost testosterone, drive or libido → <a href="#returns--a-not-as-advertised">Returns path A</a>. Don't encourage magnetic or scratch tests.</td>
+</tr>
+<tr>
+<td>Unclear or not covered</td>
+<td>Agent Form in #cs-general.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="product-general--paths">Paths</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Customer asks</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>XY-GEN-01</code></td>
+<td>Where is it made / shipped from?</td>
+<td>Answer without naming the country. Insists → second template. Lost trust → 25%.</td>
+<td><a href="templates.html#product--xy--product--where-is-it-made">Where Is It Made</a>, <a href="templates.html#product--xy--product--where-is-it-made--customer-insists">Customer Insists</a>, <a href="templates.html#product--xy--product--trust-concern--25-refund-offer">Trust Concern – 25%</a></td>
+</tr>
+<tr>
+<td><code>XY-GEN-02</code></td>
+<td>TH: how to take it</td>
+<td></td>
+<td><a href="templates.html#product--th--product--how-to-take-it">How to Take It</a></td>
+</tr>
+<tr>
+<td><code>XY-GEN-03</code></td>
+<td>TH: packaging looks different / spelling error</td>
+<td></td>
+<td><a href="templates.html#product--th--product--packaging-looks-different">Packaging Looks Different</a>, <a href="templates.html#product--th--product--packaging-spelling-error">Spelling Error</a></td>
+</tr>
+<tr>
+<td><code>XY-GEN-04</code></td>
+<td>Supplement ingredients, testing, safety</td>
+<td></td>
+<td><a href="templates.html#product--ab--product--ingredient-question">Ingredient Question</a>, <a href="templates.html#product--ab--product--testing-and-safety">Testing and Safety</a></td>
+</tr>
+<tr>
+<td><code>XY-GEN-05</code></td>
+<td>Hematite: size, fit, magnetic, pouch, breakage</td>
+<td>Universal fit <strong>7.5 to 8.5 inches</strong>, fits most men's wrists; dual-strand, 30 g, 8 mm beads, mirror-polished (store page). Pure, natural hematite, non-magnetic. Made for everyday wear; no stone bracelet is unbreakable. <strong>Breaks within 99 days of delivery</strong> (manufacturing or construction fault) → <a href="#product-issue--damaged-or-defective">XY-DMG-01</a>. Pouch and cloth only with Buy 2 Get 1 ($78 "complete kit"): 3 bracelets (1 free), free express shipping, 3 carry pouches, 3 polish cloths, and the <strong>Men's Vitality Guide, an ebook</strong> (digital, never in the parcel). Not magnetic and unhappy → <a href="#returns--a-not-as-advertised">Returns XY-RTN-01</a>.</td>
+<td><a href="templates.html#returns--ht--returns--not-as-advertised--educate--25">HT – Not As Advertised – Educate + 25%</a></td>
+</tr>
+<tr>
+<td><code>XY-GEN-06</code></td>
+<td>Karmi: fit, stones, care, how to wear</td>
+<td>Hand-strung on a stretch cord, fits about <strong>6 to 8 inches</strong>, no clasp. Genuine citrine, green aventurine and African turquoise. Care: soft cloth; take it off before swimming and showers. Store page's how-to: wear it daily on the left wrist. Intention piece, no promised result. Unhappy → <a href="#returns--b-preference">Returns XY-RTN-02</a>.</td>
+<td><a href="templates.html#returns--ka--returns--results-concern--educate--25">KA – Results Concern – Educate + 25%</a></td>
+</tr>
+<tr>
+<td><code>XY-GEN-07</code></td>
+<td>Card statement shows another name</td>
+<td></td>
+<td><a href="templates.html#general--th--general--statement-shows-mamafique">Statement Shows Mamafique</a></td>
+</tr>
+<tr>
+<td><code>XY-GEN-08</code></td>
+<td>Discount code, payment, free shipping, not our order</td>
+<td></td>
+<td><a href="templates.html#general">general.md</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="product-general--internal-note">Internal note</h3>
+<pre><code>CA Customer? Yes/No
+Concern/s: Product question – [topic]
+Action Taken / Path: XY-GEN-0N
+Checked: SPY, brand site
+Slack/Reign Link: n/a
+Status: answered
+</code></pre></section></main>
+<footer class="wrap foot">CS Hub for the CS team. Questions or a page looks wrong? Ask in #cs-general.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>{
+  // Open a template fold when a link or the address bar points at it.
+  const openTarget = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ behavior: 'instant' }); }
+  };
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+
+  // Copy a template's customer text (its quoted block), not the internal notes around it.
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.copy');
+    if (!b) return;
+    const body = b.closest('.body');
+    const q = [...body.querySelectorAll('blockquote')];
+    const text = (q.length ? q : [body]).map(n => n.innerText.trim()).join('\n\n');
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy by hand'; }
+    setTimeout(() => (b.textContent = 'Copy text'), 1600);
+  });
+
+  // Find on this page: keep only the sections and folds that match, and open matching folds.
+  const q = document.getElementById('q');
+  if (q) {
+    const count = document.createElement('span');
+    count.className = 'count';
+    q.after(count);
+    const folds = [...document.querySelectorAll('details.fold')];
+    const secs = [...document.querySelectorAll('main section')];
+    q.addEventListener('input', () => {
+      const t = q.value.trim().toLowerCase();
+      let n = 0;
+      folds.forEach(f => {
+        const hit = !t || f.textContent.toLowerCase().includes(t);
+        f.classList.toggle('hide', !hit);
+        if (t && hit) { f.open = true; n++; }
+      });
+      secs.forEach(s => s.classList.toggle('hide', !!t && !s.textContent.toLowerCase().includes(t)));
+      count.textContent = t ? `${secs.filter(s => !s.classList.contains('hide')).length} sections` + (folds.length ? `, ${n} templates` : '') : '';
+    });
+  }
+
+  if (window.mermaid) {
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light'
+      || document.documentElement.dataset.theme === 'dark';
+    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral' });
+    mermaid.run({ querySelector: 'pre.mermaid' }).catch(() => {});
+  }
+}
+</script></body></html>

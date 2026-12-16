@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Order Alerts playbook</title>
+<meta name="claude:search" content="Order Alerts playbook: the CS team&#x27;s private playbook page with paths, steps, codes and links to templates, laid out like an internal handbook with a sticky section bar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"><style>
+/* Palette and type from the VIP playbook pages. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --sunk:#eef0f4; --line:#dde1e8; --fg:#18202c; --muted:#5b6577;
+  --accent:#1f5f8b; --accent-soft:#e4eef6;
+  --l1:#8a6a00; --l1-bg:#fff4cc; --l1-edge:#e0b400;
+  --l2:#a64f00; --l2-bg:#ffe6cf; --l2-edge:#e57a14;
+  --l3:#a3221b; --l3-bg:#fde0dd; --l3-edge:#d6372e;
+  --cz:#b0261d; --cz-bg:#fbdedb;
+  --sz:#1f6b43; --sz-bg:#d9f0e2;
+  --ty:#7a5230; --ty-bg:#f1e4d3;
+  --sc:#5b3fa8; --sc-bg:#ece6fb;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-code:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header.top .wrap{padding-block:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.brandmark{font-weight:700;font-size:16px;margin-right:auto}
+nav.sections{display:flex;flex-wrap:wrap;gap:2px;counter-reset:n}
+nav.sections a{counter-increment:n;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.sections a::before{content:counter(n) " ";font-family:var(--f-code);font-size:11px;opacity:.7}
+nav.sections a:hover,nav.sections a:focus-visible{background:var(--sunk);color:var(--fg);outline:none}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+h2{font-size:22px;display:flex;align-items:baseline;gap:10px}
+h2 .n{font-family:var(--f-code);font-size:13px;color:var(--muted);font-weight:600}
+h3{font-size:15px;font-weight:600}
+section{padding-top:44px;scroll-margin-top:80px}
+.lede{color:var(--muted);max-width:66ch;margin:6px 0 18px}
+p{margin:0}
+code{font-family:var(--f-code);font-size:12.5px;font-weight:600;background:var(--sunk);padding:1px 5px;border-radius:4px}
+.chip{display:inline-block;font-family:var(--f-code);font-size:12px;font-weight:600;line-height:1.6;padding:0 7px;border-radius:5px;background:var(--sunk);color:var(--fg);white-space:nowrap;vertical-align:baseline}
+.l1{--cb:var(--l1-bg);--cf:var(--l1)} .l2{--cb:var(--l2-bg);--cf:var(--l2)} .l3{--cb:var(--l3-bg);--cf:var(--l3)}
+.cz{--cb:var(--cz-bg);--cf:var(--cz)} .sz{--cb:var(--sz-bg);--cf:var(--sz)}
+.ty{--cb:var(--ty-bg);--cf:var(--ty)} .sc{--cb:var(--sc-bg);--cf:var(--sc)} .acc{--cb:var(--accent-soft);--cf:var(--accent)}
+.chip.l1,.chip.l2,.chip.l3,.chip.cz,.chip.sz,.chip.ty,.chip.sc,.chip.acc{background:var(--cb);color:var(--cf)}
+.chip.mix{background:linear-gradient(90deg,var(--cz-bg) 50%,var(--sz-bg) 50%);color:var(--fg)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 13px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--sunk);font-weight:600}
+a{color:var(--accent)}
+.brandmark{text-decoration:none;color:var(--fg)}
+nav.pages{display:flex;flex-wrap:wrap;gap:2px}
+nav.pages a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.pages a[aria-current]{background:var(--accent-soft);color:var(--accent)}
+nav.pages a:hover{background:var(--sunk);color:var(--fg)}
+header.top .wrap.sub{padding-block:0 8px;border-top:1px solid var(--line)}
+header.top .wrap.sub nav.sections{flex-wrap:nowrap;overflow-x:auto;padding-top:6px}
+nav.sections a{white-space:nowrap}
+main section{padding-top:40px}
+main h1{font-size:34px;margin-top:28px}
+main h3{font-size:18px;margin:26px 0 8px}
+main h4{font-size:15.5px;margin:20px 0 6px}
+main h5,main h6{font-size:14.5px;margin:16px 0 6px}
+main p{margin:8px 0}
+main ul,main ol{padding-left:22px;margin:8px 0}
+main li+li{margin-top:3px}
+.src{font-size:12.5px;color:var(--muted)}
+blockquote{margin:12px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:6px 16px}
+pre{overflow-x:auto;background:var(--sunk);border-radius:8px;padding:12px 14px;font-size:13px}
+pre code{background:none;padding:0;font-weight:500}
+pre.mermaid{background:var(--surface);border:1px solid var(--line)}
+.ext{border-bottom:1px dotted var(--muted)}
+.find{padding-top:18px}
+.find input{font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:min(100%,420px)}
+.find input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.find .count{font-size:13px;color:var(--muted);margin-left:10px}
+mark{background:var(--l1-bg);color:var(--fg);border-radius:3px}
+details.fold{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+details.fold summary{cursor:pointer;padding:11px 16px;font-weight:600;font-size:14.5px;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::before{content:"+";font-family:var(--f-code);color:var(--muted);width:12px;flex:none}
+details.fold[open] summary::before{content:"–"}
+details.fold summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+details.fold .body{padding:0 16px 14px 38px}
+details.fold .meta{font-size:13px;color:var(--muted)}
+details.fold blockquote{background:var(--sunk);border:0;border-radius:8px}
+.btn{font:inherit;font-size:13px;font-weight:500;padding:7px 12px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;min-height:36px}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:18px}
+.card{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent)}
+.card span{font-size:13px;color:var(--muted)}
+.foot{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;margin-top:40px}
+.hide{display:none!important}
+@media (max-width:700px){main h1{font-size:28px}}
+[id]{scroll-margin-top:120px}
+</style></head><body>
+<header class="top"><div class="wrap">
+<a class="brandmark" href="index.html">CS Hub</a>
+<nav class="pages" aria-label="Hub sections"><a href="brands.html">Brands</a><a href="toolkit.html">Toolkit</a><a href="channels.html" aria-current=page>Channels &amp; Alerts</a></nav>
+</div><div class="wrap sub"><nav class="pages" aria-label="In this group"><a href="order-alerts.html" aria-current=page>Order Alerts</a><a href="social.html">Social</a><a href="slack.html">Slack &amp; Gorgias</a></nav></div><div class="wrap sub"><nav class="sections" aria-label="Sections"><a href="#overview">Order alerts (OA), all brands</a></nav></div></header>
+<main class="wrap"><div class="find"><input type="search" id="q" placeholder="Find on this page (code, template, word)" aria-label="Find on this page"></div><section id="overview"><h2><span class="n">01</span>Order alerts (OA), all brands</h2><p>Alerts arrive in <strong>#cs-order-alerts</strong>. Each alert gets a path below. Customer wording is in the <a href="templates.html#overview">Template Library</a>; this page links to it and never copies it.</p>
+<blockquote>
+<p><strong>Start here (every alert)</strong></p>
+<ol>
+<li>Open the order in Shopify (<code>SPY</code>). Check Gorgias for an open ticket on the same order (<code>GRS</code>). Continue there; never open a second ticket.</li>
+<li>Find the order's <strong>route</strong> (table below). Shopify is not always where the change happens.</li>
+<li>Pick the path:</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Alert</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unfulfilled order (48+ hrs)</td>
+<td><a href="#overview--unfulfilled-48-hours">OA-UNF-01</a></td>
+</tr>
+<tr>
+<td>Unfulfilled after hold release (48+ hrs)</td>
+<td><a href="#overview--unfulfilled-after-hold-release">OA-UNF-02</a></td>
+</tr>
+<tr>
+<td>VitalBloo unfulfilled 5+ days</td>
+<td><a href="#overview--vitalbloo-unfulfilled-5-days">OA-UNF-03</a></td>
+</tr>
+<tr>
+<td>Held order, 7 days</td>
+<td><a href="#overview--held-order-7-days">OA-HLD-01</a></td>
+</tr>
+<tr>
+<td>P.O. Box shipping address detected</td>
+<td><a href="#overview--po-box-detected">OA-ADR-01</a></td>
+</tr>
+<tr>
+<td>Address validation (error or warning)</td>
+<td><a href="#overview--address-validation">OA-ADR-02</a></td>
+</tr>
+<tr>
+<td>VitalBloo possible P.O. Box missed (UniUni risk)</td>
+<td><a href="#overview--vitalbloo-possible-po-box-missed-uniuni-risk">OA-ADR-03</a></td>
+</tr>
+<tr>
+<td>Phone team alert ("Send Alert to Email Team" = True; Helpfully only)</td>
+<td><a href="#overview--phone-team-alert">OA-PHN-01</a></td>
+</tr>
+<tr>
+<td>Shipping Issue Alert</td>
+<td><a href="#overview--shipping-issue-alert">OA-SHIP-01 to -06</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<h3 id="overview--routes">Routes</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Brand / route</th>
+<th>Who can act on the order</th>
+<th>How to ask</th>
+<th>Brand page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XinYou brands (TH, Hematos)</td>
+<td>XinYou</td>
+<td>Supplier ticket in <strong>#cs-xy-requests</strong>, tag <strong>Susan and Lucy</strong> (same channel as the old #cs-th_tickets)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>VitalBloo</td>
+<td>Launch Fulfillment (Deposco)</td>
+<td><strong>LF Ticket Form</strong> in <strong>#cs-vb-lf</strong> to contact LF; <strong>VB-Claims</strong> in #cs-vb-lf for a carrier claim (lost, damaged); reships and refunds by <strong>CS Order Request</strong> in #cs-order-requests</td>
+<td><a href="vitalbloo.html#overview">vitalbloo/</a></td>
+</tr>
+<tr>
+<td>Mamafique leggings (ShiptQuick)</td>
+<td>Agent in Shopify + ShipHero before a label; Rocky / Lindsey after</td>
+<td><strong>#mamafique_shiptquick</strong></td>
+<td><a href="mamafique.html#overview">mamafique/</a></td>
+</tr>
+<tr>
+<td>Mamafique other items (Zendrop)</td>
+<td>Zendrop</td>
+<td><strong>/ZD Ticket</strong> in <strong>#mamafique_zendrop</strong></td>
+<td><a href="mamafique.html#overview">mamafique/</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="overview--rules-on-every-path">Rules on every path</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thread comment</td>
+<td>After <strong>every</strong> action, a short comment in the alert thread: path code, what you did, ticket or request link. Thread comments count as productivity.</td>
+</tr>
+<tr>
+<td>Contact the customer</td>
+<td>Only when they need to act. Fixable from our side → fix it, no email.</td>
+</tr>
+<tr>
+<td>Unresponsive</td>
+<td>One follow-up. Then close the ticket, tag <strong>unresponsive</strong>, keep the order <strong>on hold</strong>, and add a Shopify timeline comment saying why. (The tag stops the same alert coming back.)</td>
+</tr>
+<tr>
+<td>Hold</td>
+<td>Don't release a hold until the address is valid.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="overview--unfulfilled-48-hours">Unfulfilled 48 hours</h3>
+<p>Code: <code>OA-UNF-01</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Find why it's still unfulfilled in Shopify.</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Recent order or nothing to do → thread comment with the status. Done.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Pending cancel + refund → find the customer ticket and check it's being handled. Once cancelled and refunded in Shopify, the order shows "Fulfillment not required" and "Archived".</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Another reason that needs action → follow that brand's path. Supplier-side or unclear → <code>OA-UNF-02</code> S2 for the route.</td>
+</tr>
+<tr>
+<td>MA</td>
+<td><strong>Mamafique:</strong> Shopify doesn't show why, so check the item and the address. <strong>Zendrop items:</strong> search the order in the Zendrop app; usually out of stock. Other colors → ask Zendrop with a /ZD Ticket in #mamafique_zendrop whether they're available, then <a href="mamafique.html#change-order">Change order</a>. One color only → email the customer with the out-of-stock template (<a href="mamafique.html#out-of-stock">MA out of stock</a>). <strong>Leggings (ShipHero):</strong> usually in stock, so look for another cause, most often an "incorrect address" message. Fix the address in ShipHero (it syncs to Shopify): accepted → status "Ready"; still "Not ready to ship" → the address needs fixing. Address already valid → <strong>Ignore Address Error</strong>, then <strong>Confirm</strong>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Thread comment: <code>OA-UNF-01 – pending cancel, ticket [link] in progress</code></p>
+<hr />
+<h3 id="overview--unfulfilled-after-hold-release">Unfulfilled after hold release</h3>
+<p>Code: <code>OA-UNF-02</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Confirm the hold was released in Shopify.</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>XinYou:</strong> search the order # in #cs-xy-requests. Ticket exists → reply in the thread, tag Susan and Lucy, say it's still unfulfilled. None → new supplier ticket, tag Susan and Lucy.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>XinYou says it shipped</strong> with tracking: mark the order fulfilled in Shopify and add both tracking numbers (XinYou and local).</td>
+</tr>
+<tr>
+<td>S4</td>
+<td><strong>VitalBloo:</strong> check the stage in Deposco. Stuck → LF Ticket Form in #cs-vb-lf. <strong>Mamafique:</strong> leggings → check ShipHero, ask Rocky / Lindsey if needed; Zendrop items → ask Zendrop with a /ZD Ticket.</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Thread comment with the action and link.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Thread comment: <code>OA-UNF-02 – still unfulfilled, followed up with XinYou: [thread link]</code></p>
+<hr />
+<h3 id="overview--vitalbloo-unfulfilled-5-days">VitalBloo unfulfilled 5 days</h3>
+<p>Code: <code>OA-UNF-03</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Check the order in Shopify and its stage in Deposco.</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>Still unfulfilled:</strong> LF Ticket Form in #cs-vb-lf to confirm the status. Put the LF ticket link in the <strong>LF Ticket Workflow</strong> thread and the alert thread.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>Already shipped in Deposco, unfulfilled in Shopify:</strong> <strong>Mark as fulfilled</strong> in Shopify and add the tracking from Deposco by hand.</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Thread comment.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Thread comment: <code>OA-UNF-03 – LF ticket submitted: [link]</code></p>
+<hr />
+<h3 id="overview--held-order-7-days">Held order 7 days</h3>
+<p>Code: <code>OA-HLD-01</code></p>
+<p>Usually the <strong>unresponsive</strong> tag was never added after the customer went quiet.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Read the Shopify timeline to see why it's on hold. Check Gorgias and the route's Slack thread for anything pending.</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>Waiting on the supplier or fulfillment team:</strong> follow up in the existing thread or ticket.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>Waiting on the customer:</strong> follow the ticket's follow-up step. <strong>Already unresponsive:</strong> check the follow-up and closing were done; add the <strong>unresponsive</strong> tag and the timeline comment if missing.</td>
+</tr>
+<tr>
+<td>S4</td>
+<td><strong>Reason resolved:</strong> release the hold.</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Thread comment.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Thread comment: <code>OA-HLD-01 – unresponsive tag added, order stays on hold</code></p>
+<hr />
+<h3 id="overview--po-box-detected">P.O. Box detected</h3>
+<p>Code: <code>OA-ADR-01</code></p>
+<p>The order was held automatically and a Gorgias ticket was created. <strong>XinYou brands only</strong> (they can't ship to P.O. Box / APO / FPO). Mamafique and VitalBloo ship to P.O. Boxes: no customer contact, comment and release.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A physical address is also in the order</td>
+<td>Keep the physical address only, release the hold, update XinYou (reply in the existing ticket or new <strong>Change Address</strong> ticket, tag Susan and Lucy). Internal note with the supplier ticket link. Close <strong>without</strong> emailing.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Only a P.O. Box</td>
+<td>Link the order to the ticket. Email for a physical address. Snooze 1 day, Shopify timeline comment. One follow-up, then the unresponsive rule. Keep the hold.</td>
+<td><a href="templates.html#address--xy--address--outbound--cannot-ship-to-po-box--apo--fpo">XY Cannot Ship to PO Box / APO / FPO</a></td>
+</tr>
+<tr>
+<td>Customer sends a physical address</td>
+<td>Update Shopify, release the hold, update XinYou as above. Confirm to the customer.</td>
+<td><a href="templates.html#address--ab--address--change--unfulfilled--address-updated">Address Updated</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Thread comment: <code>OA-ADR-01 – P.O. Box only – emailed cx for physical address: [ticket link]</code></p>
+<hr />
+<h3 id="overview--address-validation">Address validation</h3>
+<p>Code: <code>OA-ADR-02</code></p>
+<p><strong>Fix it yourself when you can confirm it:</strong> small spelling or direction errors, a city / state / ZIP mismatch you can verify, a municipality name different from the USPS city, or Shopify's suggestion. AI may help, but confirm with a map or postal source.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Check Shopify's suggestion, the customer's past orders, Google Maps / Street View, USPS verifier.</td>
+<td></td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>Verified:</strong> update the address in Shopify <strong>and the route</strong> (XinYou: reply or new Change Address ticket; VitalBloo: Deposco if CO, LF Ticket Form if SO New / Released; Mamafique: ShipHero / Zendrop app). Release the hold. No email.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>Can't verify:</strong> find or create the Gorgias ticket, link the order, email naming the exact problem (city, state, ZIP, street, unit). One follow-up, then the unresponsive rule. Keep the hold.</td>
+<td><a href="templates.html#address--ab--address--outbound--incomplete-address">Outbound – Incomplete Address</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td><strong>Customer replies:</strong> verify again. Valid → as S2, then confirm to the customer. Still invalid → name the problem again, keep the hold.</td>
+<td><a href="templates.html#address--ab--address--change--unfulfilled--address-updated">Address Updated</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Thread comment: <code>OA-ADR-02 – ZIP corrected per USPS, hold released, XinYou ticket updated: [link]</code></p>
+<p>Brand pages: <a href="mamafique.html#address--address-problem-found-by-us">MA-ADR-04</a> · <a href="vitalbloo.html#address--address-problem-found-by-us">VB-ADR-04</a>.</p>
+<hr />
+<h3 id="overview--vitalbloo-possible-po-box-missed-uniuni-risk">VitalBloo possible P.O. Box missed (UniUni risk)</h3>
+<p>Code: <code>OA-ADR-03</code></p>
+<p>A possible P.O. Box that Deposco's automation may not catch, so the order could go to UniUni instead of USPS.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Check the shipping address in Shopify: is it a P.O. Box?</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>P.O. Box, not yet sent to Deposco:</strong> rewrite Address Line 1 as <strong>PO Box ###</strong> so it routes to USPS, then release the hold.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>P.O. Box, already in Deposco:</strong> LF Ticket Form in #cs-vb-lf asking to change Ship Via to USPS; link it in the LF Ticket Workflow thread and the alert thread. Release the hold once LF confirms.</td>
+</tr>
+<tr>
+<td>S4</td>
+<td><strong>Not a P.O. Box:</strong> release the hold. <strong>Can't tell:</strong> follow <a href="#overview--address-validation">OA-ADR-02</a> and keep it on hold.</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Thread comment.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Thread comment: <code>OA-ADR-03 – rewritten as PO Box, released</code></p>
+<hr />
+<h3 id="overview--phone-team-alert">Phone team alert</h3>
+<p>Code: <code>OA-PHN-01</code></p>
+<blockquote>
+<p>⏳ <strong>Helpfully phone team only.</strong> Stays while Helpfully handles calls. Removed when the in-house phone team launches (next month) and hands off in Slack instead (<a href="scripts.html#phone-basics--5-handoff-to-the-email-team">phone basics</a>).</p>
+</blockquote>
+<p>The phone agent set <strong>Send Alert to Email Team = True</strong> in the Shopify Order Link.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Read the phone agent's Shopify timeline comments (and the handoff, if there is one).</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Do the action through the route: VitalBloo → LF Ticket Form; XinYou → supplier ticket; Mamafique leggings → #mamafique_shiptquick; Zendrop items → /ZD Ticket.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Customer needs an update, or the phone agent asked us to contact them → outbound ticket. (VitalBloo: once LF answers.)</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Thread comment for each action, with the LF / supplier / outbound ticket link.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Who owns the ticket</strong></p>
+<ul>
+<li><strong>VitalBloo:</strong> whoever submits the LF ticket assigns it to themselves and also owns the outbound ticket. Unavailable when LF answers or the snooze ends → the next agent who picks it up owns both until it's resolved. No customer update needed → share LF's answer in the thread.</li>
+<li><strong>XinYou and Mamafique:</strong> whoever handles the supplier's Slack update owns the outbound ticket until it's resolved.</li>
+</ul>
+<p>Thread comment: <code>OA-PHN-01 – LF ticket submitted: [link]</code></p>
+<hr />
+<h3 id="overview--shipping-issue-alert">Shipping issue alert</h3>
+<p>Codes: <code>OA-SHIP-01</code> to <code>-06</code></p>
+<p>The order already shipped. Check <strong>local tracking</strong> (the last-mile carrier's own site); the alert can be behind. Unknown carrier status → look it up first.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Code</th>
+<th>Do</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ready for pickup</td>
+<td><code>OA-SHIP-01</code></td>
+<td>Email the location and deadline. Snooze 1 day, one follow-up, close.</td>
+<td><a href="templates.html#delivery--ab--delivery--available-for-pickup">Available for Pickup</a></td>
+</tr>
+<tr>
+<td>Failed attempt</td>
+<td><code>OA-SHIP-02</code></td>
+<td>Carrier will retry or it's moving → no email. Customer must act → ask them to contact the courier.</td>
+<td><a href="templates.html#delivery--ab--delivery--failed-delivery--contact-courier">Failed Delivery – Contact Courier</a></td>
+</tr>
+<tr>
+<td>Failed attempt – invalid address</td>
+<td><code>OA-SHIP-03</code></td>
+<td>Compare Shopify and the carrier note; verify. Email for the full address. Still with the carrier → customer redirects with the courier. Returning → <code>-04</code>. Update Shopify and the route for any reship.</td>
+<td><a href="templates.html#address--ab--address--outbound--incomplete-address">Outbound – Incomplete Address</a></td>
+</tr>
+<tr>
+<td>Returning / returned to sender</td>
+<td><code>OA-SHIP-04</code></td>
+<td>Email to confirm the address. Confirmed → reship through the route (first reship free; second → #cs-general). Refund asked → reship + offer first (VB and MA leggings: one free item <strong>or</strong> SPECIAL25; XinYou and Zendrop: SPECIAL25), refund if declined.</td>
+<td><a href="templates.html#delivery--ab--delivery--returned-to-sender--free-reshipment">Returned to Sender – Free Reshipment</a> · <a href="templates.html#delivery--ab--delivery--refund-request--reshipment--special25">Reshipment + SPECIAL25</a></td>
+</tr>
+<tr>
+<td>Exception, no clear reason</td>
+<td><code>OA-SHIP-05</code></td>
+<td>Moving or a temporary delay → no email, comment "Monitoring", recheck. Customer must act → email the step. Ask the route to check: XinYou, LF, Zendrop (/ZD Ticket). <strong>Not</strong> ShiptQuick (no say over the carrier). Turns into lost / RTS / DNR → the brand's delivery page.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Already delivered or handled</td>
+<td><code>OA-SHIP-06</code></td>
+<td>No contact. Comment only.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reships go through the route: XinYou supplier ticket · VitalBloo CS Order Request in #cs-order-requests, plus <strong>VB-Claims</strong> in #cs-vb-lf when the parcel was lost or damaged by the carrier · Mamafique leggings CS Order Request (CA: #cs-ca-orders) · Zendrop items send a /ZD Ticket.</p>
+<p>Thread comments: <code>OA-SHIP-04 – RTS – emailed cx to confirm address for reship: [ticket link]</code> → later <code>Reship requested: [request link]</code>.</p>
+<hr /></section></main>
+<footer class="wrap foot">CS Hub for the CS team. Questions or a page looks wrong? Ask in #cs-general.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>{
+  // Open a template fold when a link or the address bar points at it.
+  const openTarget = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ behavior: 'instant' }); }
+  };
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+
+  // Copy a template's customer text (its quoted block), not the internal notes around it.
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.copy');
+    if (!b) return;
+    const body = b.closest('.body');
+    const q = [...body.querySelectorAll('blockquote')];
+    const text = (q.length ? q : [body]).map(n => n.innerText.trim()).join('\n\n');
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy by hand'; }
+    setTimeout(() => (b.textContent = 'Copy text'), 1600);
+  });
+
+  // Find on this page: keep only the sections and folds that match, and open matching folds.
+  const q = document.getElementById('q');
+  if (q) {
+    const count = document.createElement('span');
+    count.className = 'count';
+    q.after(count);
+    const folds = [...document.querySelectorAll('details.fold')];
+    const secs = [...document.querySelectorAll('main section')];
+    q.addEventListener('input', () => {
+      const t = q.value.trim().toLowerCase();
+      let n = 0;
+      folds.forEach(f => {
+        const hit = !t || f.textContent.toLowerCase().includes(t);
+        f.classList.toggle('hide', !hit);
+        if (t && hit) { f.open = true; n++; }
+      });
+      secs.forEach(s => s.classList.toggle('hide', !!t && !s.textContent.toLowerCase().includes(t)));
+      count.textContent = t ? `${secs.filter(s => !s.classList.contains('hide')).length} sections` + (folds.length ? `, ${n} templates` : '') : '';
+    });
+  }
+
+  if (window.mermaid) {
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light'
+      || document.documentElement.dataset.theme === 'dark';
+    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral' });
+    mermaid.run({ querySelector: 'pre.mermaid' }).catch(() => {});
+  }
+}
+</script></body></html>

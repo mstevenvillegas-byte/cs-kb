@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Codes and how we write playbooks</title>
+<meta name="claude:search" content="Codes and how we write playbooks: the CS team&#x27;s private playbook page with paths, steps, codes and links to templates, laid out like an internal handbook with a sticky section bar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"><style>
+/* Palette and type from the VIP playbook pages. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --sunk:#eef0f4; --line:#dde1e8; --fg:#18202c; --muted:#5b6577;
+  --accent:#1f5f8b; --accent-soft:#e4eef6;
+  --l1:#8a6a00; --l1-bg:#fff4cc; --l1-edge:#e0b400;
+  --l2:#a64f00; --l2-bg:#ffe6cf; --l2-edge:#e57a14;
+  --l3:#a3221b; --l3-bg:#fde0dd; --l3-edge:#d6372e;
+  --cz:#b0261d; --cz-bg:#fbdedb;
+  --sz:#1f6b43; --sz-bg:#d9f0e2;
+  --ty:#7a5230; --ty-bg:#f1e4d3;
+  --sc:#5b3fa8; --sc-bg:#ece6fb;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-code:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header.top .wrap{padding-block:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.brandmark{font-weight:700;font-size:16px;margin-right:auto}
+nav.sections{display:flex;flex-wrap:wrap;gap:2px;counter-reset:n}
+nav.sections a{counter-increment:n;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.sections a::before{content:counter(n) " ";font-family:var(--f-code);font-size:11px;opacity:.7}
+nav.sections a:hover,nav.sections a:focus-visible{background:var(--sunk);color:var(--fg);outline:none}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+h2{font-size:22px;display:flex;align-items:baseline;gap:10px}
+h2 .n{font-family:var(--f-code);font-size:13px;color:var(--muted);font-weight:600}
+h3{font-size:15px;font-weight:600}
+section{padding-top:44px;scroll-margin-top:80px}
+.lede{color:var(--muted);max-width:66ch;margin:6px 0 18px}
+p{margin:0}
+code{font-family:var(--f-code);font-size:12.5px;font-weight:600;background:var(--sunk);padding:1px 5px;border-radius:4px}
+.chip{display:inline-block;font-family:var(--f-code);font-size:12px;font-weight:600;line-height:1.6;padding:0 7px;border-radius:5px;background:var(--sunk);color:var(--fg);white-space:nowrap;vertical-align:baseline}
+.l1{--cb:var(--l1-bg);--cf:var(--l1)} .l2{--cb:var(--l2-bg);--cf:var(--l2)} .l3{--cb:var(--l3-bg);--cf:var(--l3)}
+.cz{--cb:var(--cz-bg);--cf:var(--cz)} .sz{--cb:var(--sz-bg);--cf:var(--sz)}
+.ty{--cb:var(--ty-bg);--cf:var(--ty)} .sc{--cb:var(--sc-bg);--cf:var(--sc)} .acc{--cb:var(--accent-soft);--cf:var(--accent)}
+.chip.l1,.chip.l2,.chip.l3,.chip.cz,.chip.sz,.chip.ty,.chip.sc,.chip.acc{background:var(--cb);color:var(--cf)}
+.chip.mix{background:linear-gradient(90deg,var(--cz-bg) 50%,var(--sz-bg) 50%);color:var(--fg)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 13px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--sunk);font-weight:600}
+a{color:var(--accent)}
+.brandmark{text-decoration:none;color:var(--fg)}
+nav.pages{display:flex;flex-wrap:wrap;gap:2px}
+nav.pages a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.pages a[aria-current]{background:var(--accent-soft);color:var(--accent)}
+nav.pages a:hover{background:var(--sunk);color:var(--fg)}
+header.top .wrap.sub{padding-block:0 8px;border-top:1px solid var(--line)}
+header.top .wrap.sub nav.sections{flex-wrap:nowrap;overflow-x:auto;padding-top:6px}
+nav.sections a{white-space:nowrap}
+main section{padding-top:40px}
+main h1{font-size:34px;margin-top:28px}
+main h3{font-size:18px;margin:26px 0 8px}
+main h4{font-size:15.5px;margin:20px 0 6px}
+main h5,main h6{font-size:14.5px;margin:16px 0 6px}
+main p{margin:8px 0}
+main ul,main ol{padding-left:22px;margin:8px 0}
+main li+li{margin-top:3px}
+.src{font-size:12.5px;color:var(--muted)}
+blockquote{margin:12px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:6px 16px}
+pre{overflow-x:auto;background:var(--sunk);border-radius:8px;padding:12px 14px;font-size:13px}
+pre code{background:none;padding:0;font-weight:500}
+pre.mermaid{background:var(--surface);border:1px solid var(--line)}
+.ext{border-bottom:1px dotted var(--muted)}
+.find{padding-top:18px}
+.find input{font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:min(100%,420px)}
+.find input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.find .count{font-size:13px;color:var(--muted);margin-left:10px}
+mark{background:var(--l1-bg);color:var(--fg);border-radius:3px}
+details.fold{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+details.fold summary{cursor:pointer;padding:11px 16px;font-weight:600;font-size:14.5px;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::before{content:"+";font-family:var(--f-code);color:var(--muted);width:12px;flex:none}
+details.fold[open] summary::before{content:"–"}
+details.fold summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+details.fold .body{padding:0 16px 14px 38px}
+details.fold .meta{font-size:13px;color:var(--muted)}
+details.fold blockquote{background:var(--sunk);border:0;border-radius:8px}
+.btn{font:inherit;font-size:13px;font-weight:500;padding:7px 12px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;min-height:36px}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:18px}
+.card{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent)}
+.card span{font-size:13px;color:var(--muted)}
+.foot{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;margin-top:40px}
+.hide{display:none!important}
+@media (max-width:700px){main h1{font-size:28px}}
+[id]{scroll-margin-top:120px}
+</style></head><body>
+<header class="top"><div class="wrap">
+<a class="brandmark" href="index.html">CS Hub</a>
+<nav class="pages" aria-label="Hub sections"><a href="brands.html">Brands</a><a href="toolkit.html" aria-current=page>Toolkit</a><a href="channels.html">Channels &amp; Alerts</a></nav>
+</div><div class="wrap sub"><nav class="pages" aria-label="In this group"><a href="templates.html">Templates</a><a href="scripts.html">Phone scripts</a><a href="codes.html" aria-current=page>Codes</a></nav></div><div class="wrap sub"><nav class="sections" aria-label="Sections"><a href="#codes">Playbook Codes — Reference (all brands)</a></nav></div></header>
+<main class="wrap"><div class="find"><input type="search" id="q" placeholder="Find on this page (code, template, word)" aria-label="Find on this page"></div><section id="codes"><h2><span class="n">01</span>Playbook Codes — Reference (all brands)</h2><p><strong>Who uses this:</strong> email and phone agents (to write internal notes), the QA agent (to check the path in a note against the playbook), the SOP-writing agent (to name every path it writes), and the future CS AI agent.</p>
+<p><strong>Why:</strong> an agent writes the code of the process they followed and the systems they checked, instead of typing every step. For example: <code>Checked SPY, MA-SH → MA-CXL-01 S3 → cancelled</code>. Anyone can open the playbook, search the code and see exactly what was done.</p>
+<p>One system for every brand. A code means the same thing in every playbook.</p>
+<hr />
+<h3 id="codes--1-brand-codes">1. Brand codes</h3>
+<p>These are the official codes from <code>knowledge/brands-master.md</code>. Don't make up new ones.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Brand</th>
+<th>Fulfillment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MA</code></td>
+<td>Mamafique</td>
+<td>ShiptQuick (ShipHero), Zendrop, Amazon US stock</td>
+</tr>
+<tr>
+<td><code>VB</code></td>
+<td>VitalBloo</td>
+<td>Launch Fulfillment</td>
+</tr>
+<tr>
+<td><code>TH</code></td>
+<td>TrueHealthic</td>
+<td>XinYou</td>
+</tr>
+<tr>
+<td><code>WE</code></td>
+<td>Wellvi</td>
+<td>XinYou</td>
+</tr>
+<tr>
+<td><code>HT</code></td>
+<td>Hematos</td>
+<td>XinYou</td>
+</tr>
+<tr>
+<td><code>HR</code></td>
+<td>Hemaros</td>
+<td>XinYou</td>
+</tr>
+<tr>
+<td><code>HI</code></td>
+<td>Hemaris</td>
+<td>XinYou</td>
+</tr>
+<tr>
+<td><code>KA</code></td>
+<td>Karmi</td>
+<td>XinYou</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two more scopes are used in path codes:</p>
+<ul>
+<li><code>AB</code>: all brands, the same process for every brand (e.g. unsubscribe, VIP)</li>
+<li><code>XY</code>: all XinYou brands (TH, WE, HT, HR, HI, KA), for a process or template they share</li>
+<li><code>OA</code>: order alerts in #cs-order-alerts</li>
+</ul>
+<hr />
+<h3 id="codes--2-system-codes-where-the-agent-checked-or-acted">2. System codes: where the agent checked or acted</h3>
+<p><strong>Rule:</strong> shared tools have no prefix. Fulfillment systems always take the brand code, so the note shows which brand's route was checked.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>System</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SPY</code></td>
+<td>Shopify (order, timeline, hold)</td>
+</tr>
+<tr>
+<td><code>GRS</code></td>
+<td>Gorgias (ticket history, past tickets)</td>
+</tr>
+<tr>
+<td><code>TRK</code></td>
+<td>Tracking: ParcelPanel or the carrier's local site</td>
+</tr>
+<tr>
+<td><code>RGN</code></td>
+<td>Reign / Phoenix (VIP, subscriptions, charges)</td>
+</tr>
+<tr>
+<td><code>MA-SH</code></td>
+<td>Mamafique: ShiptQuick, checked in ShipHero</td>
+</tr>
+<tr>
+<td><code>MA-ZD</code></td>
+<td>Mamafique: Zendrop (agent changes unpaid orders in the app; paid → /ZD Ticket)</td>
+</tr>
+<tr>
+<td><code>MA-AMZ</code></td>
+<td>Mamafique: Amazon US stock (MF-AMZ form)</td>
+</tr>
+<tr>
+<td><code>VB-LF</code></td>
+<td>VitalBloo: Launch Fulfillment (#cs-vb-lf)</td>
+</tr>
+<tr>
+<td><code>TH-XY</code>, <code>WE-XY</code>, <code>HT-XY</code>, <code>HR-XY</code>, <code>HI-XY</code>, <code>KA-XY</code></td>
+<td>XinYou, per brand</td>
+</tr>
+</tbody>
+</table></div>
+<p>When a new brand or fulfillment route is added, add its code here first.</p>
+<hr />
+<h3 id="codes--3-path-codes-which-process-the-agent-followed">3. Path codes: which process the agent followed</h3>
+<p><strong>Format:</strong> <code>[scope]-[topic]-[number]</code>, plus an optional step: <code>S[step]</code></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it is</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope</td>
+<td>Brand code, <code>AB</code>, <code>XY</code> or <code>OA</code></td>
+<td><code>MA</code></td>
+</tr>
+<tr>
+<td>Topic</td>
+<td>3–4 letters from the topic list below</td>
+<td><code>CXL</code></td>
+</tr>
+<tr>
+<td>Number</td>
+<td>2 digits; one per path within that topic</td>
+<td><code>01</code></td>
+</tr>
+<tr>
+<td>Step (optional)</td>
+<td>The numbered step in the path where the case ended</td>
+<td><code>S3</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Examples:</p>
+<ul>
+<li><code>MA-CXL-01</code>: Mamafique, cancellation, path 01 (e.g. unfulfilled order)</li>
+<li><code>MA-RTN-01 S4</code>: Mamafique return, ended at step 4 (40% offer)</li>
+<li><code>AB-UNS-01</code>: unsubscribe, all brands</li>
+<li><code>OA-SHIP-04</code>: order alert, Shipping Issue Alert, returned to sender</li>
+</ul>
+<h4 id="codes--topic-codes">Topic codes</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Topic</th>
+<th>Code</th>
+<th>Topic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CXL</code></td>
+<td>Cancellation</td>
+<td><code>RTN</code></td>
+<td>Return / refund request</td>
+</tr>
+<tr>
+<td><code>CHG</code></td>
+<td>Change order (size, color, qty, add/remove)</td>
+<td><code>EXC</code></td>
+<td>Exchange</td>
+</tr>
+<tr>
+<td><code>ADR</code></td>
+<td>Address change / address issue</td>
+<td><code>DMG</code></td>
+<td>Damaged item</td>
+</tr>
+<tr>
+<td><code>DLV</code></td>
+<td>Delivery issue: delay, lost, DNR, RTS</td>
+<td><code>WRG</code></td>
+<td>Wrong or missing item</td>
+</tr>
+<tr>
+<td><code>OOS</code></td>
+<td>Out of stock</td>
+<td><code>QLT</code></td>
+<td>Quality / product doesn't work</td>
+</tr>
+<tr>
+<td><code>VIP</code></td>
+<td>VIP membership</td>
+<td><code>UNS</code></td>
+<td>Unsubscribe</td>
+</tr>
+<tr>
+<td><code>ESC</code></td>
+<td>Escalation / high risk (chargeback, BBB, legal, social)</td>
+<td><code>GEN</code></td>
+<td>General info / product question</td>
+</tr>
+<tr>
+<td><code>PHN</code></td>
+<td>Phone handoff</td>
+<td><code>SHIP</code></td>
+<td>Shipping Issue Alert (<code>OA</code> only)</td>
+</tr>
+<tr>
+<td><code>UNF</code></td>
+<td>Unfulfilled order alert (<code>OA</code> only)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>A new topic is added here first, never made up inside a brand page.</p>
+<h4 id="codes--gaps">Gaps</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="codes--3b-template-names">3b. Template names</h3>
+<p>Templates use the same scope codes as paths, so agents see at a glance whether a template is for all brands or one brand.</p>
+<p><strong>Format:</strong> <code>[AB or brand code] | [Topic] – [Situation] – [Step]</code></p>
+<ul>
+<li><code>AB | Cancellation – Whole Order – Unfulfilled – 25% Retention Offer</code></li>
+<li><code>MA | Returns – Too Snug – Exchange Offer</code></li>
+</ul>
+<p>The full list lives in the Template Library (<code>knowledge/templates/</code>). Each template shows which paths use it.</p>
+<hr />
+<h3 id="codes--4-order-alert-codes">4. Order alert codes</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Alert / situation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OA-UNF-01</code></td>
+<td>Unfulfilled order (48+ hrs)</td>
+</tr>
+<tr>
+<td><code>OA-UNF-02</code></td>
+<td>Unfulfilled after hold release (48+ hrs)</td>
+</tr>
+<tr>
+<td><code>OA-UNF-03</code></td>
+<td>VitalBloo unfulfilled 5+ days</td>
+</tr>
+<tr>
+<td><code>OA-HLD-01</code></td>
+<td>Held order, 7 days</td>
+</tr>
+<tr>
+<td><code>OA-ADR-01</code></td>
+<td>P.O. Box shipping address detected</td>
+</tr>
+<tr>
+<td><code>OA-ADR-02</code></td>
+<td>Address validation (error and warning)</td>
+</tr>
+<tr>
+<td><code>OA-ADR-03</code></td>
+<td>VitalBloo possible P.O. Box missed (UniUni risk)</td>
+</tr>
+<tr>
+<td><code>OA-PHN-01</code></td>
+<td>Phone team alert (Helpfully only; retired when the in-house phone team launches)</td>
+</tr>
+<tr>
+<td><code>OA-SHIP-01</code></td>
+<td>Shipping Issue Alert: Ready for pickup</td>
+</tr>
+<tr>
+<td><code>OA-SHIP-02</code></td>
+<td>Shipping Issue Alert: Failed attempt</td>
+</tr>
+<tr>
+<td><code>OA-SHIP-03</code></td>
+<td>Shipping Issue Alert: Failed attempt – Invalid address</td>
+</tr>
+<tr>
+<td><code>OA-SHIP-04</code></td>
+<td>Shipping Issue Alert: Returning / Returned to sender</td>
+</tr>
+<tr>
+<td><code>OA-SHIP-05</code></td>
+<td>Shipping Issue Alert: Exception – Exception</td>
+</tr>
+<tr>
+<td><code>OA-SHIP-06</code></td>
+<td>Shipping Issue Alert: Already delivered or resolved</td>
+</tr>
+</tbody>
+</table></div>
+<p>Social media (Brandwise): <code>SOC-CMT-01</code> comments · <code>SOC-DM-01</code> direct messages · <code>SOC-ESC-01</code> escalating messages (<a href="social.html#overview">social/</a>).</p>
+<hr />
+<h3 id="codes--5-writing-notes-with-codes">5. Writing notes with codes</h3>
+<p>The internal note keeps the format from the Slack and Email Guidelines with two changes: <strong>Action Taken / Path</strong> (what you did, led by the playbook code and step) and a <strong>Checked</strong> line. The link line is <strong>Slack/Reign Link</strong>.</p>
+<pre><code>CA Customer? No
+Concern/s: Cancel request, order unfulfilled
+Action Taken / Path: MA-CXL-01 S3 (25% and 35% declined) → cancelled
+Checked: SPY, MA-SH (not picked yet)
+Slack/Reign Link: [link]
+Status: Closed
+</code></pre>
+<p>Short version for a Slack thread comment:</p>
+<pre><code>OA-SHIP-04 – checked TRK; emailed cx to confirm address for reship: [ticket link]
+</code></pre>
+<p>Rules:</p>
+<ol>
+<li><strong>One Path line per path followed.</strong> If the case moved to another path (e.g. RTS turned into a refund request), list both in order: <code>MA-DLV-03 → MA-RTN-01 S2</code>.</li>
+<li><strong>Add the step</strong> when the path has an offer ladder or the case stopped partway.</li>
+<li><strong>A short reason in brackets</strong> for anything the code can't show: what the customer declined, a judgment call within authority, or an approval link.</li>
+<li><strong>Checked lists every system looked at</strong>, with the result in brackets if it changed the decision.</li>
+<li>The code doesn't replace links. Slack threads, supplier tickets and approvals are still linked.</li>
+</ol>
+<hr />
+<h3 id="codes--6-rules-for-playbook-pages-sop-agent-and-editors">6. Rules for playbook pages (SOP agent and editors)</h3>
+<ol>
+<li><strong>The code is a tag, not the title.</strong> Keep the plain-language title as the heading. Put the code on its own line just under it, e.g. heading <code>Cancel: unfulfilled order</code>, then <code>Code: MA-CXL-01</code>. Agents can still find it with Ctrl+F.</li>
+<li><strong>Steps are numbered</strong> so <code>S#</code> in a note points to one step.</li>
+<li><strong>Codes are never reused.</strong> A retired path stays listed as <code>RETIRED</code> with the date and what replaced it.</li>
+<li><strong>Don't renumber steps in a live path.</strong> Add new steps at the end of the branch, or create a new path code and retire the old one. Old notes must still point to the right step.</li>
+<li><strong>All-brand paths live once</strong> under <code>AB-</code> codes. Brand pages link to them, never copy them.</li>
+<li><strong>Every change is logged</strong> in the page's change log with the date, so QA can check a note against the version in force on the ticket date.</li>
+<li>Gorgias macro names don't change. The codes are for paths and notes, not macros.</li>
+</ol>
+<hr />
+<h3 id="codes--7-rollout-and-qa">7. Rollout and QA</h3>
+<ul>
+<li><strong>Agents adopt the codes gradually.</strong> Full notes in the current format stay valid. A note without a Path or Checked line is not wrong while the codes roll out.</li>
+<li><strong>QA-STANDARD is not final.</strong> It will be finalized once the playbooks are standardized. Until then, QA doesn't score on codes.</li>
+<li><strong>Planned use once final:</strong> QA opens the path code in the note to check the path, offer and step, and the note format includes the Path and Checked lines.</li>
+</ul>
+<hr /></section></main>
+<footer class="wrap foot">CS Hub for the CS team. Questions or a page looks wrong? Ask in #cs-general.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>{
+  // Open a template fold when a link or the address bar points at it.
+  const openTarget = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ behavior: 'instant' }); }
+  };
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+
+  // Copy a template's customer text (its quoted block), not the internal notes around it.
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.copy');
+    if (!b) return;
+    const body = b.closest('.body');
+    const q = [...body.querySelectorAll('blockquote')];
+    const text = (q.length ? q : [body]).map(n => n.innerText.trim()).join('\n\n');
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy by hand'; }
+    setTimeout(() => (b.textContent = 'Copy text'), 1600);
+  });
+
+  // Find on this page: keep only the sections and folds that match, and open matching folds.
+  const q = document.getElementById('q');
+  if (q) {
+    const count = document.createElement('span');
+    count.className = 'count';
+    q.after(count);
+    const folds = [...document.querySelectorAll('details.fold')];
+    const secs = [...document.querySelectorAll('main section')];
+    q.addEventListener('input', () => {
+      const t = q.value.trim().toLowerCase();
+      let n = 0;
+      folds.forEach(f => {
+        const hit = !t || f.textContent.toLowerCase().includes(t);
+        f.classList.toggle('hide', !hit);
+        if (t && hit) { f.open = true; n++; }
+      });
+      secs.forEach(s => s.classList.toggle('hide', !!t && !s.textContent.toLowerCase().includes(t)));
+      count.textContent = t ? `${secs.filter(s => !s.classList.contains('hide')).length} sections` + (folds.length ? `, ${n} templates` : '') : '';
+    });
+  }
+
+  if (window.mermaid) {
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light'
+      || document.documentElement.dataset.theme === 'dark';
+    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral' });
+    mermaid.run({ querySelector: 'pre.mermaid' }).catch(() => {});
+  }
+}
+</script></body></html>

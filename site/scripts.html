@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Phone Scripts Library</title>
+<meta name="claude:search" content="Phone Scripts Library: the CS team&#x27;s private playbook page with paths, steps, codes and links to templates, laid out like an internal handbook with a sticky section bar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"><style>
+/* Palette and type from the VIP playbook pages. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --sunk:#eef0f4; --line:#dde1e8; --fg:#18202c; --muted:#5b6577;
+  --accent:#1f5f8b; --accent-soft:#e4eef6;
+  --l1:#8a6a00; --l1-bg:#fff4cc; --l1-edge:#e0b400;
+  --l2:#a64f00; --l2-bg:#ffe6cf; --l2-edge:#e57a14;
+  --l3:#a3221b; --l3-bg:#fde0dd; --l3-edge:#d6372e;
+  --cz:#b0261d; --cz-bg:#fbdedb;
+  --sz:#1f6b43; --sz-bg:#d9f0e2;
+  --ty:#7a5230; --ty-bg:#f1e4d3;
+  --sc:#5b3fa8; --sc-bg:#ece6fb;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-code:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header.top .wrap{padding-block:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.brandmark{font-weight:700;font-size:16px;margin-right:auto}
+nav.sections{display:flex;flex-wrap:wrap;gap:2px;counter-reset:n}
+nav.sections a{counter-increment:n;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.sections a::before{content:counter(n) " ";font-family:var(--f-code);font-size:11px;opacity:.7}
+nav.sections a:hover,nav.sections a:focus-visible{background:var(--sunk);color:var(--fg);outline:none}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+h2{font-size:22px;display:flex;align-items:baseline;gap:10px}
+h2 .n{font-family:var(--f-code);font-size:13px;color:var(--muted);font-weight:600}
+h3{font-size:15px;font-weight:600}
+section{padding-top:44px;scroll-margin-top:80px}
+.lede{color:var(--muted);max-width:66ch;margin:6px 0 18px}
+p{margin:0}
+code{font-family:var(--f-code);font-size:12.5px;font-weight:600;background:var(--sunk);padding:1px 5px;border-radius:4px}
+.chip{display:inline-block;font-family:var(--f-code);font-size:12px;font-weight:600;line-height:1.6;padding:0 7px;border-radius:5px;background:var(--sunk);color:var(--fg);white-space:nowrap;vertical-align:baseline}
+.l1{--cb:var(--l1-bg);--cf:var(--l1)} .l2{--cb:var(--l2-bg);--cf:var(--l2)} .l3{--cb:var(--l3-bg);--cf:var(--l3)}
+.cz{--cb:var(--cz-bg);--cf:var(--cz)} .sz{--cb:var(--sz-bg);--cf:var(--sz)}
+.ty{--cb:var(--ty-bg);--cf:var(--ty)} .sc{--cb:var(--sc-bg);--cf:var(--sc)} .acc{--cb:var(--accent-soft);--cf:var(--accent)}
+.chip.l1,.chip.l2,.chip.l3,.chip.cz,.chip.sz,.chip.ty,.chip.sc,.chip.acc{background:var(--cb);color:var(--cf)}
+.chip.mix{background:linear-gradient(90deg,var(--cz-bg) 50%,var(--sz-bg) 50%);color:var(--fg)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 13px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--sunk);font-weight:600}
+a{color:var(--accent)}
+.brandmark{text-decoration:none;color:var(--fg)}
+nav.pages{display:flex;flex-wrap:wrap;gap:2px}
+nav.pages a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.pages a[aria-current]{background:var(--accent-soft);color:var(--accent)}
+nav.pages a:hover{background:var(--sunk);color:var(--fg)}
+header.top .wrap.sub{padding-block:0 8px;border-top:1px solid var(--line)}
+header.top .wrap.sub nav.sections{flex-wrap:nowrap;overflow-x:auto;padding-top:6px}
+nav.sections a{white-space:nowrap}
+main section{padding-top:40px}
+main h1{font-size:34px;margin-top:28px}
+main h3{font-size:18px;margin:26px 0 8px}
+main h4{font-size:15.5px;margin:20px 0 6px}
+main h5,main h6{font-size:14.5px;margin:16px 0 6px}
+main p{margin:8px 0}
+main ul,main ol{padding-left:22px;margin:8px 0}
+main li+li{margin-top:3px}
+.src{font-size:12.5px;color:var(--muted)}
+blockquote{margin:12px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:6px 16px}
+pre{overflow-x:auto;background:var(--sunk);border-radius:8px;padding:12px 14px;font-size:13px}
+pre code{background:none;padding:0;font-weight:500}
+pre.mermaid{background:var(--surface);border:1px solid var(--line)}
+.ext{border-bottom:1px dotted var(--muted)}
+.find{padding-top:18px}
+.find input{font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:min(100%,420px)}
+.find input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.find .count{font-size:13px;color:var(--muted);margin-left:10px}
+mark{background:var(--l1-bg);color:var(--fg);border-radius:3px}
+details.fold{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+details.fold summary{cursor:pointer;padding:11px 16px;font-weight:600;font-size:14.5px;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::before{content:"+";font-family:var(--f-code);color:var(--muted);width:12px;flex:none}
+details.fold[open] summary::before{content:"–"}
+details.fold summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+details.fold .body{padding:0 16px 14px 38px}
+details.fold .meta{font-size:13px;color:var(--muted)}
+details.fold blockquote{background:var(--sunk);border:0;border-radius:8px}
+.btn{font:inherit;font-size:13px;font-weight:500;padding:7px 12px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;min-height:36px}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:18px}
+.card{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent)}
+.card span{font-size:13px;color:var(--muted)}
+.foot{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;margin-top:40px}
+.hide{display:none!important}
+@media (max-width:700px){main h1{font-size:28px}}
+[id]{scroll-margin-top:120px}
+</style></head><body>
+<header class="top"><div class="wrap">
+<a class="brandmark" href="index.html">CS Hub</a>
+<nav class="pages" aria-label="Hub sections"><a href="brands.html">Brands</a><a href="toolkit.html" aria-current=page>Toolkit</a><a href="channels.html">Channels &amp; Alerts</a></nav>
+</div><div class="wrap sub"><nav class="pages" aria-label="In this group"><a href="templates.html">Templates</a><a href="scripts.html" aria-current=page>Phone scripts</a><a href="codes.html">Codes</a></nav></div><div class="wrap sub"><nav class="sections" aria-label="Sections"><a href="#overview">Scripts Library (phone)</a><a href="#cancellation">Cancellation scripts</a><a href="#change-order">Change order scripts</a><a href="#address">Address scripts</a><a href="#delivery">Delivery scripts</a><a href="#returns">Returns &amp; refunds scripts</a><a href="#exchange">Exchange scripts</a><a href="#damage">Damaged item scripts</a><a href="#wrong-missing">Wrong or missing item scripts</a><a href="#out-of-stock">Out of stock scripts</a><a href="#product">Product questions scripts (GEN product · QLT)</a><a href="#escalation">Escalation scripts</a><a href="#general">General scripts</a><a href="#phone-basics">Phone basics</a></nav></div></header>
+<main class="wrap"><div class="find"><input type="search" id="q" placeholder="Find on this page (code, template, word)" aria-label="Find on this page"></div><section id="overview"><h2><span class="n">01</span>Scripts Library (phone)</h2><p>What to say on a call, organized by the same topics and path codes as the Template Library (<code>knowledge/templates/</code>). A script and the email template for the same step say the same thing, so a customer hears the same offer on the phone and by email.</p>
+<blockquote>
+<p>✍️ <strong>How we write:</strong> scripts follow the same tone and order as the templates: <a href="templates.html#tone">../templates/TONE.md</a>.</p>
+<p>📞 <strong>Scripts are guides, not word-for-word reads.</strong></p>
+<ul>
+<li>Sound natural. Use the caller's name.</li>
+<li>Listen first. Acknowledge the reason before any offer.</li>
+<li>Say amounts in dollars, not just percentages.</li>
+<li>Never promise what the path doesn't allow. If it needs a supplier or approval, use the handoff line.</li>
+</ul>
+</blockquote>
+<hr />
+<h3 id="overview--topics">Topics</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Code</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phone basics: opening, verification, hold, handoff, close, voicemail</td>
+<td><code>PHN</code></td>
+<td><a href="#phone-basics">phone-basics.md</a></td>
+</tr>
+<tr>
+<td>Cancellation</td>
+<td><code>CXL</code></td>
+<td><a href="#cancellation">cancellation.md</a></td>
+</tr>
+<tr>
+<td>Change order</td>
+<td><code>CHG</code></td>
+<td><a href="#change-order">change-order.md</a></td>
+</tr>
+<tr>
+<td>Address</td>
+<td><code>ADR</code></td>
+<td><a href="#address">address.md</a></td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td><code>DLV</code></td>
+<td><a href="#delivery">delivery.md</a></td>
+</tr>
+<tr>
+<td>Returns</td>
+<td><code>RTN</code></td>
+<td><a href="#returns">returns.md</a></td>
+</tr>
+<tr>
+<td>Exchanges</td>
+<td><code>EXC</code></td>
+<td><a href="#exchange">exchange.md</a></td>
+</tr>
+<tr>
+<td>Damage</td>
+<td><code>DMG</code></td>
+<td><a href="#damage">damage.md</a></td>
+</tr>
+<tr>
+<td>Wrong or missing item</td>
+<td><code>WRG</code></td>
+<td><a href="#wrong-missing">wrong-missing.md</a></td>
+</tr>
+<tr>
+<td>Out of stock</td>
+<td><code>OOS</code></td>
+<td><a href="#out-of-stock">out-of-stock.md</a></td>
+</tr>
+<tr>
+<td>Product questions &amp; quality</td>
+<td><code>GEN</code>, <code>QLT</code></td>
+<td><a href="#product">product.md</a></td>
+</tr>
+<tr>
+<td>General</td>
+<td><code>GEN</code></td>
+<td><a href="#general">general.md</a></td>
+</tr>
+<tr>
+<td>Escalation</td>
+<td><code>ESC</code></td>
+<td><a href="#escalation">escalation.md</a></td>
+</tr>
+<tr>
+<td>Other topics</td>
+<td></td>
+<td>follow the Template Library order</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="overview--how-each-script-looks">How each script looks</h3>
+<blockquote>
+<details class="fold" id="overview--ab--phone--topic--situation"><summary><span>AB | Phone – Topic – Situation</span></summary><div class="body"><p class=meta>Used in: path codes · Can finish on the call? ✅ Yes / ↪️ Handoff</p>
+<p><strong>Say:</strong> "…"</p>
+<ul>
+<li><em>If yes:</em> "…" → what to do</li>
+<li><em>If no:</em> "…" → next script</li>
+</ul>
+</blockquote>
+<p>Naming: <code>[AB, XY or brand code] | Phone – [Topic] – [Situation]</code></p>
+<hr />
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="overview--handoff-line-every-script-that-cant-finish-on-the-call">Handoff line (every script that can't finish on the call)</h3>
+<blockquote>
+<p>"I've passed this to our email team with all the details. They'll follow up by email within 24 hours."</p>
+</blockquote>
+<p>Then post the Phone to Email handoff in #cs-phone-ho.</p>
+<hr /></section><section id="cancellation"><h2><span class="n">02</span>Cancellation scripts (CXL)</h2><blockquote>
+<p><strong>Start here:</strong> check the order status while the caller is on the line, then jump to that section.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Order status</th>
+<th>Go to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not shipped yet</td>
+<td><a href="#cancellation--1-unfulfilled">1. Unfulfilled</a></td>
+</tr>
+<tr>
+<td><strong>VB only:</strong> SO – New / Released</td>
+<td><a href="#cancellation--2-vb-only--so-new--released">2. VB – SO New / Released</a></td>
+</tr>
+<tr>
+<td>Shipped, in transit</td>
+<td><a href="#cancellation--3-shipped">3. Shipped</a></td>
+</tr>
+<tr>
+<td>Already delivered</td>
+<td>Not a cancellation: <a href="#returns">Returns</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Lines for any status (asking the reason, 40% counter, offer accepted) are in <a href="#cancellation--4-any-status">4. Any status</a>.</p>
+</blockquote>
+<p><strong>On every call:</strong> open → acknowledge the reason → explain → offer → confirm. Say amounts in dollars, then pause and let the caller answer.</p>
+<p>Same rules as the templates:</p>
+<ul>
+<li><strong>Not shipped:</strong> 25% → 35% → cancel. Duplicate starts at 35%.</li>
+<li><strong>Shipped, in transit (all brands):</strong> 25% → 35% → 40% if they ask for more → <strong>50% final</strong> (no approval) → refuse or return.</li>
+<li>No offers for medical reasons or miscarriage. California gets one 35% offer.</li>
+<li><strong>High risk Level 3</strong> (bank dispute or chargeback, BBB, regulator, lawyer, false-advertising report) → full refund, no offers, request type <strong>ESC/HR</strong>. A social-media review threat (Level 1) → keep going with the offers. A vague "I'll post this online" (Level 2) → handoff, asked in #cs-general.</li>
+</ul>
+<hr />
+<h3 id="cancellation--1-unfulfilled">1. Unfulfilled</h3>
+<details class="fold" id="cancellation--ab--phone--cancellation--unfulfilled--whole-order"><summary><span>AB | Phone – Cancellation – Unfulfilled – Whole Order</span></summary><div class="body"><p class=meta>Used in: <code>*-CXL-01</code> · Can finish on the call? ✅ Yes (↪️ handoff if MA Zendrop or XinYou must confirm)</p>
+<p><strong>Acknowledge:</strong> "Thanks for letting me know. [Repeat their reason back, e.g. 'So you're not sure it's the right fit yet.']"</p>
+<p><strong>Explain + offer:</strong> "Good news: your order hasn't shipped yet, so I can still cancel it. Before I do, if you'd like to give it a try, I can take <strong>25% off</strong>. That brings it to $[discounted total]. Would that work for you?"</p>
+<ul>
+<li><em>No:</em> "I understand. I'd still love for you to try it, so I can make it <strong>35% off</strong> instead. That's $[refund amount] back, and it ships as planned. Would you like that?"</li>
+<li><em>No again:</em> "No problem at all. I'll cancel it now. The refund of $[amount] goes back to your original payment method, usually within 3–5 business days, and you'll get an email confirmation."</li>
+<li><em>MA Zendrop or XinYou:</em> "I've sent the cancellation to our warehouse team. Our email team will confirm it with your refund details within 24 hours." → handoff.</li>
+</ul>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="cancellation--ab--phone--cancellation--unfulfilled--add-on-items"><summary><span>AB | Phone – Cancellation – Unfulfilled – Add-on Items</span></summary><div class="body"><p class=meta>Used in: <code>*-CXL-04</code> · Can finish on the call? ✅ Yes</p>
+<p><strong>Explain:</strong> "I can see why those were a surprise. They were optional add-ons from the checkout bundle, at a lower price than buying them separately, and add-ons don't show on the confirmation email."</p>
+<p><strong>Offer:</strong> "They haven't shipped, so I can remove them. If you'd like to keep them, I can take <strong>25% off</strong>, which is $[amount] back. Would you like that?"</p>
+<ul>
+<li><em>No:</em> "Since they're already packed with your order at the bundle price, I can make it <strong>35%</strong>, which is $[amount] back. Would that work?"</li>
+<li><em>No again:</em> "No problem. I'll remove them now and refund $[amount]. You'll see it in 3–5 business days, and the rest of your order ships as planned."</li>
+</ul>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="cancellation--ab--phone--cancellation--unfulfilled--duplicate-order"><summary><span>AB | Phone – Cancellation – Unfulfilled – Duplicate Order</span></summary><div class="body"><p class=meta>Used in: <code>*-CXL-05</code> · Can finish on the call? ✅ Yes</p>
+<p><strong>Say:</strong> "I can see the second order, and I understand it wasn't intended. It hasn't shipped, so I can cancel it. Or, if a second supply would be useful, I can take <strong>35% off</strong>, which brings it to $[discounted total]. Which would you prefer?"</p>
+<hr />
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="cancellation--2-vb-only--so-new--released">2. VB only – SO New / Released</h3>
+<details class="fold" id="cancellation--vb--phone--cancellation--so-new--released"><summary><span>VB | Phone – Cancellation – SO New / Released</span></summary><div class="body"><p class=meta>Used in: <code>VB-CXL-02</code> · Can finish on the call? ↪️ Handoff</p>
+<p><strong>Say:</strong> "I've checked your order, and our warehouse has already started preparing it. I want to be upfront: I can't guarantee the cancellation at this stage, but I've sent an urgent request to stop it. Our email team will update you within 24 hours."<br />
+→ Stop request in #cs-vb-lf, handoff in #cs-phone-ho.</p>
+<hr />
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="cancellation--3-shipped">3. Shipped</h3>
+<details class="fold" id="cancellation--ab--phone--cancellation--shipped"><summary><span>AB | Phone – Cancellation – Shipped</span></summary><div class="body"><p class=meta>Used in: <code>*-CXL-03</code>, <code>-04</code>, <code>-05</code> (shipped) · Can finish on the call? ✅ Offers yes · ↪️ refuse/return is a handoff</p>
+<p><strong>Our fault</strong> (wrong item, damaged, late past the delivery window, our error)? Don't make offers: go to that topic's script. Only upset about the shipping fee → refund the shipping fee.</p>
+<p><strong>Acknowledge + explain:</strong> "I'm sorry, I know this isn't what you wanted to hear. Your order has already shipped, so it can no longer be canceled or intercepted; once it's with the carrier, we can't stop it. It should arrive within [delivery timeline], and you can follow it with the tracking link in your shipping email. I'm also making a note to keep an eye on it."</p>
+<p><strong>Offers</strong> (duplicate: start at 35%):</p>
+<ol>
+<li><strong>25%:</strong> "Since you wanted to cancel, I'd like to offer another option. If you keep the order, I can refund <strong>25%</strong>, which is $[amount] back. Would that work?"</li>
+<li><strong>35%:</strong> "Keeping it also saves you the trouble of refusing the package or arranging a return. I can make it <strong>35%</strong>, which is $[amount] back. How does that sound?"</li>
+<li><strong>40%</strong>, only if they ask for more: see <a href="#cancellation--ab--phone--cancellation--40-counter">40% Counter</a>.</li>
+<li><strong>50% final:</strong> "I've looked at what more we can do. Since it's already on its way, I can refund <strong>50%</strong>, which is $[amount], and you keep everything. That's the best offer we can make. Would you like to go with that?"<br />
+- <em>Yes, at any step:</em> see <a href="#cancellation--ab--phone--cancellation--offer-accepted">Offer Accepted</a>.<br />
+- <em>Still wants to cancel:</em> "I understand, and that's completely fine. You can refuse the package when it arrives and it will come back to us, or accept it and request a return. Our email team will send you the details within 24 hours." → handoff.</li>
+</ol>
+<hr />
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="cancellation--4-any-status">4. Any status</h3>
+<details class="fold" id="cancellation--ab--phone--cancellation--ask-for-reason"><summary><span>AB | Phone – Cancellation – Ask for Reason</span></summary><div class="body">
+<p><strong>Say:</strong> "I can help with that. May I ask what made you decide to cancel? If it's something I can fix, I'd like to try."</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="cancellation--ab--phone--cancellation--40-counter"><summary><span>AB | Phone – Cancellation – 40% Counter</span></summary><div class="body">
+<p><strong>When:</strong> they ask for more than the current offer.<br />
+<strong>Say:</strong> "I can't do [their %], but I don't want to leave it there. I can offer <strong>40% off</strong>, which is $[amount] back, and you keep it. Would that work for you?"</p>
+<ul>
+<li><em>Not shipped, asks for more than 40%</em> → handoff (needs approval).</li>
+<li><em>Shipped, declines</em> → 50% final (section 3).</li>
+</ul>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="cancellation--ab--phone--cancellation--offer-accepted"><summary><span>AB | Phone – Cancellation – Offer Accepted</span></summary><div class="body">
+<p><strong>Say:</strong> "Great, I'm glad we found something that works. I've applied the [25% / 35% / 40% / 50%] refund, $[amount]. It shows in 3–5 business days, and you'll get an email confirmation. Is there anything else I can help with today?"</p>
+<hr /><button class="btn copy" type="button">Copy text</button></div></details></section><section id="change-order"><h2><span class="n">03</span>Change order scripts (CHG)</h2><p>Removing add-ons they didn't mean to buy → <a href="#cancellation">Cancellation scripts</a>. New shipping address → <a href="#address">Address scripts</a>.</p>
+<blockquote>
+<p><strong>Start here:</strong> check the order status while the caller is on the line.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Order status</th>
+<th>Go to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not shipped yet</td>
+<td><a href="#change-order--1-unfulfilled">1. Unfulfilled</a></td>
+</tr>
+<tr>
+<td><strong>VB only:</strong> SO – New / Released</td>
+<td><a href="#change-order--2-vb-only--so-new--released">2. VB – SO New / Released</a></td>
+</tr>
+<tr>
+<td>Shipped</td>
+<td><a href="#change-order--3-shipped">3. Shipped</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<hr />
+<h3 id="change-order--1-unfulfilled">1. Unfulfilled</h3>
+<details class="fold" id="change-order--ab--phone--change-order--unfulfilled"><summary><span>AB | Phone – Change Order – Unfulfilled</span></summary><div class="body"><p class=meta>Used in: <code>*-CHG-01</code>, <code>-02</code> · Can finish on the call? ✅ MA leggings, VB · ↪️ MA Zendrop, XinYou, invoices (handoff)</p>
+<p><strong>Say:</strong> "I can help with that. Which item would you like to change, and what size, color or quantity would you like instead?"</p>
+<ul>
+<li><strong>Read the change back:</strong> "So that's [item] from [old] to [new], is that right?"</li>
+<li><em>Fewer items:</em> "Done. I've refunded $[amount] for the difference; it shows in 3–5 business days."</li>
+<li><em>Swap, agent can update:</em> "Done. Your order is updated and you'll get tracking by email once it ships."</li>
+<li><em>More items:</em> "I'll send you an invoice by email for the extra item(s). Your current order keeps going so it isn't delayed, and the extra ships separately once it's paid." → handoff.</li>
+<li><em>Fulfillment team must confirm:</em> "I've put your order on hold and sent the change to our warehouse team. Our email team will confirm within 24 hours." → handoff.</li>
+</ul>
+<hr />
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="change-order--2-vb-only--so-new--released">2. VB only – SO New / Released</h3>
+<details class="fold" id="change-order--vb--phone--change-order--so-new--released"><summary><span>VB | Phone – Change Order – SO New / Released</span></summary><div class="body"><p class=meta>Used in: <code>VB-CHG-04</code> · Can finish on the call? ↪️ Handoff</p>
+<p><strong>Say:</strong> "Your order is already being prepared, so I can't guarantee the change, but I've sent an urgent request to stop it. Our email team will update you within 24 hours."<br />
+→ Stop request in #cs-vb-lf, handoff in #cs-phone-ho.</p>
+<hr />
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="change-order--3-shipped">3. Shipped</h3>
+<details class="fold" id="change-order--ab--phone--change-order--shipped"><summary><span>AB | Phone – Change Order – Shipped</span></summary><div class="body"><p class=meta>Used in: <code>*-CHG-03</code> · Can finish on the call? ✅ Yes</p>
+<p><strong>Say:</strong> "Your order has already shipped, so we can't change it anymore. You can follow it with the tracking link in your shipping email."</p>
+<ul>
+<li><em>Swap:</em> "Once it arrives, if the size or color isn't right, contact us and we'll help with an exchange."</li>
+<li><em>More items:</em> "You're welcome to place a new order for the extra items."</li>
+<li><em>Doesn't want it:</em> go to the <a href="#cancellation--3-shipped">Cancellation script, Shipped</a>.</li>
+</ul>
+<hr /><button class="btn copy" type="button">Copy text</button></div></details></section><section id="address"><h2><span class="n">04</span>Address scripts (ADR)</h2><blockquote>
+<p><strong>Start here:</strong> check the order status while the caller is on the line.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Go to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not shipped yet</td>
+<td><a href="#address--1-unfulfilled">1. Unfulfilled</a></td>
+</tr>
+<tr>
+<td><strong>VB only:</strong> SO – New / Released</td>
+<td><a href="#address--2-vb-only--so-new--released">2. VB – SO New / Released</a></td>
+</tr>
+<tr>
+<td>Shipped</td>
+<td><a href="#address--3-shipped">3. Shipped</a></td>
+</tr>
+<tr>
+<td>Billing address</td>
+<td><a href="#address--4-billing">4. Billing</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<hr />
+<h3 id="address--1-unfulfilled">1. Unfulfilled</h3>
+<details class="fold" id="address--ab--phone--address--unfulfilled"><summary><span>AB | Phone – Address – Unfulfilled</span></summary><div class="body"><p class=meta>Used in: <code>*-ADR-01</code> · Can finish on the call? ✅ MA leggings, VB · ↪️ MA Zendrop, XinYou (handoff)</p>
+<p><strong>Say:</strong> "I can help with that. Can I get the complete new address, including any apartment or unit number, and a phone number?"</p>
+<ul>
+<li><strong>Read it back</strong> word for word and check it before submitting.</li>
+<li><em>Agent can update:</em> "Done, your order will ship to [address]. You'll get tracking by email once it ships."</li>
+<li><em>Fulfillment team must confirm:</em> "I've put your order on hold and sent the new address to our warehouse team. Our email team will confirm within 24 hours." → handoff.</li>
+</ul>
+<hr />
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="address--2-vb-only--so-new--released">2. VB only – SO New / Released</h3>
+<details class="fold" id="address--vb--phone--address--so-new--released"><summary><span>VB | Phone – Address – SO New / Released</span></summary><div class="body"><p class=meta>Used in: <code>VB-ADR-02</code> · Can finish on the call? ↪️ Handoff</p>
+<p><strong>Say:</strong> "Your order is already being prepared, so I can't guarantee the change, but I've sent an urgent request to stop it. Can I get the complete new address? Our email team will update you within 24 hours."<br />
+→ Stop request in #cs-vb-lf, handoff in #cs-phone-ho.</p>
+<hr />
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="address--3-shipped">3. Shipped</h3>
+<details class="fold" id="address--ab--phone--address--shipped"><summary><span>AB | Phone – Address – Shipped</span></summary><div class="body"><p class=meta>Used in: <code>*-ADR-03</code> · Can finish on the call? ✅ Yes</p>
+<p><strong>Say:</strong> "Your order has already shipped, so we can't change the address on our end. The courier is [Courier Name], and you can call them at [contact] with tracking number [number] to ask for a redirect. They decide whether they can, so it isn't guaranteed. If someone is at the original address, you can also ask them to hold it for you."</p>
+<ul>
+<li><em>Wants it in writing:</em> send <strong>AB | Address – Change – Shipped – Contact Courier</strong> by email.</li>
+</ul>
+<hr />
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="address--4-billing">4. Billing</h3>
+<details class="fold" id="address--ab--phone--address--billing"><summary><span>AB | Phone – Address – Billing</span></summary><div class="body">
+<p><strong>Say:</strong> "We can't change the billing address once an order is placed, but it doesn't affect delivery. Your order still ships to the shipping address. Would you like me to check the shipping address too?"</p>
+<hr /><button class="btn copy" type="button">Copy text</button></div></details></section><section id="delivery"><h2><span class="n">05</span>Delivery scripts (DLV)</h2><blockquote>
+<p><strong>Start here:</strong> open the tracking while the caller is on the line, then go to the status it shows.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tracking shows</th>
+<th>Go to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not shipped / label only</td>
+<td><a href="#delivery--1-not-moving-yet">1. Not moving yet</a></td>
+</tr>
+<tr>
+<td>Moving</td>
+<td><a href="#delivery--2-in-transit">2. In transit</a></td>
+</tr>
+<tr>
+<td>No scan for days / lost</td>
+<td><a href="#delivery--3-no-movement-or-lost">3. No movement or lost</a></td>
+</tr>
+<tr>
+<td>Failed attempt, pickup, returning</td>
+<td><a href="#delivery--4-delivery-problem">4. Delivery problem</a></td>
+</tr>
+<tr>
+<td>Delivered but not received</td>
+<td><a href="#delivery--5-dnr">5. DNR</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<ul>
+<li><strong>Refund asked instead of a reship</strong> → free reship first, plus: MA leggings and VB → one free item or SPECIAL25, their choice; XinYou and MA Zendrop items → SPECIAL25 only. Declined → refund.</li>
+<li><strong>Late</strong> = past the delivery window (XinYou: after the 13th business day). Goodwill only if they ask: shipping-fee refund, or $10 store credit if shipping was free.</li>
+<li><strong>Level 3 high risk</strong> (bank, dispute, BBB, regulator, lawyer, false advertising) → full refund, no offers (see <a href="#escalation">Escalation</a>).</li>
+</ul>
+<hr />
+<h3 id="delivery--1-not-moving-yet">1. Not moving yet</h3>
+<details class="fold" id="delivery--ab--phone--delivery--not-shipped--label-only"><summary><span>AB | Phone – Delivery – Not Shipped / Label Only</span></summary><div class="body"><p class=meta>Used in: <code>*-DLV-01</code>, <code>-02</code> · Can finish on the call? ✅ Yes (↪️ if past processing time or 48h+ with no scan)</p>
+<p><strong>Say:</strong> "Your order is [still being prepared / packed and waiting for the carrier to pick it up]. You'll get an email with tracking as soon as it moves, usually within [1–3 business days / 24–48 hours]."</p>
+<ul>
+<li><em>Past that time:</em> "I'm going to check this with our fulfillment team. Our email team will update you within 24 hours." → handoff.</li>
+</ul>
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="delivery--2-in-transit">2. In transit</h3>
+<details class="fold" id="delivery--ab--phone--delivery--in-transit"><summary><span>AB | Phone – Delivery – In Transit</span></summary><div class="body"><p class=meta>Used in: <code>*-DLV-03</code> · Can finish on the call? ✅ Yes</p>
+<p><strong>Say:</strong> "Your package is with [courier]. The latest update shows [status] in [location] on [date]. Tracking doesn't update at every stop, so that's normal. You should see 'Out for Delivery' when it's close."</p>
+<ul>
+<li><em>Late:</em> "I'm sorry it's taking longer than expected, and I understand that's frustrating. It's still moving, and I'm making a note for our team to keep an eye on it until it reaches you."</li>
+<li><em>Asks for goodwill, or upset about the shipping fee:</em> "I completely understand. As a thank-you for your patience, I'll [refund your shipping fee of $[amount] / add a $10 store credit to your account for your next order]." <em>(Not offered up front.)</em></li>
+<li><em>MA, still unhappy:</em> "As a thank-you for your patience, here's 10% off your next order with code MAMA10." Still upset → "I've also added a $10 store credit to your account." (CS Order Request.)</li>
+<li><em>XinYou, international:</em> "It shipped from our international warehouse, so tracking can be quiet until it clears customs. After that it usually arrives in 3–5 business days."</li>
+<li><em>XinYou, charged customs duties:</em> "You shouldn't have to pay that, and I'm sorry for the surprise. Please email us a photo of the receipt, and we'll get it refunded once our shipping team confirms." → handoff.</li>
+</ul>
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="delivery--3-no-movement-or-lost">3. No movement or lost</h3>
+<details class="fold" id="delivery--ab--phone--delivery--no-movement-or-lost"><summary><span>AB | Phone – Delivery – No Movement or Lost</span></summary><div class="body"><p class=meta>Used in: <code>*-DLV-04</code> · Can finish on the call? ✅ 3–4 days / lost reship · ↪️ 5+ days check</p>
+<p><strong>Say:</strong></p>
+<ul>
+<li><em>3–4 days:</em> "There's no new scan for a few days, which happens between facilities. We're monitoring it."</li>
+<li><em>5+ days:</em> "I'm asking our fulfillment team to check it with the carrier. Our email team will update you within 24 hours." → handoff.</li>
+<li><em>Lost (10+ days, confirmed):</em> "I'm sorry, your package looks lost. We'll send a replacement free of charge. Is [address] still correct?"</li>
+<li><em>Wants a refund:</em> "I understand. Before we go that route, I'd like to make it right: we'll send a free replacement, and [MA leggings / VB: you can choose a free [item / bag] with it, or a code for 25% off your next order] [XinYou / Zendrop: I'll add a code for 25% off your next order]. Would that work for you?" → declines → refund (handoff if the agent can't refund). <em>MA Zendrop / XinYou items:</em> "I've sent your refund request to our warehouse team; our email team will confirm it as soon as it's processed." → handoff (refund once the supplier refunds us).</li>
+</ul>
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="delivery--4-delivery-problem">4. Delivery problem</h3>
+<details class="fold" id="delivery--ab--phone--delivery--failed-pickup-or-returning"><summary><span>AB | Phone – Delivery – Failed, Pickup or Returning</span></summary><div class="body"><p class=meta>Used in: <code>*-DLV-05</code> · Can finish on the call? ✅ Yes</p>
+<p><strong>Say:</strong></p>
+<ul>
+<li><em>Failed attempt:</em> "The courier tried to deliver but couldn't [reason]. Please call [courier] at [number] with tracking [number] to arrange redelivery, so it isn't sent back."</li>
+<li><em>Pickup:</em> "It's waiting for you at [facility]. Bring a photo ID and your tracking number. They only hold it for a limited time."</li>
+<li><em>Returning:</em> "It's on its way back to us. We'll resend it free of charge. Can I confirm the full address, including any unit number?"</li>
+</ul>
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="delivery--5-dnr">5. DNR</h3>
+<details class="fold" id="delivery--ab--phone--delivery--delivered-not-received"><summary><span>AB | Phone – Delivery – Delivered Not Received</span></summary><div class="body"><p class=meta>Used in: <code>*-DLV-06</code> · Can finish on the call? ✅ Stages 1–2 · ↪️ Stage 3 (claim copy comes by email)</p>
+<p><strong>Check the proof of delivery and the address first.</strong></p>
+<ul>
+<li><em>POD doesn't match the address:</em> "I'm sorry, the delivery photo isn't at your address, so this one's on the carrier. We'll send a free replacement. Is [address] still correct?"</li>
+<li><strong>Stage 1, POD matches:</strong> "I'm sorry you haven't got it, I know that's worrying. Tracking shows it was delivered on [date] at [location]. Could you check around the door, with neighbors or your building manager, and your mailbox? If it doesn't turn up, please contact [courier], since only they can trace where it was left."</li>
+<li><strong>Stage 2, still missing and upset:</strong> "I understand, and I'd like to make this right. As a one-time courtesy, we'll send a replacement at no cost. Is [address] still correct?" → CS Order Request (MA Zendrop: /ZD Ticket; XinYou: supplier ticket).</li>
+<li><strong>Stage 3, wants a refund:</strong> "I can help with that. The next step is a missing-package claim with [courier]. Once you email us a copy or the claim number, we'll process your refund." → handoff.</li>
+<li><em>California:</em> reship or refund, their choice, no claim needed.</li>
+</ul>
+<hr /><button class="btn copy" type="button">Copy text</button></div></details></section><section id="returns"><h2><span class="n">06</span>Returns &amp; refunds scripts (RTN)</h2><blockquote>
+<p><strong>Start here:</strong> ask the reason, then go to the brand.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Caller</th>
+<th>Go to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Any brand: refund not received, return not shipped yet</td>
+<td><a href="#returns--1-all-brands">1. All brands</a></td>
+</tr>
+<tr>
+<td>Mamafique</td>
+<td><a href="#returns--2-mamafique">2. Mamafique</a></td>
+</tr>
+<tr>
+<td>VitalBloo</td>
+<td><a href="#returns--3-vitalbloo">3. VitalBloo</a></td>
+</tr>
+<tr>
+<td>TrueHealthic</td>
+<td><a href="#returns--4-truehealthic">4. TrueHealthic</a></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<p>Damaged, wrong or missing item → not a return: use <code>DMG</code> / <code>WRG</code>. Miscarriage → no offers. Bank, dispute or chargeback (threatened or filed), BBB, regulator, lawyer or false-advertising report → Level 3: full refund, no offers (see <code>ESC</code>). California → one 35% offer, then honor it. Above 40% → handoff (needs approval).</p>
+<hr />
+<h3 id="returns--1-all-brands">1. All brands</h3>
+<details class="fold" id="returns--ab--phone--returns--ask-reason--40-final"><summary><span>AB | Phone – Returns – Ask Reason + 40% Final</span></summary><div class="body"><p class=meta>Used in: <code>*-RTN</code> step 1 and last offer · Can finish on the call? ✅ Yes</p>
+<p><strong>Say:</strong> "I'm sorry it didn't work out. Can you tell me what's wrong with it, so I can find the best option for you?"</p>
+<ul>
+<li><em>Asks for more than the current offer:</em> "I can't do [their %], but I checked with my supervisor and our best offer is <strong>40% back</strong>, which is $[amount], and you keep it. Would that work?"</li>
+<li><em>Yes:</em> "Great, I've processed that. It shows in 3–5 business days, and you'll get an email confirmation."</li>
+</ul>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="returns--ab--phone--refund--not-received"><summary><span>AB | Phone – Refund – Not Received</span></summary><div class="body"><p class=meta>Used in: <code>AB-RTN</code> refund follow-up · Can finish on the call? ✅ Under 5 business days · ↪️ 5 or more</p>
+<p><strong>Say:</strong></p>
+<ul>
+<li><em>Under 5 business days:</em> "The refund of $[amount] was sent on [date]. Banks usually take 3–5 business days to post it. If it isn't there by [date], call us back."</li>
+<li><em>5 or more:</em> "I'm opening an investigation with our payments team. Our email team will update you within 24 hours." → handoff.</li>
+</ul>
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="returns--2-mamafique">2. Mamafique</h3>
+<details class="fold" id="returns--ma--phone--returns--comfort-guarantee"><summary><span>MA | Phone – Returns – Comfort Guarantee</span></summary><div class="body"><p class=meta>Used in: <code>MA-RTN</code> · Can finish on the call? ✅ Educate and offers · ↪️ Exchange, label or return</p>
+<p><strong>Check first:</strong> within <strong>45 days of delivery</strong>? Sale item? (Final sale → offer a 15% code with free shipping.)</p>
+<p><strong>Say:</strong></p>
+<ol>
+<li><em>Educate (by reason):</em> "[Fit tip from the template for too large / snug / long / thin / itchy / material]."</li>
+<li><em>Free exchange:</em> "Every Mamafique order has our Comfort Guarantee, so we can swap it for a different size or style at no cost. Would you like that?" → <em>Yes:</em> "Our email team will send the exchange details within 24 hours." → handoff.</li>
+<li><em>25% keep-it:</em> "If you'd rather keep it, I can refund <strong>25%</strong>, $[amount], and you don't send anything back."</li>
+<li><em>Still wants to return:</em> "No problem. [Leggings: Our email team will send a return label; the fee is $5 for one item or $4 each for two or more.] [Other items: You can keep them and we'll refund the order minus the processing fee.]" → handoff.<br />
+- <em>Over 45 days:</em> "I'm sorry, the order is past our 45-day window, so I can't accept a return."</li>
+</ol>
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="returns--3-vitalbloo">3. VitalBloo</h3>
+<details class="fold" id="returns--vb--phone--returns--not-effective--mbg"><summary><span>VB | Phone – Returns – Not Effective / MBG</span></summary><div class="body"><p class=meta>Used in: <code>VB-RTN-02</code> · Can finish on the call? ✅ Educate and offers · ↪️ MBG review, free bag, return</p>
+<p><strong>Say:</strong></p>
+<ol>
+<li>"Methylene blue works at the cellular level, so results build over 4–6 weeks of daily use. How long have you taken it, and how many bags are finished and unopened?"</li>
+<li><em>One bag only:</em> "Since one bag may not be enough time, we can send another bag free. Our email team will set that up within 24 hours." → handoff.</li>
+<li><em>Early:</em> "We'd suggest giving it more time. To help, I can refund <strong>25%</strong> and you keep it." → <em>No:</em> "I can go to <strong>35%</strong>." → asks more → 40% (section 1).</li>
+<li><em>60 days, 2+ bags finished:</em> "Our money-back guarantee needs timestamped photos from days 0, 15, 30, 45 and 60. Our email team will send the details within 24 hours." → handoff.</li>
+</ol>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="returns--vb--phone--returns--no-issue-medical-coa"><summary><span>VB | Phone – Returns – No Issue, Medical, COA</span></summary><div class="body"><p class=meta>Used in: <code>VB-RTN-03</code>, <code>-04</code>, <code>-06</code> · Can finish on the call? ✅ Offers · ↪️ Return</p>
+<p><strong>Say:</strong></p>
+<ul>
+<li><em>No issue:</em> "Since nothing's wrong with the product, it isn't covered for return, but I can refund <strong>25%</strong> and you keep it." → <strong>35%</strong> → return.</li>
+<li><em>Medical reason:</em> "We recommend checking with a doctor before starting any supplement, so medical reasons aren't covered. I can offer a one-time <strong>15%</strong> courtesy refund."</li>
+<li><em>COA:</em> "Supplements are made under FDA cGMP rules; a batch COA isn't required and we can't provide one yet. I can refund <strong>25%</strong> and you keep it." → <strong>35%</strong>.</li>
+<li><em>Return:</em> "Unopened bags can come back within 14 days of delivery. Return shipping is your cost, about $8–$12 if you'd like our label, plus a processing fee. Our email team will send instructions within 24 hours." → handoff.</li>
+<li><em>Over 14 days:</em> "I'm sorry, it's past our 14-day window." → pushes back → 15% goodwill.</li>
+</ul>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="returns--vb--phone--returns--adverse-reaction"><summary><span>VB | Phone – Returns – Adverse Reaction</span></summary><div class="body"><p class=meta>Used in: <code>VB-RTN-05</code> · Can finish on the call? ↪️ Handoff</p>
+<p><strong>Say:</strong> "I'm sorry you felt unwell. Please stop taking it, and see your doctor if it doesn't settle."</p>
+<ul>
+<li><em>Mentioned only, no refund asked:</em> "Thank you for letting us know. I've noted it for our quality team." Close.</li>
+<li><em>Mild, wants a refund:</em> "Our email team will email you within 24 hours for a photo of the bags with the batch code. Any <strong>unopened</strong> bags can then come back, and we'll refund them minus a $4 processing fee per item." → handoff.</li>
+<li><em>Severe or clear reaction:</em> "Can you tell me how many you took, when symptoms started, and whether you take other supplements? Our team will review it with our quality partners and email you within 24 hours. We'll refund your order in full once any unopened bags are back." → handoff. Medical emergency → tag Steve.</li>
+</ul>
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="returns--4-truehealthic">4. TrueHealthic</h3>
+<details class="fold" id="returns--th--phone--returns--not-effective-medical-coa"><summary><span>TH | Phone – Returns – Not Effective, Medical, COA</span></summary><div class="body"><p class=meta>Used in: <code>XY-RTN-03</code> (TH1–TH5), <code>TH-RTN-02</code> · Can finish on the call? ✅ Offers and keep-with-fee · ↪️ MBG review</p>
+<p><strong>Never</strong> name the supplier or the country. TH items are <strong>never shipped back</strong>.</p>
+<p><strong>Say:</strong></p>
+<ul>
+<li><em>Not effective or the guarantee:</em> educate line as VitalBloo, then ask how many bags they finished and how many are unopened. Photo needed → "Our email team will email you within 24 hours for a quick photo of the bags." → handoff (XY-RTN-03 TH1).</li>
+<li><em>Part used (under ~2 bags):</em> <strong>25%</strong> → <strong>35%</strong> (40% if asked) → declined: "It hasn't had the full time yet, so we'll refund the unopened bags minus a processing fee of $5 each, or $4 each for two or more, and you can keep them." The guarantee covers finished bags only.</li>
+<li><em>About 2 bags or more finished:</em> "Results vary from person to person; we'd be happy to send you one more bag free." Declined → handoff for the photo, then the full refund of the finished bags.</li>
+<li><em>Medical reason:</em> "Medical reasons aren't covered, but I can offer a one-time <strong>15%</strong> courtesy refund."</li>
+<li><em>COA:</em> "We can't provide a batch COA right now. I can refund <strong>25%</strong> and you keep it." → <strong>35%</strong> → <strong>40%</strong>.</li>
+<li><em>Still wants a refund (last step):</em> "You don't need to send anything back. We'll refund the order minus a processing fee of $5 per item, or $4 each for two or more, and you can keep it. It shows in 2–3 business days, then your bank may take a few more." → process.</li>
+<li><em>Felt unwell:</em> "Please stop taking it and follow your doctor's advice." Mentioned only → close. Wants a refund → "Our email team will email you within 24 hours for a batch-code photo. You keep the items; we'll refund the unopened ones minus a processing fee of $5 per item, or $4 each for two or more." → handoff. Severe → full refund.</li>
+<li><em>Upset it shipped from abroad:</em> "It shipped from our international warehouse; the product and its quality are the same." → then the ladder above.</li>
+</ul>
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="returns--5-xinyou-brands-ht-hr-hi-ka-th-we">5. XinYou brands (HT, HR, HI, KA, TH, WE)</h3>
+<details class="fold" id="returns--xy--phone--returns--by-reason"><summary><span>XY | Phone – Returns – By Reason</span></summary><div class="body"><p class=meta>Used in: <code>XY-RTN-01</code> to <code>-05</code> · Can finish on the call? ✅ Offers and refunds · ↪️ Lot photo (reaction)</p>
+<p>Nothing is ever shipped back. Pick the path by what the customer says; details in <a href="templates.html#returns--5-xinyou-brands-xy">templates/returns.md, section 5</a>.</p>
+<p><strong>Say:</strong></p>
+<ul>
+<li><em>Not as advertised (A):</em> explain how the product is meant to be used → <strong>25%</strong> → <strong>35%</strong> → "I'll refund your order in full, and you can keep it."</li>
+<li><em>Preference (B):</em> "I can refund <strong>25%</strong> and you keep it." → <strong>35%</strong> → asks for more → <strong>40%</strong> → "We'll refund the order minus a $4 processing fee per item, and you can keep it."</li>
+<li><em>Cites the guarantee, within the window (C):</em> "Of course. I'll refund your order in full, and there's nothing to send back." (HT, HR, HI 99 days; KA 90.) <strong>TrueHealthic:</strong> section 4.</li>
+<li><em>Wellvi, not working or the guarantee (30 days):</em> "I'm sorry it hasn't worked for you. Supplements work differently for everyone, and that doesn't mean anything is wrong with it. How long have you taken it, and how many have you finished?" → <strong>25%</strong> → <strong>35%</strong> (40% if asked) → part used: "We'll refund the unopened ones minus a $4 processing fee each, and you can keep them." All finished: "I'd be happy to send you one more free." → declined → "I'll go ahead and request a refund for the ones you finished."</li>
+<li><em>Bracelet skin reaction:</em> "Please take it off. We'll refund it minus a $4 processing fee, and you can keep it."</li>
+</ul><button class="btn copy" type="button">Copy text</button></div></details></section><section id="exchange"><h2><span class="n">07</span>Exchange scripts (EXC)</h2><details class="fold" id="exchange--ma--phone--exchange"><summary><span>MA | Phone – Exchange</span></summary><div class="body"><p class=meta>Used in: <code>MA-EXC-01</code>, <code>-02</code> · Can finish on the call? ✅ Keep-original exchanges (submit the CS Exchange Request) · ↪️ Return-first (label by email)</p>
+<p><strong>Check first:</strong> exchanged before? (Yes → final sale.) Within 45 days of delivery? Sale item?</p>
+<p><strong>Say:</strong></p>
+<ol>
+<li><em>Educate:</em> "[Fit tip for their concern]. If it still isn't right, we'll exchange it for free."</li>
+<li><em>Details:</em> "Which item, size and color would you like? You can pick anything from the collection, and there's no cost or price difference."</li>
+<li><em>Zendrop item or 1 pair of leggings:</em> "You can keep the original. I've placed your exchange order, and you'll get tracking by email when it ships." → submit the CS Exchange Request in #cs-ma-exchanges.</li>
+<li><em>2+ pairs of leggings:</em> "We'll need the originals back first. Our email team will send a free return label within 24 hours, and your new items ship as soon as the tracking shows they're on their way back." → handoff.<br />
+- <em>Exchanged before:</em> "I see this item was already exchanged on [date], so it's final sale and can't be exchanged again. Can I help with the fit?"<br />
+- <em>Wants extra items:</em> "An exchange keeps the same quantity. I can set up a new order for the extra item and send you an invoice."</li>
+</ol><button class="btn copy" type="button">Copy text</button></div></details></section><section id="damage"><h2><span class="n">08</span>Damaged item scripts (DMG)</h2><details class="fold" id="damage--ab--phone--damaged-item"><summary><span>AB | Phone – Damaged Item</span></summary><div class="body"><p class=meta>Used in: <code>*-DMG-01</code> to <code>-03</code> · Can finish on the call? ↪️ Handoff (photos are needed)</p>
+<p><strong>Say:</strong> "I'm so sorry it arrived [damaged / expired]. [Supplements: Please don't use it.] To sort this out, we need a few photos: the damage, the product label [and batch code], and the outer box. Our email team will send you a message within 24 hours. Just reply with the photos, and once they're confirmed we'll send a free replacement. You can keep the item."</p>
+<ul>
+<li><em>Only the box is damaged, the item is fine:</em> "I'm sorry the box took a knock on the way. I'm glad the [item] itself is fine, so you can go ahead and use it. I've noted it for our warehouse team." Close.</li>
+<li><em>Wants a refund instead:</em> "I understand. Before we go that way, I'd like to offer the replacement free of charge, and [US-based, MA leggings and VitalBloo: either one free [item / bag] with it, or code SPECIAL25 for 25% off your next order] [China-based, XinYou brands and MA Zendrop items: code SPECIAL25 for 25% off your next order] as a thank-you for your patience. If you'd still prefer a refund, we'll refund it in full once the photos are confirmed." → handoff.</li>
+</ul>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="damage--ma--phone--wear-and-tear"><summary><span>MA | Phone – Wear and Tear</span></summary><div class="body"><p class=meta>Used in: <code>MA-DMG-04</code> · Can finish on the call? ↪️ Handoff (photos are needed)</p>
+<p><strong>Check first:</strong> within <strong>45 days of delivery</strong>? Over 45 days → not covered; the 15% courtesy only with Steve's approval.</p>
+<p><strong>Say:</strong> "I'm sorry about your [leggings]. Could you email us a photo of the [hole / tear]? Our email team will reach out within 24 hours. For small repairs we usually offer 15% back so you can have it stitched, and if it's a clear defect we'll replace it for free."</p><button class="btn copy" type="button">Copy text</button></div></details></section><section id="wrong-missing"><h2><span class="n">09</span>Wrong or missing item scripts (WRG)</h2><details class="fold" id="wrong-missing--ab--phone--wrong-item"><summary><span>AB | Phone – Wrong Item</span></summary><div class="body"><p class=meta>Used in: <code>*-WRG-01</code> · Can finish on the call? ↪️ Handoff (photos are needed)</p>
+<p><strong>Say:</strong> "I'm sorry you got the wrong item. Our email team will send you a message within 24 hours. Please reply with a photo of what you received and of the labels, and we'll send the correct item at no cost. You can keep the one you got." <em>(MA, 2+ wrong leggings: "We'll send a free return label for those, and ship the right ones as soon as yours are on the way back.")</em></p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="wrong-missing--ab--phone--missing-item"><summary><span>AB | Phone – Missing Item</span></summary><div class="body"><p class=meta>Used in: <code>*-WRG-02</code>, <code>-03</code> · Can finish on the call? ✅ Ships separately / bundle check · ↪️ Confirmed missing</p>
+<p><strong>Check first:</strong> is it a line item on the order? Did it ship separately?</p>
+<p><strong>Say:</strong></p>
+<ul>
+<li><em>Ships separately (MA mixed order):</em> "Good news, nothing's missing. Your [item] ships separately from our international warehouse. Here's its tracking: [number]. It usually arrives 3–10 business days after shipping."</li>
+<li><em>Bundle not applied:</em> "The Buy 2 Get 1 option wasn't selected at checkout, so the free item wasn't added. As a one-time courtesy, we'll send it for free." → handoff.</li>
+<li><em>Missing:</em> "I'm sorry about that. Our email team will email you within 24 hours. Please reply with a photo of what you received and the packing slip, and we'll send the missing item for free." → handoff.</li>
+<li><em>Wants a refund instead (wrong or missing):</em> use the replacement offer line in <a href="#damage--ab--phone--damaged-item">Damaged item</a>.</li>
+</ul>
+<p><strong>After the call:</strong> a wrong or missing item is always reported to the shipper or supplier. See <a href="templates.html#wrong-missing">templates/wrong-missing.md</a>.</p><button class="btn copy" type="button">Copy text</button></div></details></section><section id="out-of-stock"><h2><span class="n">10</span>Out of stock scripts (OOS)</h2><details class="fold" id="out-of-stock--ma--phone--out-of-stock"><summary><span>MA | Phone – Out of Stock</span></summary><div class="body"><p class=meta>Used in: <code>MA-OOS-01</code> · Can finish on the call? ✅ Offers and choice · ↪️ Swap, credit and backup-stock requests go through the same Slack forms</p>
+<p><strong>Check first:</strong> the order is held for stock, and the restock date from the ShiptQuick team.</p>
+<p><strong>Say:</strong></p>
+<ol>
+<li>"Your order hasn't shipped yet because the [item/size] is out of stock. We expect it back around [restock date]. You can wait, or swap to a size or style that ships now at no extra cost. Which would you prefer?"</li>
+<li><em>Wants to cancel:</em> "I understand. Before that, I can add a <strong>$10 store credit</strong> if you're happy to wait."</li>
+<li><em>Still no:</em> "Let me check one more thing… we have some remaining stock. I can ship it now and you'd have it in 3–5 business days. Shall I go ahead?" <em>(Never mention Amazon.)</em></li>
+<li><em>Still no:</em> "Last option: a <strong>$15 store credit</strong> and we ship it now from that stock. If you'd still rather cancel, I'll take care of it."</li>
+<li><em>Cancel:</em> "No problem, I'll cancel it now. The refund goes back to your original payment method in 3–5 business days."</li>
+</ol><button class="btn copy" type="button">Copy text</button></div></details></section><section id="product"><h2><span class="n">11</span>Product questions scripts (GEN product · QLT)</h2><details class="fold" id="product--xy--phone--where-is-it-made"><summary><span>XY | Phone – Where Is It Made</span></summary><div class="body"><p class=meta>Used in: <code>XY-GEN-01</code> · Can finish on the call? ✅ Yes</p>
+<p><strong>Say:</strong> "We're a US-based company, and our products are made in FDA-registered, GMP-certified facilities by approved manufacturing partners. Orders ship from our international warehouse."</p>
+<ul>
+<li><em>Insists on the country:</em> "Our partners are global, including facilities in Asia, and all of them follow the same GMP quality standards." <em>(Never say China.)</em></li>
+<li><em>Unhappy about it:</em> "I'm sorry this wasn't clearer. I can refund 25% and you keep the product." → TH ladder.</li>
+</ul>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="product--vb--phone--where-is-it-made"><summary><span>VB | Phone – Where Is It Made</span></summary><div class="body"><p class=meta>Used in: <code>VB-GEN-01</code> · Can finish on the call? ✅ Yes</p>
+<p><strong>Say:</strong> "It's made in the USA under cGMP standards and ships from our facility in Springville, Utah."</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="product--ab--phone--product-question"><summary><span>AB | Phone – Product Question</span></summary><div class="body"><p class=meta>Used in: <code>*-GEN-02</code> to <code>-06</code> · Can finish on the call? ✅ Yes</p>
+<p><strong>Say:</strong> answer from the template page in your own words. Testing: "It's made under the FDA's cGMP rules, with quality checks before release." Health questions: "Please check with your healthcare provider; we can't give medical advice."</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="product--ab--phone--quality-concern"><summary><span>AB | Phone – Quality Concern</span></summary><div class="body"><p class=meta>Used in: <code>*-QLT-01</code> · Can finish on the call? ↪️ Handoff (photos are needed)</p>
+<p><strong>Say:</strong> "Thank you for telling us. Please don't use it for now. Our email team will email you within 24 hours asking for a few photos, including the batch code, and we'll make it right once we've reviewed them." → handoff.</p><button class="btn copy" type="button">Copy text</button></div></details></section><section id="escalation"><h2><span class="n">12</span>Escalation scripts (ESC)</h2><blockquote>
+<p><strong>Orders only.</strong> These levels are for order tickets, where most disputes can be contested. <strong>VIP subscriptions keep the VIP playbook's own levels</strong>, where a review or social-media threat already counts as high risk: VIP charges renew automatically, customers often don't notice them and see the charge as fraud.</p>
+</blockquote>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>On the call</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🟢 <strong>Level 1</strong> (frustrated, "scam", wants a manager, social-media review threat)</td>
+<td>Stay calm, acknowledge, keep following the topic's script, offers included</td>
+</tr>
+<tr>
+<td>🟡 <strong>Level 2</strong> (vague "I'll post this online", or an approval is needed)</td>
+<td><a href="#escalation--ab--phone--checking-with-our-team">Checking With Our Team</a>: handoff, asked in #cs-general</td>
+</tr>
+<tr>
+<td>🔴 <strong>Level 3</strong> (bank, dispute or chargeback, BBB, regulator, lawyer, false advertising; or a dispute already filed)</td>
+<td><a href="#escalation--ab--phone--high-risk--full-refund">High Risk</a>: the agent requests the full refund on the call, no offers</td>
+</tr>
+<tr>
+<td>⚫ <strong>Escalate</strong> (legal letter, press, medical or safety emergency, fraud, supplier claim denied)</td>
+<td><a href="#escalation--ab--phone--escalation">Escalation</a>: handoff to Steve</td>
+</tr>
+</tbody>
+</table></div>
+<details class="fold" id="escalation--ab--phone--high-risk--full-refund"><summary><span>AB | Phone – High Risk – Full Refund</span></summary><div class="body"><p class=meta>Used in: Level 3 on any topic · Can finish on the call? ✅ Yes</p>
+<p><strong>Say:</strong> "I'm sorry for everything you've been through with this order, and I understand why you're upset. I don't want you to have to go through your bank, so I'll go ahead and request a <strong>full refund</strong> of $[amount] for you now, and we'll email you a confirmation once it's completed. It goes back to your original payment method, usually within 3–5 business days after that, and you don't need to send anything back. [VIP: I'm also requesting the cancellation of your membership, so there will be no more charges.]"</p>
+<ul>
+<li><em>Dispute already filed:</em> add "Once you get our confirmation, please let your bank know the refund has been issued so they can close the case."</li>
+</ul>
+<p>→ CS Order Request, request type <strong>ESC/HR → High-Risk</strong>. XinYou orders: also post it in the supplier thread. VIP cancellation. Internal note with the customer's words. The email team sends the confirmation once the refund is done.</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="escalation--ab--phone--escalation"><summary><span>AB | Phone – Escalation</span></summary><div class="body"><p class=meta>Used in: <code>*-ESC-01</code> · Can finish on the call? ↪️ Always a handoff</p>
+<p><strong>Say:</strong> "I understand, and I'm sorry this has been frustrating. I'm passing your concern, with everything you've told me, to our management team right now. They'll contact you directly by email within 24 hours." <em>(No offers. Don't argue or promise an outcome.)</em></p>
+<ul>
+<li><em>Medical emergency:</em> "Please stop using the product and contact your doctor or emergency services right away."</li>
+</ul>
+<p>→ Phone-to-Email handoff in #cs-phone-ho, then the Agent Form in #cs-general (Inquiry: Escalation) so the email ticket is assigned to Steve.</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="escalation--ab--phone--checking-with-our-team"><summary><span>AB | Phone – Checking With Our Team</span></summary><div class="body"><p class=meta>Used in: <code>*-ESC-02</code> · Can finish on the call? ↪️ Handoff</p>
+<p><strong>Say:</strong> "I want to get this right for you, so I'm checking it with our team. Our email team will follow up within 24 hours."</p>
+<hr /><button class="btn copy" type="button">Copy text</button></div></details></section><section id="general"><h2><span class="n">13</span>General scripts (GEN)</h2><details class="fold" id="general--ab--phone--not-our-order"><summary><span>AB | Phone – Not Our Order</span></summary><div class="body"><p class=meta>Used in: <code>*-GEN-07</code> · Can finish on the call? ✅ Yes</p>
+<p><strong>Say:</strong> "I've searched by your name, email, phone and address, and I can't find an order with us. [If they mention a site or email:] That site/email isn't ours; our official email is [support email]. I'd recommend calling your bank to report the charge and dispute it, so they can protect your account."</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="general--ab--phone--discount-code"><summary><span>AB | Phone – Discount Code</span></summary><div class="body"><p class=meta>Used in: <code>*-GEN-08</code> · Can finish on the call? ✅ Yes</p>
+<p><strong>Say:</strong></p>
+<ul>
+<li><em>Wants a code:</em> "You can use [code] at checkout for 10% off."</li>
+<li><em>Code didn't work, not ordered:</em> "Go ahead and order; then email us your order number and we'll refund the 10%."</li>
+<li><em>Code didn't work, already ordered:</em> "I'll refund the 10% now. It shows in 3–5 business days."</li>
+</ul>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="general--ab--phone--payment-not-going-through"><summary><span>AB | Phone – Payment Not Going Through</span></summary><div class="body"><p class=meta>Used in: <code>*-GEN-09</code> · Can finish on the call? ✅ Yes (↪️ if they want an invoice)</p>
+<p><strong>Say:</strong> "We take most cards, Google Pay and Apple Pay, and checkout is working on our side. Your bank may be blocking it, so it's worth a quick call to them. If it still doesn't work, our email team can send you an invoice to pay instead." → handoff if they want the invoice.</p><button class="btn copy" type="button">Copy text</button></div></details></section><section id="phone-basics"><h2><span class="n">14</span>Phone basics (PHN)</h2><p>Every call uses the same frame. The topic scripts (cancellation, delivery, returns and so on) fill in the middle.</p>
+<p><strong>Tools on every call</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Quo</strong> (formerly OpenPhone)</td>
+<td>Calls, voicemail and callbacks.</td>
+</tr>
+<tr>
+<td><strong>Gorgias</strong></td>
+<td>Check the customer's contact history while on the call: open tickets, past answers, offers already made.</td>
+</tr>
+<tr>
+<td><strong>Shopify order timeline</strong></td>
+<td>The <strong>main call note</strong>: what they asked, what you did or promised, path code. Also for VIP subscription concerns.</td>
+</tr>
+<tr>
+<td><strong>Slack</strong></td>
+<td>Requests, as for email (CS Order Request, #cs-general, handoff in #cs-phone-ho).</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>⏳ <strong>Pending:</strong> whether phone agents process refunds themselves or request them through Slack like email. Until decided: request through Slack.</p>
+</blockquote>
+<pre class="mermaid">flowchart LR
+  A[1 Open] --&gt; B[2 Listen] --&gt; C[3 Verify] --&gt; D[4 Resolve&lt;br/&gt;topic script]
+  D --&gt;|done on the call| E[6 Confirm + close]
+  D --&gt;|needs email team| F[5 Handoff line] --&gt; E
+</pre>
+<hr />
+<h3 id="phone-basics--1-open-the-call">1. Open the call</h3>
+<details class="fold" id="phone-basics--ab--phone--opening"><summary><span>AB | Phone – Opening</span></summary><div class="body"><p class=meta>Used in: every call (<code>AB-PHN-01</code>)</p>
+<p><strong>Say:</strong> "Thank you for calling [Brand] Customer Support. My name is [name], agent number [number]. How can I help you today?"</p>
+<ul>
+<li>Always greet as the brand of the line that rang. A generic greeting loses QA points.</li>
+<li>If the order is on a different one of our brands, help them anyway and log it under the order's brand.</li>
+</ul>
+<hr />
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="phone-basics--2-listen-then-3-verify">2. Listen, then 3. Verify</h3>
+<details class="fold" id="phone-basics--ab--phone--verify-the-customer"><summary><span>AB | Phone – Verify the Customer</span></summary><div class="body"><p class=meta>Used in: every call (<code>AB-PHN-02</code>)</p>
+<p>Let the customer finish explaining first. Then:</p>
+<p><strong>Say:</strong> "I'd be happy to help you with that. May I have your full name, and your order number or the email address you used for your order?"</p>
+<ul>
+<li><strong>Verified</strong> = full name + order number, or full name + order email.</li>
+<li><strong>Has neither:</strong> ask for the phone number or shipping ZIP on the order and search by that. Confirm the name matches before you share anything.</li>
+<li><strong>Still can't find it:</strong> use <a href="#general--ab--phone--not-our-order">AB | Phone – Not Our Order</a>.</li>
+<li>Never read out card details or the full address. Ask the customer to say them and confirm.</li>
+</ul>
+<hr />
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="phone-basics--4-hold">4. Hold</h3>
+<details class="fold" id="phone-basics--ab--phone--hold"><summary><span>AB | Phone – Hold</span></summary><div class="body"><p class=meta>Used in: any call where you need to check something (<code>AB-PHN-03</code>)</p>
+<p><strong>Say before:</strong> "Let me check that for you. May I place you on a brief hold?"<br />
+<strong>Say after:</strong> "Thank you so much for holding. [result]."</p>
+<ul>
+<li>Keep holds to 1–2 minutes. If it will take longer, come back and say so: "I'm still checking. May I have another minute?"</li>
+<li><strong>Customer asks for a supervisor:</strong> "I understand. Let me speak with my supervisor quickly. May I place you on a brief hold?" Check with your lead in Slack, then come back with the resolution. You don't transfer: you take care of it yourself, or use the handoff line.</li>
+</ul>
+<hr />
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="phone-basics--5-handoff-to-the-email-team">5. Handoff to the email team</h3>
+<p>Use when the path needs something you can't finish on the call: a supplier request, an Agent Form approval, photos, an invoice, a return label, or anything the topic script marks ↪️.</p>
+<details class="fold" id="phone-basics--ab--phone--handoff-to-email-team"><summary><span>AB | Phone – Handoff to Email Team</span></summary><div class="body"><p class=meta>Used in: every ↪️ step (<code>AB-PHN-04</code>)</p>
+<p><strong>Say:</strong> "I've passed this to our email team with all the details from our call, so you won't need to explain it again. They'll follow up by email within 24 hours at [email]. Is that the best email to reach you?"</p>
+<ul>
+<li>Confirm the email address on the call.</li>
+<li>Promise only what the path allows. Say what happens next, not the outcome ("they'll confirm the replacement", not "you'll get a refund") unless the path already allows it.</li>
+<li>If they need to send photos or documents: "When you get their email, just reply with the photos."</li>
+</ul>
+<p><strong>Do (after the call):</strong></p>
+<ul>
+<li>Submit <strong>Phone → Email Handoff</strong> in #cs-phone-ho: brand, order #, customer email, reason, what you promised and by when, urgency, call date and time.</li>
+<li>If you also submitted a request on the call (refund, cancel, address change), do both and answer "Request already submitted?" = Yes.</li>
+<li>Done on the call, no follow-up needed → request workflow only, no handoff.</li>
+</ul>
+<hr />
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="phone-basics--6-confirm-and-close">6. Confirm and close</h3>
+<details class="fold" id="phone-basics--ab--phone--confirm-and-close"><summary><span>AB | Phone – Confirm and Close</span></summary><div class="body"><p class=meta>Used in: every call (<code>AB-PHN-05</code>)</p>
+<p><strong>Say:</strong></p>
+<ul>
+<li><em>Confirm:</em> "Just to confirm: [what you did / what happens next], and [amount] will be back on your card within 3 to 5 business days." (Leave out the refund part when there isn't one.)</li>
+<li><em>Pre-close:</em> "Is there anything else I can help you with today?"</li>
+<li><em>Close:</em> "Thank you for calling [Brand], [customer name]. Have a wonderful day."</li>
+</ul>
+<hr />
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="phone-basics--7-voicemail-and-callbacks">7. Voicemail and callbacks</h3>
+<p><strong>Callback time:</strong> call back the <strong>same business day</strong>. No hour target. After-hours voicemails → the next business day.</p>
+<p>Business hours (ET): Mon–Fri 9 AM – 9 PM, Sat 9 AM – 5 PM, Sun closed.</p>
+<details class="fold" id="phone-basics--ab--phone--callback-opening"><summary><span>AB | Phone – Callback Opening</span></summary><div class="body"><p class=meta>Used in: voicemail callbacks (<code>AB-PHN-06</code>)</p>
+<p><strong>Say:</strong> "Hi, this is [name] from [Brand] Customer Support, returning your call from [day/time]. Is this a good time to talk?" → then verify (section 3) before discussing the order.</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="phone-basics--ab--phone--callback-voicemail"><summary><span>AB | Phone – Callback Voicemail</span></summary><div class="body"><p class=meta>Used in: callback not answered (<code>AB-PHN-07</code>)</p>
+<p><strong>Say:</strong> "Hi [name], this is [name] from [Brand] Customer Support returning your call. We'll also send you an email so you can reply whenever it suits you. Thank you."</p>
+<ul>
+<li>Don't leave order details or amounts in a voicemail.</li>
+<li>Then send <a href="templates.html#phone--ab--phone--missed-callback">AB | Phone – Missed Callback</a> if you have their email. No email on file → try once more the next business day.</li>
+</ul>
+<hr />
+<button class="btn copy" type="button">Copy text</button></div></details><h3 id="phone-basics--8-hard-calls">8. Hard calls</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What you do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer is shouting or swearing</td>
+<td>Stay calm, acknowledge once: "I understand this is frustrating, and I want to sort it out." If abuse continues after one warning: "I want to help, but I'll need to end the call if the language continues." Then end politely and hand off.</td>
+</tr>
+<tr>
+<td>Mentions bank, dispute, lawyer, BBB, a regulator or false advertising</td>
+<td>Level 3: full refund on the call, no offers, request type ESC/HR. See <a href="#escalation">Escalation</a>.</td>
+</tr>
+<tr>
+<td>Call drops</td>
+<td>Call back once right away (callback opening). No answer → callback voicemail + email.</td>
+</tr>
+<tr>
+<td>Caller isn't the customer</td>
+<td>Help only after the customer on the order confirms, or the caller verifies with the order details.</td>
+</tr>
+</tbody>
+</table></div>
+<hr /></section></main>
+<footer class="wrap foot">CS Hub for the CS team. Questions or a page looks wrong? Ask in #cs-general.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>{
+  // Open a template fold when a link or the address bar points at it.
+  const openTarget = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ behavior: 'instant' }); }
+  };
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+
+  // Copy a template's customer text (its quoted block), not the internal notes around it.
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.copy');
+    if (!b) return;
+    const body = b.closest('.body');
+    const q = [...body.querySelectorAll('blockquote')];
+    const text = (q.length ? q : [body]).map(n => n.innerText.trim()).join('\n\n');
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy by hand'; }
+    setTimeout(() => (b.textContent = 'Copy text'), 1600);
+  });
+
+  // Find on this page: keep only the sections and folds that match, and open matching folds.
+  const q = document.getElementById('q');
+  if (q) {
+    const count = document.createElement('span');
+    count.className = 'count';
+    q.after(count);
+    const folds = [...document.querySelectorAll('details.fold')];
+    const secs = [...document.querySelectorAll('main section')];
+    q.addEventListener('input', () => {
+      const t = q.value.trim().toLowerCase();
+      let n = 0;
+      folds.forEach(f => {
+        const hit = !t || f.textContent.toLowerCase().includes(t);
+        f.classList.toggle('hide', !hit);
+        if (t && hit) { f.open = true; n++; }
+      });
+      secs.forEach(s => s.classList.toggle('hide', !!t && !s.textContent.toLowerCase().includes(t)));
+      count.textContent = t ? `${secs.filter(s => !s.classList.contains('hide')).length} sections` + (folds.length ? `, ${n} templates` : '') : '';
+    });
+  }
+
+  if (window.mermaid) {
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light'
+      || document.documentElement.dataset.theme === 'dark';
+    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral' });
+    mermaid.run({ querySelector: 'pre.mermaid' }).catch(() => {});
+  }
+}
+</script></body></html>
