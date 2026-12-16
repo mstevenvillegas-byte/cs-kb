@@ -13,7 +13,7 @@
 > | Any change | SO – New / Released | [VB-CHG-04](#any-change-so-new-or-released) |
 > | Expected Buy 2 Get 1 but didn't select the bundle | Not shipped | [VB-CHG-05](#buy-2-get-1-not-selected) |
 >
-> Address changes: [address.md](address.md). Cancel the whole order: [cancellation.md](cancellation.md).
+> Address changes: [Address](address.md). Cancel the whole order: [Cancellation](cancellation.md).
 
 Codes match every brand: `-01` fewer or swap, `-02` add, `-03` shipped. VB only: `-04` SO New / Released, `-05` Buy 2 Get 1 not selected.
 

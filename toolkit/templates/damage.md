@@ -10,7 +10,7 @@
 > | Proof received and confirmed | [2. Make it right](#2-make-it-right) |
 > | MA clothing tore or got a hole after wearing (within 45 days of delivery) | [3. MA wear and tear](#3-mamafique-wear-and-tear) |
 >
-> Wrong or missing items: [wrong-missing.md](wrong-missing.md). Taste, smell or "doesn't work": `QLT`.
+> Wrong or missing items: [Wrong or missing item templates](wrong-missing.md). Taste, smell or "doesn't work": `QLT`.
 
 **Rules**
 - **No proof, no action.** No photos after the follow-up → internal note "Damage claimed, no proof provided. No action taken." → close.

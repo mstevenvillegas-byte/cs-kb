@@ -16,4 +16,4 @@ Used in: `*-WRG-02`, `-03` · Can finish on the call? ✅ Ships separately / bun
 - *Missing:* "I'm sorry about that. Our email team will email you within 24 hours. Please reply with a photo of what you received and the packing slip, and we'll send the missing item for free." → handoff.
 - *Wants a refund instead (wrong or missing):* use the replacement offer line in [Damaged item](damage.md#ab--phone--damaged-item).
 
-**After the call:** a wrong or missing item is always reported to the shipper or supplier. See [templates/wrong-missing.md](../templates/wrong-missing.md).
+**After the call:** a wrong or missing item is always reported to the shipper or supplier. See [Wrong or missing item templates](../templates/wrong-missing.md).

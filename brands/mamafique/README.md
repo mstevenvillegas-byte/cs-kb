@@ -20,17 +20,17 @@ Each topic page gives the paths an agent follows, step by step. It starts from t
 
 | Topic | Code | Page |
 |---|---|---|
-| Cancellation | `MA-CXL` | [cancellation.md](cancellation.md) |
-| Change order | `MA-CHG` | [change-order.md](change-order.md) |
-| Address | `MA-ADR` | [address.md](address.md) |
-| Delivery | `MA-DLV` | [delivery.md](delivery.md) |
-| Returns & refunds | `MA-RTN` | [returns.md](returns.md) |
-| Exchanges | `MA-EXC` | [exchange.md](exchange.md) |
-| Damaged item | `MA-DMG` | [damage.md](damage.md) |
-| Wrong or missing item | `MA-WRG` | [wrong-missing.md](wrong-missing.md) |
-| Out of stock | `MA-OOS` | [out-of-stock.md](out-of-stock.md) |
-| Product questions & general | `MA-GEN`, `MA-QLT` | [product-general.md](product-general.md) |
-| Escalation | `AB-ESC` | all-brand: [templates/escalation.md](../../toolkit/templates/escalation.md) |
-| Order alerts | `OA-` | all-brand: [order-alerts/README.md](../../channels/order-alerts.md) |
+| Cancellation | `MA-CXL` | [Cancellation](cancellation.md) |
+| Change order | `MA-CHG` | [Change order](change-order.md) |
+| Address | `MA-ADR` | [Address](address.md) |
+| Delivery | `MA-DLV` | [Delivery](delivery.md) |
+| Returns & refunds | `MA-RTN` | [Returns & refunds](returns.md) |
+| Exchanges | `MA-EXC` | [Exchanges](exchange.md) |
+| Damaged item | `MA-DMG` | [Damaged item](damage.md) |
+| Wrong or missing item | `MA-WRG` | [Wrong or missing item](wrong-missing.md) |
+| Out of stock | `MA-OOS` | [Out of stock](out-of-stock.md) |
+| Product questions & general | `MA-GEN`, `MA-QLT` | [Product questions & general](product-general.md) |
+| Escalation | `AB-ESC` | all-brand: [Escalation templates](../../toolkit/templates/escalation.md) |
+| Order alerts | `OA-` | all-brand: [Order Alerts playbook](../../channels/order-alerts.md) |
 
-Codes and the internal note format: [CODES.md](../../toolkit/codes.md).
+Codes and the internal note format: [Playbook codes](../../toolkit/codes.md).

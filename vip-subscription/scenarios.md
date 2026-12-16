@@ -77,7 +77,7 @@
 - When they come back, find the note before offering anything.
 
 ### VIP-FAM: Account not found
-- Check the Reign filters first ([how-tos](reign.md#before-you-start-set-the-filters)).
+- Check the Reign filters first ([Reign how-tos](reign.md#before-you-start-set-the-filters)).
 - Ask, neutrally, whether a family member may have ordered with their card. Don't suggest they placed the order themselves. Template: [Account Not Found](email-templates.md#ab--vip--account-not-found).
 
 ### VIP-PRF: Demands proof of consent

@@ -1,6 +1,6 @@
 # Mamafique: Damaged item (`MA-DMG`)
 
-Wrong or missing items: [wrong-missing.md](wrong-missing.md). Fit or comfort: [returns.md](returns.md).
+Wrong or missing items: [Wrong or missing item](wrong-missing.md). Fit or comfort: [Returns & refunds](returns.md).
 
 > **Start here**
 > 1. Open the order in Shopify (`SPY`). Which item is damaged: leggings (`MA-SH`) or Zendrop (`MA-ZD`)?

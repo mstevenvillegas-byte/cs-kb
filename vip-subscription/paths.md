@@ -2,7 +2,7 @@
 
 ## Start here
 
-1. **Open the customer in Reign** ([how-tos](reign.md)): every VIP charge, its processed date and zone (CZ 0–120 days, SZ 121+), dispute flags, and the Notes tab (an earlier offer, cancel attempt or refund: continue from there, never repeat it).
+1. **Open the customer in Reign** ([Reign how-tos](reign.md)): every VIP charge, its processed date and zone (CZ 0–120 days, SZ 121+), dispute flags, and the Notes tab (an earlier offer, cancel attempt or refund: continue from there, never repeat it).
 2. **Level, type, request, charges.** That's your path code, e.g. `L1·STD·CR·CZ`.
 3. **Special case?** Check [Scenarios](scenarios.md) first (dispute flags, missed cancellation, free trial, portal attempt, bank writing…).
 

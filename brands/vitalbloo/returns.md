@@ -1,6 +1,6 @@
 # VitalBloo: Returns & refunds (`VB-RTN`)
 
-Damaged, expired, off-quality or missing items aren't returns: [product-issue.md](product-issue.md) / [wrong-missing.md](wrong-missing.md).
+Damaged, expired, off-quality or missing items aren't returns: [Damaged, expired or quality issue](product-issue.md) / [Missing or wrong item](wrong-missing.md).
 
 > **Start here**
 > 1. Open the order in Shopify (`SPY`). Note the **delivery date** and the number of bags. Check Gorgias for earlier return or free-bag tickets (`GRS`).

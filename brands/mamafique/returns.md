@@ -1,6 +1,6 @@
 # Mamafique: Returns & refunds (`MA-RTN`)
 
-Damaged, wrong or missing items aren't returns: [damage.md](damage.md) / [wrong-missing.md](wrong-missing.md). Size or style swap: [exchange.md](exchange.md).
+Damaged, wrong or missing items aren't returns: [Damaged item](damage.md) / [Wrong or missing item](wrong-missing.md). Size or style swap: [Exchanges](exchange.md).
 
 > **Start here**
 > 1. Open the order in Shopify (`SPY`). Note the **delivery date** (tracking) and which items are leggings (`MA-SH`) or Zendrop (`MA-ZD`). Check Gorgias for past exchanges or returns on these items (`GRS`).

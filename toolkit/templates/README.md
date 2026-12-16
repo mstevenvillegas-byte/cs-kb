@@ -2,7 +2,7 @@
 
 All customer templates in one place: all-brand and brand-specific, organized by topic. Playbook paths link here instead of copying template text.
 
-> ✍️ **How we write:** opening, acknowledgement, explanation, offer and close are set out in [TONE.md](TONE.md). Every template follows it.
+> ✍️ **How we write:** opening, acknowledgement, explanation, offer and close are set out in [Tone guide](TONE.md). Every template follows it.
 
 > ‼️ **Templates are guides, not scripts.** Before sending:
 > - Replace every `[placeholder]` and remove the lines that don't apply.
@@ -16,20 +16,20 @@ All customer templates in one place: all-brand and brand-specific, organized by 
 
 | Topic | Code | File |
 |---|---|---|
-| Cancellation | `CXL` | [cancellation.md](cancellation.md) |
-| Change order | `CHG` | [change-order.md](change-order.md) |
-| Address | `ADR` | [address.md](address.md) |
-| Delivery issues (delay, lost, DNR, RTS) | `DLV` | [delivery.md](delivery.md) |
-| Shipping Issue Alert | `SHIP` | templates in [delivery.md](delivery.md#5-delivery-problem); paths in [playbooks/order-alerts](../../channels/order-alerts.md#shipping-issue-alert) |
-| Returns / refunds | `RTN` | [returns.md](returns.md) |
-| Exchanges | `EXC` | [exchange.md](exchange.md) |
-| Damage | `DMG` | [damage.md](damage.md) |
-| Wrong or missing item | `WRG` | [wrong-missing.md](wrong-missing.md) |
-| Out of stock | `OOS` | [out-of-stock.md](out-of-stock.md) |
-| Quality / product questions | `QLT`, `GEN` | [product.md](product.md) |
-| Escalation | `ESC` | [escalation.md](escalation.md) |
-| General (follow-up, unresponsive, verification, discounts, payment) | `GEN` | [general.md](general.md) |
-| Phone follow-up (handoff, missed callback) | `PHN` | [phone.md](phone.md); call scripts in [../scripts/phone-basics.md](../phone-scripts/phone-basics.md) |
+| Cancellation | `CXL` | [Cancellation templates](cancellation.md) |
+| Change order | `CHG` | [Change order templates](change-order.md) |
+| Address | `ADR` | [Address templates](address.md) |
+| Delivery issues (delay, lost, DNR, RTS) | `DLV` | [Delivery templates](delivery.md) |
+| Shipping Issue Alert | `SHIP` | templates in [Delivery templates](delivery.md#5-delivery-problem); paths in [Order Alerts playbook](../../channels/order-alerts.md#shipping-issue-alert) |
+| Returns / refunds | `RTN` | [Returns & refunds templates](returns.md) |
+| Exchanges | `EXC` | [Exchange templates](exchange.md) |
+| Damage | `DMG` | [Damaged item templates](damage.md) |
+| Wrong or missing item | `WRG` | [Wrong or missing item templates](wrong-missing.md) |
+| Out of stock | `OOS` | [Out of stock templates](out-of-stock.md) |
+| Quality / product questions | `QLT`, `GEN` | [Product questions & quality templates](product.md) |
+| Escalation | `ESC` | [Escalation templates](escalation.md) |
+| General (follow-up, unresponsive, verification, discounts, payment) | `GEN` | [General templates](general.md) |
+| Phone follow-up (handoff, missed callback) | `PHN` | [Phone follow-up templates](phone.md); call scripts in [Phone basics](../phone-scripts/phone-basics.md) |
 
 Topic codes match the playbooks (`knowledge/playbooks/CODES.md`).
 

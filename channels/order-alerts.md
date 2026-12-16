@@ -24,9 +24,9 @@ Alerts arrive in **#cs-order-alerts**. Each alert gets a path below. Customer wo
 | Brand / route | Who can act on the order | How to ask | Brand page |
 |---|---|---|---|
 | XinYou brands (TH, Hematos) | XinYou | Supplier ticket in **#cs-xy-requests**, tag **Susan and Lucy** (same channel as the old #cs-th_tickets) | — |
-| VitalBloo | Launch Fulfillment (Deposco) | **LF Ticket Form** in **#cs-vb-lf** to contact LF; **VB-Claims** in #cs-vb-lf for a carrier claim (lost, damaged); reships and refunds by **CS Order Request** in #cs-order-requests | [vitalbloo/](../brands/vitalbloo/README.md) |
-| Mamafique leggings (ShiptQuick) | Agent in Shopify + ShipHero before a label; Rocky / Lindsey after | **#mamafique_shiptquick** | [mamafique/](../brands/mamafique/README.md) |
-| Mamafique other items (Zendrop) | Zendrop | **/ZD Ticket** in **#mamafique_zendrop** | [mamafique/](../brands/mamafique/README.md) |
+| VitalBloo | Launch Fulfillment (Deposco) | **LF Ticket Form** in **#cs-vb-lf** to contact LF; **VB-Claims** in #cs-vb-lf for a carrier claim (lost, damaged); reships and refunds by **CS Order Request** in #cs-order-requests | [VitalBloo (VB) playbook paths](../brands/vitalbloo/README.md) |
+| Mamafique leggings (ShiptQuick) | Agent in Shopify + ShipHero before a label; Rocky / Lindsey after | **#mamafique_shiptquick** | [Mamafique (MA) playbook paths](../brands/mamafique/README.md) |
+| Mamafique other items (Zendrop) | Zendrop | **/ZD Ticket** in **#mamafique_zendrop** | [Mamafique (MA) playbook paths](../brands/mamafique/README.md) |
 
 ## Rules on every path
 

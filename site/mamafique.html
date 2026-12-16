@@ -194,66 +194,66 @@ td.pend{padding-left:13px!important}
 <tr>
 <td>Cancellation</td>
 <td><code>MA-CXL</code></td>
-<td><a href="#cancellation">cancellation.md</a></td>
+<td><a href="#cancellation">Cancellation</a></td>
 </tr>
 <tr>
 <td>Change order</td>
 <td><code>MA-CHG</code></td>
-<td><a href="#change-order">change-order.md</a></td>
+<td><a href="#change-order">Change order</a></td>
 </tr>
 <tr>
 <td>Address</td>
 <td><code>MA-ADR</code></td>
-<td><a href="#address">address.md</a></td>
+<td><a href="#address">Address</a></td>
 </tr>
 <tr>
 <td>Delivery</td>
 <td><code>MA-DLV</code></td>
-<td><a href="#delivery">delivery.md</a></td>
+<td><a href="#delivery">Delivery</a></td>
 </tr>
 <tr>
 <td>Returns &amp; refunds</td>
 <td><code>MA-RTN</code></td>
-<td><a href="#returns">returns.md</a></td>
+<td><a href="#returns">Returns &amp; refunds</a></td>
 </tr>
 <tr>
 <td>Exchanges</td>
 <td><code>MA-EXC</code></td>
-<td><a href="#exchange">exchange.md</a></td>
+<td><a href="#exchange">Exchanges</a></td>
 </tr>
 <tr>
 <td>Damaged item</td>
 <td><code>MA-DMG</code></td>
-<td><a href="#damage">damage.md</a></td>
+<td><a href="#damage">Damaged item</a></td>
 </tr>
 <tr>
 <td>Wrong or missing item</td>
 <td><code>MA-WRG</code></td>
-<td><a href="#wrong-missing">wrong-missing.md</a></td>
+<td><a href="#wrong-missing">Wrong or missing item</a></td>
 </tr>
 <tr>
 <td>Out of stock</td>
 <td><code>MA-OOS</code></td>
-<td><a href="#out-of-stock">out-of-stock.md</a></td>
+<td><a href="#out-of-stock">Out of stock</a></td>
 </tr>
 <tr>
 <td>Product questions &amp; general</td>
 <td><code>MA-GEN</code>, <code>MA-QLT</code></td>
-<td><a href="#product-general">product-general.md</a></td>
+<td><a href="#product-general">Product questions &amp; general</a></td>
 </tr>
 <tr>
 <td>Escalation</td>
 <td><code>AB-ESC</code></td>
-<td>all-brand: <a href="templates.html#escalation">templates/escalation.md</a></td>
+<td>all-brand: <a href="templates.html#escalation">Escalation templates</a></td>
 </tr>
 <tr>
 <td>Order alerts</td>
 <td><code>OA-</code></td>
-<td>all-brand: <a href="order-alerts.html#overview">order-alerts/README.md</a></td>
+<td>all-brand: <a href="order-alerts.html#overview">Order Alerts playbook</a></td>
 </tr>
 </tbody>
 </table></div>
-<p>Codes and the internal note format: <a href="codes.html#codes">CODES.md</a>.</p></section><section id="cancellation"><h2><span class="n">02</span>Mamafique: Cancellation (MA-CXL)</h2><blockquote>
+<p>Codes and the internal note format: <a href="codes.html#codes">Playbook codes</a>.</p></section><section id="cancellation"><h2><span class="n">02</span>Mamafique: Cancellation (MA-CXL)</h2><blockquote>
 <p><strong>Start here</strong></p>
 <ol>
 <li>Open the order in Shopify (<code>SPY</code>). For each item, note its route: leggings = ShiptQuick (<code>MA-SH</code>), everything else = Zendrop (<code>MA-ZD</code>).</li>
@@ -562,7 +562,7 @@ Status: Closed
 <td></td>
 </tr>
 </tbody>
-</table></div></section><section id="change-order"><h2><span class="n">03</span>Mamafique: Change order (MA-CHG)</h2><p>Size, color or item swaps and quantity changes. <strong>Removing an add-on they didn't mean to buy = cancellation</strong> (<a href="#cancellation--remove-add-on-items">MA-CXL-04</a>). <strong>Shipping address:</strong> <a href="#address">address.md</a>.</p>
+</table></div></section><section id="change-order"><h2><span class="n">03</span>Mamafique: Change order (MA-CHG)</h2><p>Size, color or item swaps and quantity changes. <strong>Removing an add-on they didn't mean to buy = cancellation</strong> (<a href="#cancellation--remove-add-on-items">MA-CXL-04</a>). <strong>Shipping address:</strong> <a href="#address">Address</a>.</p>
 <blockquote>
 <p><strong>Start here</strong></p>
 <ol>
@@ -1328,7 +1328,7 @@ Action Taken / Path: MA-DLV-04 S5 (reship + SPECIAL25 declined) → refund submi
 Checked: SPY, TRK (last scan [date]), MA-ZD
 Slack/Reign Link: [#mamafique_zendrop thread]
 Status: Snoozed (waiting on Zendrop refund)
-</code></pre></section><section id="returns"><h2><span class="n">06</span>Mamafique: Returns &amp; refunds (MA-RTN)</h2><p>Damaged, wrong or missing items aren't returns: <a href="#damage">damage.md</a> / <a href="#wrong-missing">wrong-missing.md</a>. Size or style swap: <a href="#exchange">exchange.md</a>.</p>
+</code></pre></section><section id="returns"><h2><span class="n">06</span>Mamafique: Returns &amp; refunds (MA-RTN)</h2><p>Damaged, wrong or missing items aren't returns: <a href="#damage">Damaged item</a> / <a href="#wrong-missing">Wrong or missing item</a>. Size or style swap: <a href="#exchange">Exchanges</a>.</p>
 <blockquote>
 <p><strong>Start here</strong></p>
 <ol>
@@ -1564,7 +1564,7 @@ Action Taken / Path: MA-RTN-02 S4 (exchange and 25% declined) → USPS label, co
 Checked: SPY, TRK (delivered [date]), GRS (no past exchange)
 Slack/Reign Link: [Returns Log link]
 Status: Closed
-</code></pre></section><section id="exchange"><h2><span class="n">07</span>Mamafique: Exchanges (MA-EXC)</h2><p>Not delivered yet → <a href="#change-order">Change order</a>. Damaged or wrong item → <a href="#damage">damage.md</a> / <a href="#wrong-missing">wrong-missing.md</a>.</p>
+</code></pre></section><section id="exchange"><h2><span class="n">07</span>Mamafique: Exchanges (MA-EXC)</h2><p>Not delivered yet → <a href="#change-order">Change order</a>. Damaged or wrong item → <a href="#damage">Damaged item</a> / <a href="#wrong-missing">Wrong or missing item</a>.</p>
 <blockquote>
 <p><strong>Start here</strong></p>
 <ol>
@@ -1703,7 +1703,7 @@ Action Taken / Path: MA-EXC-02 S1 → MA-EXC-03 (keeps original)
 Checked: SPY, TRK (delivered [date]), GRS (no past exchange)
 Slack/Reign Link: [#cs-ma-exchanges link]
 Status: Closed
-</code></pre></section><section id="damage"><h2><span class="n">08</span>Mamafique: Damaged item (MA-DMG)</h2><p>Wrong or missing items: <a href="#wrong-missing">wrong-missing.md</a>. Fit or comfort: <a href="#returns">returns.md</a>.</p>
+</code></pre></section><section id="damage"><h2><span class="n">08</span>Mamafique: Damaged item (MA-DMG)</h2><p>Wrong or missing items: <a href="#wrong-missing">Wrong or missing item</a>. Fit or comfort: <a href="#returns">Returns &amp; refunds</a>.</p>
 <blockquote>
 <p><strong>Start here</strong></p>
 <ol>

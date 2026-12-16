@@ -1,6 +1,6 @@
 # Mamafique: Exchanges (`MA-EXC`)
 
-Not delivered yet → [Change order](change-order.md). Damaged or wrong item → [damage.md](damage.md) / [wrong-missing.md](wrong-missing.md).
+Not delivered yet → [Change order](change-order.md). Damaged or wrong item → [Damaged item](damage.md) / [Wrong or missing item](wrong-missing.md).
 
 > **Start here**
 > 1. Open the order in Shopify (`SPY`). Check the delivery date (`TRK`) and Gorgias for a past exchange on the same item (`GRS`).

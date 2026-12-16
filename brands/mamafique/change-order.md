@@ -1,6 +1,6 @@
 # Mamafique: Change order (`MA-CHG`)
 
-Size, color or item swaps and quantity changes. **Removing an add-on they didn't mean to buy = cancellation** ([MA-CXL-04](cancellation.md#remove-add-on-items)). **Shipping address:** [address.md](address.md).
+Size, color or item swaps and quantity changes. **Removing an add-on they didn't mean to buy = cancellation** ([MA-CXL-04](cancellation.md#remove-add-on-items)). **Shipping address:** [Address](address.md).
 
 > **Start here**
 > 1. Open the order in Shopify (`SPY`). Leggings = ShiptQuick (`MA-SH`), everything else = Zendrop (`MA-ZD`).

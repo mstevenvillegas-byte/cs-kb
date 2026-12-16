@@ -13,7 +13,7 @@
 
 **Rules on every offer**
 - **Understand first.** No reason given yet? Send **Ask for Reason** ([section 4](#4-any-status)). Check earlier offers on the ticket before making a new one.
-- **Each offer is a new angle.** Tie it to the customer's reason; don't just repeat a bigger number ([TONE.md](TONE.md#offering)).
+- **Each offer is a new angle.** Tie it to the customer's reason; don't just repeat a bigger number ([Tone guide](TONE.md#offering)).
 - **Not shipped:** 25% → 35% → cancel. **Duplicate or ordered by mistake:** start at 35%.
 - **Shipped, in transit (all brands):** can't cancel or intercept → 25% → 35% → 40% if they ask for more → **50% final** (no approval) → refuse delivery or return.
 - **40% rule:** the customer asks for **more than the current offer** → **40% Counter-Offer**. A plain "no" moves to the next step. Not shipped and above 40%: Agent Form in #cs-general (Goodwill Approval).

@@ -46,16 +46,16 @@ No physical returns for any XinYou brand. The customer keeps the item; refunds d
 
 | Topic | Code | Page |
 |---|---|---|
-| Cancellation | `XY-CXL` | [cancellation.md](cancellation.md) |
-| Change order | `XY-CHG` | [change-order.md](change-order.md) |
-| Address | `XY-ADR` | [address.md](address.md) |
-| Delivery | `XY-DLV` | [delivery.md](delivery.md) |
-| Returns & refunds | `XY-RTN`, `TH-RTN` | [returns.md](returns.md) |
-| Damaged, wrong or missing item | `XY-DMG`, `XY-WRG` | [product-issue.md](product-issue.md) |
-| Product questions & general | `XY-GEN` | [product-general.md](product-general.md) |
-| Escalation | `AB-ESC` | all-brand: [templates/escalation.md](../../toolkit/templates/escalation.md) |
-| Order alerts | `OA-` | all-brand: [order-alerts/README.md](../../channels/order-alerts.md) |
+| Cancellation | `XY-CXL` | [Cancellation](cancellation.md) |
+| Change order | `XY-CHG` | [Change order](change-order.md) |
+| Address | `XY-ADR` | [Address](address.md) |
+| Delivery | `XY-DLV` | [Delivery](delivery.md) |
+| Returns & refunds | `XY-RTN`, `TH-RTN` | [Returns & refunds](returns.md) |
+| Damaged, wrong or missing item | `XY-DMG`, `XY-WRG` | [Damaged, wrong or missing item](product-issue.md) |
+| Product questions & general | `XY-GEN` | [Product questions & general](product-general.md) |
+| Escalation | `AB-ESC` | all-brand: [Escalation templates](../../toolkit/templates/escalation.md) |
+| Order alerts | `OA-` | all-brand: [Order Alerts playbook](../../channels/order-alerts.md) |
 
 No exchanges and no out-of-stock path in the XinYou sources.
 
-Codes and the internal note format: [CODES.md](../../toolkit/codes.md).
+Codes and the internal note format: [Playbook codes](../../toolkit/codes.md).

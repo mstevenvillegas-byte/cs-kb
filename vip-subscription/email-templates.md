@@ -1,6 +1,6 @@
 # VIP Subscription templates (`VIP`)
 
-> **Start here:** open the [Path Finder](README.md) or the [paths](paths.md), then use the template its step names.
+> **Start here:** open the [Path Finder](README.md) or the [VIP Subscription: paths](paths.md), then use the template its step names.
 >
 > | Situation | Go to |
 > |---|---|

@@ -94,7 +94,7 @@ Used in: `XY-RTN-03` (TH1–TH5), `TH-RTN-02` · Can finish on the call? ✅ Off
 #### XY | Phone – Returns – By Reason
 Used in: `XY-RTN-01` to `-05` · Can finish on the call? ✅ Offers and refunds · ↪️ Lot photo (reaction)
 
-Nothing is ever shipped back. Pick the path by what the customer says; details in [templates/returns.md, section 5](../templates/returns.md#5-xinyou-brands-xy).
+Nothing is ever shipped back. Pick the path by what the customer says; details in [Returns & refunds templates, section 5](../templates/returns.md#5-xinyou-brands-xy).
 
 **Say:**
 - *Not as advertised (A):* explain how the product is meant to be used → **25%** → **35%** → "I'll refund your order in full, and you can keep it."

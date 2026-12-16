@@ -32,17 +32,17 @@ One route: **Launch Fulfillment** (`VB-LF`), working in **Deposco**. Find the or
 
 | Topic | Code | Page |
 |---|---|---|
-| Cancellation | `VB-CXL` | [cancellation.md](cancellation.md) |
-| Change order | `VB-CHG` | [change-order.md](change-order.md) |
-| Address | `VB-ADR` | [address.md](address.md) |
-| Delivery | `VB-DLV` | [delivery.md](delivery.md) |
-| Returns & refunds | `VB-RTN` | [returns.md](returns.md) |
-| Damaged, expired or quality issue | `VB-DMG`, `VB-QLT` | [product-issue.md](product-issue.md) |
-| Missing or wrong item | `VB-WRG` | [wrong-missing.md](wrong-missing.md) |
-| Product questions & general | `VB-GEN` | [product-general.md](product-general.md) |
-| Escalation | `AB-ESC` | all-brand: [templates/escalation.md](../../toolkit/templates/escalation.md) |
-| Order alerts | `OA-` | all-brand: [order-alerts/README.md](../../channels/order-alerts.md) |
+| Cancellation | `VB-CXL` | [Cancellation](cancellation.md) |
+| Change order | `VB-CHG` | [Change order](change-order.md) |
+| Address | `VB-ADR` | [Address](address.md) |
+| Delivery | `VB-DLV` | [Delivery](delivery.md) |
+| Returns & refunds | `VB-RTN` | [Returns & refunds](returns.md) |
+| Damaged, expired or quality issue | `VB-DMG`, `VB-QLT` | [Damaged, expired or quality issue](product-issue.md) |
+| Missing or wrong item | `VB-WRG` | [Missing or wrong item](wrong-missing.md) |
+| Product questions & general | `VB-GEN` | [Product questions & general](product-general.md) |
+| Escalation | `AB-ESC` | all-brand: [Escalation templates](../../toolkit/templates/escalation.md) |
+| Order alerts | `OA-` | all-brand: [Order Alerts playbook](../../channels/order-alerts.md) |
 
 No exchanges (one product) and no out-of-stock path in the VB sources.
 
-Codes and the internal note format: [CODES.md](../../toolkit/codes.md).
+Codes and the internal note format: [Playbook codes](../../toolkit/codes.md).

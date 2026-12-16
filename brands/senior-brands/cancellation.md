@@ -70,7 +70,7 @@ Code: `XY-CXL-03`
 | S2 | Declined → offer 35%. Snooze 1 day. | [Whole Order – Shipped – 35%](../../toolkit/templates/cancellation.md#ab--cancellation--whole-order--shipped--35-retention-offer) |
 | S2b | Asks for more → 40%. Declined at 35% or 40% → **50% final**, no approval (all brands, in transit). Snooze 1 day. | [40% Counter-Offer](../../toolkit/templates/cancellation.md#ab--cancellation--40-counter-offer), [Shipped – 50% Final Offer](../../toolkit/templates/cancellation.md#ab--cancellation--shipped--50-final-offer) |
 | S3 | Accepted → CS Order Request (partial refund). Close. | [Retention Accepted](../../toolkit/templates/cancellation.md#ab--cancellation--retention-accepted) |
-| S4 | Declined → advise to **refuse the delivery**. Refund once tracking shows it going back. Delivered anyway → the brand's return path in [returns.md](returns.md) (no item sent back; $4 per item fee). | [Shipped – Refuse Delivery or Return](../../toolkit/templates/cancellation.md#ab--cancellation--shipped--refuse-delivery-or-return) |
+| S4 | Declined → advise to **refuse the delivery**. Refund once tracking shows it going back. Delivered anyway → the brand's return path in [Returns & refunds](returns.md) (no item sent back; $4 per item fee). | [Shipped – Refuse Delivery or Return](../../toolkit/templates/cancellation.md#ab--cancellation--shipped--refuse-delivery-or-return) |
 
 ---
 

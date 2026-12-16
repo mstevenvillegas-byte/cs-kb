@@ -64,7 +64,7 @@ Short replies (a tracking update, a quick answer) can skip 3 and 5. Keep the ope
 
 ## Phone
 
-Same order, said out loud: open → acknowledge → transition → explain → offer → confirm. Say amounts in dollars. Pause after an offer and let the caller answer. See [../scripts/README.md](../phone-scripts/README.md).
+Same order, said out loud: open → acknowledge → transition → explain → offer → confirm. Say amounts in dollars. Pause after an offer and let the caller answer. See [Phone Scripts Library](../phone-scripts/README.md).
 
 ---
 

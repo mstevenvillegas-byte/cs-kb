@@ -17,7 +17,7 @@
 | 1 | Open as the brand of the line that rang | [AB \| Phone – Opening](../toolkit/phone-scripts/phone-basics.md#ab--phone--opening) |
 | 2 | Listen, then verify | [AB \| Phone – Verify the Customer](../toolkit/phone-scripts/phone-basics.md#ab--phone--verify-the-customer) |
 | 3 | Check Reign: charges, zones, flags, notes ([Reign how-tos](reign.md)) | [AB \| Phone – Hold](../toolkit/phone-scripts/phone-basics.md#ab--phone--hold) |
-| 4 | Level, type, request, charges → [path](paths.md) | — |
+| 4 | Level, type, request, charges → [VIP Subscription: paths](paths.md) | — |
 | 5 | Explain the charge and the value | [Explain Charge](#ab--phone--vip--explain-charge) |
 | 6 | Offer once | [SRO Offer](#ab--phone--vip--sro-offer) |
 | 7 | Resolve | sections 2–4 below |

@@ -1,6 +1,6 @@
 # Change order templates (`CHG`)
 
-Covers size, color or item swaps and quantity changes. **Removing an add-on the customer didn't mean to buy is a cancellation:** use [cancellation.md](cancellation.md) (add-on section, with retention offers). **Shipping address changes:** [address.md](address.md).
+Covers size, color or item swaps and quantity changes. **Removing an add-on the customer didn't mean to buy is a cancellation:** use [Cancellation templates](cancellation.md) (add-on section, with retention offers). **Shipping address changes:** [Address templates](address.md).
 
 > **Start here:** check the order status, then jump to that section.
 >
