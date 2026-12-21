@@ -40,7 +40,7 @@ Code: `MA-EXC-02`
 | Step | What's being sent back | Do | Customer |
 |---|---|---|---|
 | S1 | Any Zendrop item, or 1 leggings unit | Customer keeps the original. Go to `MA-EXC-03`. | [Approved – Keep Original](../../toolkit/templates/exchange.md#ma--exchange--approved--keep-original) |
-| S2 | 2+ leggings units | Free return label (Returns Log RL request, no cost). Snooze 7 days. Octo checks in on day 4. Once tracking shows it moving back → `MA-EXC-03`. | [Approved – Return First](../../toolkit/templates/exchange.md#ma--exchange--approved--return-first) |
+| S2 | 2+ leggings units | Free return label (Returns Log RL request, no cost). Close once logged; Octo follows up ([Returns monitoring](../../channels/returns-monitoring.md)). Once it's on its way (moving, or accepted / scanned at the facility) → `MA-EXC-03`. | [Approved – Return First](../../toolkit/templates/exchange.md#ma--exchange--approved--return-first) |
 
 ---
 

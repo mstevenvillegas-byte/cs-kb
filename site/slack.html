@@ -133,11 +133,22 @@ p.draft{background:var(--l1-bg);border-left:4px solid var(--l1-edge);padding:8px
 .pend{background:var(--l2-bg);box-shadow:inset 4px 0 0 var(--l2-edge);border-radius:4px;padding-left:10px!important}
 td.pend{padding-left:13px!important}
 .drafts p{font-size:13.5px;margin:6px 0;line-height:1.7}
+/* Returns monitoring timeline */
+.rtl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0 10px;position:relative}
+.rtl-step{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);position:relative}
+.rtl-step b{font-family:var(--f-code);font-size:13px;color:var(--fg)}
+.rtl-step .t{font-weight:600;color:var(--fg);font-size:14px}
+.rtl-step:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:14px;color:var(--muted);font-size:13px}
+.rtl-step.s0{border-top-color:var(--sz)} .rtl-step.s1{border-top-color:var(--muted)}
+.rtl-step.s4{border-top-color:var(--accent)} .rtl-step.s7{border-top-color:var(--l1-edge)}
+.rtl-step.s9{border-top-color:var(--l3-edge)} .rtl-step.s60{border-top-color:var(--sc)}
+.rtl-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-bottom:12px}
+@media (max-width:900px){.rtl{grid-template-columns:repeat(2,minmax(0,1fr))}.rtl-step::after{display:none}}
 </style></head><body>
 <header class="top"><div class="wrap">
 <a class="brandmark" href="index.html">CS Hub</a>
 <nav class="pages" aria-label="Hub sections"><a href="brands.html">Brands</a><a href="toolkit.html">Toolkit</a><a href="channels.html" aria-current=page>Channels &amp; Alerts</a><a href="vip-subscription.html">VIP Subscription</a></nav>
-</div><div class="wrap sub"><nav class="pages" aria-label="In this group"><a href="order-alerts.html">Order Alerts</a><a href="social.html">Social</a><a href="slack.html" aria-current=page>Slack &amp; Gorgias</a></nav></div><div class="wrap sub"><nav class="sections" aria-label="Sections"><a href="#slack-and-email">Slack channels and Gorgias ticket rules</a></nav></div></header>
+</div><div class="wrap sub"><nav class="pages" aria-label="In this group"><a href="order-alerts.html">Order Alerts</a><a href="returns-monitoring.html">Returns monitoring</a><a href="social.html">Social</a><a href="slack.html" aria-current=page>Slack &amp; Gorgias</a></nav></div><div class="wrap sub"><nav class="sections" aria-label="Sections"><a href="#slack-and-email">Slack channels and Gorgias ticket rules</a></nav></div></header>
 <main class="wrap"><div class="find"><input type="search" id="q" placeholder="Find on this page (code, template, word)" aria-label="Find on this page"></div><section id="slack-and-email"><h2><span class="n">01</span>Slack channels and Gorgias ticket rules (REF)</h2><h3 id="slack-and-email--which-channel">Which channel</h3>
 <div class="tbl"><table>
 <thead>

@@ -133,6 +133,17 @@ p.draft{background:var(--l1-bg);border-left:4px solid var(--l1-edge);padding:8px
 .pend{background:var(--l2-bg);box-shadow:inset 4px 0 0 var(--l2-edge);border-radius:4px;padding-left:10px!important}
 td.pend{padding-left:13px!important}
 .drafts p{font-size:13.5px;margin:6px 0;line-height:1.7}
+/* Returns monitoring timeline */
+.rtl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0 10px;position:relative}
+.rtl-step{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);position:relative}
+.rtl-step b{font-family:var(--f-code);font-size:13px;color:var(--fg)}
+.rtl-step .t{font-weight:600;color:var(--fg);font-size:14px}
+.rtl-step:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:14px;color:var(--muted);font-size:13px}
+.rtl-step.s0{border-top-color:var(--sz)} .rtl-step.s1{border-top-color:var(--muted)}
+.rtl-step.s4{border-top-color:var(--accent)} .rtl-step.s7{border-top-color:var(--l1-edge)}
+.rtl-step.s9{border-top-color:var(--l3-edge)} .rtl-step.s60{border-top-color:var(--sc)}
+.rtl-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-bottom:12px}
+@media (max-width:900px){.rtl{grid-template-columns:repeat(2,minmax(0,1fr))}.rtl-step::after{display:none}}
 </style></head><body>
 <header class="top"><div class="wrap">
 <a class="brandmark" href="index.html">CS Hub</a>
@@ -140,7 +151,7 @@ td.pend{padding-left:13px!important}
 </div></header>
 <main class="wrap"><section id="start"><h1>CS Hub</h1>
 <p class="lede">Every playbook, template and phone script for our brands, in one place. Start from the brand, pick the topic, follow the path and its steps, then open the linked template.</p>
-<div class="cards"><a class="card" href="brands.html"><b>Brands</b><span>Mamafique · VitalBloo · Senior brands</span></a><a class="card" href="toolkit.html"><b>Toolkit</b><span>Templates · Phone scripts · Codes</span></a><a class="card" href="channels.html"><b>Channels &amp; Alerts</b><span>Order Alerts · Social · Slack &amp; Gorgias</span></a><a class="card" href="vip-subscription.html"><b>VIP Subscription</b><span>Path Finder · Playbook · Email templates · Phone scripts</span></a></div></section>
+<div class="cards"><a class="card" href="brands.html"><b>Brands</b><span>Mamafique · VitalBloo · Senior brands</span></a><a class="card" href="toolkit.html"><b>Toolkit</b><span>Templates · Phone scripts · Codes</span></a><a class="card" href="channels.html"><b>Channels &amp; Alerts</b><span>Order Alerts · Returns monitoring · Social · Slack &amp; Gorgias</span></a><a class="card" href="vip-subscription.html"><b>VIP Subscription</b><span>Path Finder · Playbook · Email templates · Phone scripts</span></a></div></section>
 <section id="rules"><h2><span class="n">01</span>Rules on every brand</h2>
 <p class="lede">The short version. Each brand page and template file has the full rule.</p><div class="tbl"><table>
 <thead>

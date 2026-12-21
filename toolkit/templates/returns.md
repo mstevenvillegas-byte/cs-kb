@@ -116,13 +116,13 @@ Used in: after the return is received, or a full refund is approved · Subject: 
 > Customer Service Team
 
 #### AB | Returns – Return Follow-up – Return Within 7 Days
-Used in: return approved but not shipped after 4 days (Octo check-in) · Subject: `[Brand] Order [order number] - Follow-up on Your Return` · Close after sending
+Used in: Day 4 Octo check-in, no update ([Returns monitoring](../../channels/returns-monitoring.md#follow-up-ticket-day-4-no-update)) · Gorgias macro: MF/VB Outbound | Return Follow-up — Return Within 7 Days · Subject: `Follow-up on Your Return` · Closes on send
 
 > Hi [Customer Name],
 >
 > I'm following up on the return for your order [order number]. We haven't seen it on its way back to us yet.
 >
-> To complete your [refund / exchange], please send the item(s) back within the next **7 days**:
+> To complete your [refund / exchange], kindly send the item(s) back by **[DATE]**, the end of the 7-day return window from when we sent your return details:
 >
 > - **If we sent you a return label:** print it, pack the item(s) and drop the package off with the carrier.
 > - **If you're using your own label:** once shipped, reply to this email with the tracking number or receipt.
@@ -390,7 +390,7 @@ Asks for more than 25% → **AB | Returns – 40% Final Offer**. Accepts → **A
 ### 2d. Return logistics (step 4)
 
 #### MA | Returns – Return Label Sent
-Used in: `MA-RTN-02 S4` · Subject: keep thread · Snooze 7 days
+Used in: `MA-RTN-02 S4` · Subject: keep thread · Close once logged (Octo follows up)
 
 > Hi [Customer Name],
 >
@@ -404,7 +404,7 @@ Used in: `MA-RTN-02 S4` · Subject: keep thread · Snooze 7 days
 > Customer Service Team
 
 #### MA | Returns – Return Address – Own Courier
-Used in: `MA-RTN-02 S4` · Subject: keep thread · Snooze 7 days
+Used in: `MA-RTN-02 S4` · Subject: keep thread · Close once logged (Octo follows up)
 
 > Hi [Customer Name],
 >
@@ -790,7 +790,7 @@ Used in: `VB-RTN-05 S1` · Subject: `VitalBloo Order [order number] - Product Co
 > Customer Service Team
 
 #### VB | Returns – Adverse Reaction – Full Refund After Return
-Used in: `VB-RTN-05 S2` · Subject: keep thread · Snooze 7 days
+Used in: `VB-RTN-05 S2` · Subject: keep thread · Close once logged (Octo follows up)
 
 > Hi [Customer Name],
 >
@@ -806,7 +806,7 @@ Used in: `VB-RTN-05 S2` · Subject: keep thread · Snooze 7 days
 Return received → [AB | Returns – Full Refund Processed](#ab--returns--full-refund-processed).
 
 #### VB | Returns – Mild Reaction – Unopened Bags Back
-Used in: `VB-RTN-05` (mild or unclear reaction, refund asked, after the lot number and photo) · Subject: keep thread · Snooze 7 days
+Used in: `VB-RTN-05` (mild or unclear reaction, refund asked, after the lot number and photo) · Subject: keep thread · Close once logged (Octo follows up)
 
 > Hi [Customer Name],
 >
@@ -886,7 +886,7 @@ Used in: every VB return that's approved · Subject: keep thread
 > Customer Service Team
 
 #### VB | Returns – Preferred Courier Return Instructions
-Used in: after the customer chooses their own courier · Subject: keep thread · Snooze 7 days
+Used in: after the customer chooses their own courier · Subject: keep thread · Close once logged (Octo follows up)
 
 > Hi [Customer Name],
 >

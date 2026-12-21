@@ -64,7 +64,7 @@ Used in: `*-WRG-01 S2` · Subject: keep thread
 > Customer Service Team
 
 #### MA | Wrong Item – 2+ Leggings – Return Label
-Used in: `MA-WRG-01 S2` (2 or more wrong leggings) · Subject: keep thread · Snooze 7 days
+Used in: `MA-WRG-01 S2` (2 or more wrong leggings) · Subject: keep thread · Close once logged (Octo follows up)
 
 > Hi [Customer Name],
 >

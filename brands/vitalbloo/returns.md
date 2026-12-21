@@ -37,9 +37,9 @@ Damaged, expired, off-quality or missing items aren't returns: [Damaged, expired
 | Step | Do | Customer |
 |---|---|---|
 | R1 | Customer agrees to the terms → ask which method. Don't submit a refund yet. | [Standard Return Instructions](../../toolkit/templates/returns.md#vb--returns--standard-return-instructions) |
-| R2 | **Prepaid label:** Returns Log (label request). Send it when ready. Snooze 3 days. Not shipped → follow up, snooze 4 more days; still nothing → close (label still usable). | |
-| R3 | **Own courier:** give the address; they send the tracking. Snooze 3 days, follow up, 4 more days, then close. | [Preferred Courier Return Instructions](../../toolkit/templates/returns.md#vb--returns--preferred-courier-return-instructions) |
-| R4 | Tracking shows delivered → Returns Log (refund, minus the agreed deductions). Close. | [Partial Refund Processed](../../toolkit/templates/returns.md#ab--returns--partial-refund-processed) / [Full Refund Processed](../../toolkit/templates/returns.md#ab--returns--full-refund-processed) |
+| R2 | **Prepaid label:** Returns Log (Need RL? = Yes – @processor). Send the label once the processor posts it. Back within 7 days. Close the ticket; Octo follows up ([Returns monitoring](../../channels/returns-monitoring.md)). | |
+| R3 | **Own courier:** Returns Log (Need RL? = No – Customer will use their own). Give the address; they send the tracking within 7 days. Close the ticket; Octo follows up. | [Preferred Courier Return Instructions](../../toolkit/templates/returns.md#vb--returns--preferred-courier-return-instructions) |
+| R4 | On its way (tracking moving, or accepted / scanned at the facility) → react :truck: in the thread. The processor refunds, minus the agreed deductions. | [Partial Refund Processed](../../toolkit/templates/returns.md#ab--returns--partial-refund-processed) / [Full Refund Processed](../../toolkit/templates/returns.md#ab--returns--full-refund-processed) |
 
 ---
 

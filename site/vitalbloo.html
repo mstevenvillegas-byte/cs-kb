@@ -133,6 +133,17 @@ p.draft{background:var(--l1-bg);border-left:4px solid var(--l1-edge);padding:8px
 .pend{background:var(--l2-bg);box-shadow:inset 4px 0 0 var(--l2-edge);border-radius:4px;padding-left:10px!important}
 td.pend{padding-left:13px!important}
 .drafts p{font-size:13.5px;margin:6px 0;line-height:1.7}
+/* Returns monitoring timeline */
+.rtl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0 10px;position:relative}
+.rtl-step{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);position:relative}
+.rtl-step b{font-family:var(--f-code);font-size:13px;color:var(--fg)}
+.rtl-step .t{font-weight:600;color:var(--fg);font-size:14px}
+.rtl-step:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:14px;color:var(--muted);font-size:13px}
+.rtl-step.s0{border-top-color:var(--sz)} .rtl-step.s1{border-top-color:var(--muted)}
+.rtl-step.s4{border-top-color:var(--accent)} .rtl-step.s7{border-top-color:var(--l1-edge)}
+.rtl-step.s9{border-top-color:var(--l3-edge)} .rtl-step.s60{border-top-color:var(--sc)}
+.rtl-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-bottom:12px}
+@media (max-width:900px){.rtl{grid-template-columns:repeat(2,minmax(0,1fr))}.rtl-step::after{display:none}}
 </style></head><body>
 <header class="top"><div class="wrap">
 <a class="brandmark" href="index.html">CS Hub</a>
@@ -1210,17 +1221,17 @@ Status: Closed
 </tr>
 <tr>
 <td>R2</td>
-<td><strong>Prepaid label:</strong> Returns Log (label request). Send it when ready. Snooze 3 days. Not shipped → follow up, snooze 4 more days; still nothing → close (label still usable).</td>
+<td><strong>Prepaid label:</strong> Returns Log (Need RL? = Yes – @processor). Send the label once the processor posts it. Back within 7 days. Close the ticket; Octo follows up (<a href="returns-monitoring.html#returns-monitoring">Returns monitoring</a>).</td>
 <td></td>
 </tr>
 <tr>
 <td>R3</td>
-<td><strong>Own courier:</strong> give the address; they send the tracking. Snooze 3 days, follow up, 4 more days, then close.</td>
+<td><strong>Own courier:</strong> Returns Log (Need RL? = No – Customer will use their own). Give the address; they send the tracking within 7 days. Close the ticket; Octo follows up.</td>
 <td><a href="templates.html#returns--vb--returns--preferred-courier-return-instructions">Preferred Courier Return Instructions</a></td>
 </tr>
 <tr>
 <td>R4</td>
-<td>Tracking shows delivered → Returns Log (refund, minus the agreed deductions). Close.</td>
+<td>On its way (tracking moving, or accepted / scanned at the facility) → react :truck: in the thread. The processor refunds, minus the agreed deductions.</td>
 <td><a href="templates.html#returns--ab--returns--partial-refund-processed">Partial Refund Processed</a> / <a href="templates.html#returns--ab--returns--full-refund-processed">Full Refund Processed</a></td>
 </tr>
 </tbody>

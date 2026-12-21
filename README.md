@@ -20,9 +20,10 @@ Email templates, phone scripts and the codes for notes.
 
 ## Channels & Alerts
 
-Order alerts, social media, Slack channels and Gorgias ticket rules.
+Order alerts, returns monitoring, social media, Slack channels and Gorgias ticket rules.
 
 - [Order Alerts](channels/order-alerts.md)
+- [Returns monitoring](channels/returns-monitoring.md)
 - [Social](channels/social-media.md)
 - [Slack & Gorgias](channels/slack-and-gorgias.md)
 

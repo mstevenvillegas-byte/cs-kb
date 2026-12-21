@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Returns monitoring (Octo)</title>
+<meta name="claude:search" content="Returns monitoring (Octo): the CS team&#x27;s private playbook page with paths, steps, codes and links to templates, laid out like an internal handbook with a sticky section bar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"><style>
+/* Palette and type from the VIP playbook pages. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --sunk:#eef0f4; --line:#dde1e8; --fg:#18202c; --muted:#5b6577;
+  --accent:#1f5f8b; --accent-soft:#e4eef6;
+  --l1:#8a6a00; --l1-bg:#fff4cc; --l1-edge:#e0b400;
+  --l2:#a64f00; --l2-bg:#ffe6cf; --l2-edge:#e57a14;
+  --l3:#a3221b; --l3-bg:#fde0dd; --l3-edge:#d6372e;
+  --cz:#b0261d; --cz-bg:#fbdedb;
+  --sz:#1f6b43; --sz-bg:#d9f0e2;
+  --ty:#7a5230; --ty-bg:#f1e4d3;
+  --sc:#5b3fa8; --sc-bg:#ece6fb;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-code:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header.top .wrap{padding-block:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.brandmark{font-weight:700;font-size:16px;margin-right:auto}
+nav.sections{display:flex;flex-wrap:wrap;gap:2px;counter-reset:n}
+nav.sections a{counter-increment:n;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.sections a::before{content:counter(n) " ";font-family:var(--f-code);font-size:11px;opacity:.7}
+nav.sections a:hover,nav.sections a:focus-visible{background:var(--sunk);color:var(--fg);outline:none}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+h2{font-size:22px;display:flex;align-items:baseline;gap:10px}
+h2 .n{font-family:var(--f-code);font-size:13px;color:var(--muted);font-weight:600}
+h3{font-size:15px;font-weight:600}
+section{padding-top:44px;scroll-margin-top:80px}
+.lede{color:var(--muted);max-width:66ch;margin:6px 0 18px}
+p{margin:0}
+code{font-family:var(--f-code);font-size:12.5px;font-weight:600;background:var(--sunk);padding:1px 5px;border-radius:4px}
+.chip{display:inline-block;font-family:var(--f-code);font-size:12px;font-weight:600;line-height:1.6;padding:0 7px;border-radius:5px;background:var(--sunk);color:var(--fg);white-space:nowrap;vertical-align:baseline}
+.l1{--cb:var(--l1-bg);--cf:var(--l1)} .l2{--cb:var(--l2-bg);--cf:var(--l2)} .l3{--cb:var(--l3-bg);--cf:var(--l3)}
+.cz{--cb:var(--cz-bg);--cf:var(--cz)} .sz{--cb:var(--sz-bg);--cf:var(--sz)}
+.ty{--cb:var(--ty-bg);--cf:var(--ty)} .sc{--cb:var(--sc-bg);--cf:var(--sc)} .acc{--cb:var(--accent-soft);--cf:var(--accent)}
+.chip.l1,.chip.l2,.chip.l3,.chip.cz,.chip.sz,.chip.ty,.chip.sc,.chip.acc{background:var(--cb);color:var(--cf)}
+.chip.mix{background:linear-gradient(90deg,var(--cz-bg) 50%,var(--sz-bg) 50%);color:var(--fg)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 13px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--sunk);font-weight:600}
+a{color:var(--accent)}
+.brandmark{text-decoration:none;color:var(--fg)}
+nav.pages{display:flex;flex-wrap:wrap;gap:2px}
+nav.pages a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.pages a[aria-current]{background:var(--accent-soft);color:var(--accent)}
+nav.pages a:hover{background:var(--sunk);color:var(--fg)}
+header.top .wrap.sub{padding-block:0 8px;border-top:1px solid var(--line)}
+header.top .wrap.sub nav.sections{flex-wrap:nowrap;overflow-x:auto;padding-top:6px}
+nav.sections a{white-space:nowrap}
+main section{padding-top:40px}
+main h1{font-size:34px;margin-top:28px}
+main h3{font-size:18px;margin:26px 0 8px}
+main h4{font-size:15.5px;margin:20px 0 6px}
+main h5,main h6{font-size:14.5px;margin:16px 0 6px}
+main p{margin:8px 0}
+main ul,main ol{padding-left:22px;margin:8px 0}
+main li+li{margin-top:3px}
+.src{font-size:12.5px;color:var(--muted)}
+blockquote{margin:12px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:6px 16px}
+pre{overflow-x:auto;background:var(--sunk);border-radius:8px;padding:12px 14px;font-size:13px}
+pre code{background:none;padding:0;font-weight:500}
+pre.mermaid{background:var(--surface);border:1px solid var(--line)}
+.ext{border-bottom:1px dotted var(--muted)}
+.find{padding-top:18px}
+.find input{font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:min(100%,420px)}
+.find input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.find .count{font-size:13px;color:var(--muted);margin-left:10px}
+mark{background:var(--l1-bg);color:var(--fg);border-radius:3px}
+details.fold{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+details.fold summary{cursor:pointer;padding:11px 16px;font-weight:600;font-size:14.5px;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::before{content:"+";font-family:var(--f-code);color:var(--muted);width:12px;flex:none}
+details.fold[open] summary::before{content:"–"}
+details.fold summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+details.fold .body{padding:0 16px 14px 38px}
+details.fold .meta{font-size:13px;color:var(--muted)}
+details.fold blockquote{background:var(--sunk);border:0;border-radius:8px}
+.btn{font:inherit;font-size:13px;font-weight:500;padding:7px 12px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;min-height:36px}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:18px}
+.card{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent)}
+.card span{font-size:13px;color:var(--muted)}
+.foot{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;margin-top:40px}
+.hide{display:none!important}
+@media (max-width:700px){main h1{font-size:28px}}
+[id]{scroll-margin-top:120px}
+
+.lvl{display:inline-block;font-weight:700;padding:1px 8px;border-radius:6px;background:var(--cb);color:var(--cf)}
+.lcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.lcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lcard .lh{background:var(--cb);border-bottom:3px solid var(--ce);padding:10px 14px;display:grid}
+.lcard .lh small{font-family:var(--f-code);font-size:11.5px;font-weight:600;color:var(--cf);letter-spacing:.05em}
+.lcard .lh b{font-size:16px}
+.lcard .lb{padding:4px 14px 12px;font-size:13.5px}
+.lcard h6{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 4px}
+.lcard p{margin:0}.lcard ul{margin:0;padding-left:18px}
+.lcard.l1{--ce:var(--l1-edge)}.lcard.l2{--ce:var(--l2-edge)}.lcard.l3{--ce:var(--l3-edge)}
+p.draft{background:var(--l1-bg);border-left:4px solid var(--l1-edge);padding:8px 12px;border-radius:6px}
+.pend{background:var(--l2-bg);box-shadow:inset 4px 0 0 var(--l2-edge);border-radius:4px;padding-left:10px!important}
+td.pend{padding-left:13px!important}
+.drafts p{font-size:13.5px;margin:6px 0;line-height:1.7}
+/* Returns monitoring timeline */
+.rtl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0 10px;position:relative}
+.rtl-step{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);position:relative}
+.rtl-step b{font-family:var(--f-code);font-size:13px;color:var(--fg)}
+.rtl-step .t{font-weight:600;color:var(--fg);font-size:14px}
+.rtl-step:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:14px;color:var(--muted);font-size:13px}
+.rtl-step.s0{border-top-color:var(--sz)} .rtl-step.s1{border-top-color:var(--muted)}
+.rtl-step.s4{border-top-color:var(--accent)} .rtl-step.s7{border-top-color:var(--l1-edge)}
+.rtl-step.s9{border-top-color:var(--l3-edge)} .rtl-step.s60{border-top-color:var(--sc)}
+.rtl-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-bottom:12px}
+@media (max-width:900px){.rtl{grid-template-columns:repeat(2,minmax(0,1fr))}.rtl-step::after{display:none}}
+</style></head><body>
+<header class="top"><div class="wrap">
+<a class="brandmark" href="index.html">CS Hub</a>
+<nav class="pages" aria-label="Hub sections"><a href="brands.html">Brands</a><a href="toolkit.html">Toolkit</a><a href="channels.html" aria-current=page>Channels &amp; Alerts</a><a href="vip-subscription.html">VIP Subscription</a></nav>
+</div><div class="wrap sub"><nav class="pages" aria-label="In this group"><a href="order-alerts.html">Order Alerts</a><a href="returns-monitoring.html" aria-current=page>Returns monitoring</a><a href="social.html">Social</a><a href="slack.html">Slack &amp; Gorgias</a></nav></div><div class="wrap sub"><nav class="sections" aria-label="Sections"><a href="#returns-monitoring">Returns monitoring (Octo)</a></nav></div></header>
+<main class="wrap"><div class="find"><input type="search" id="q" placeholder="Find on this page (code, template, word)" aria-label="Find on this page"></div><section id="returns-monitoring"><h2><span class="n">01</span>Returns monitoring (Octo)</h2><p><strong>Octo</strong> is the app in <strong>#cs-returns</strong> that follows up on every physical return, so the Gorgias ticket doesn't need to stay open while we wait for the item.</p>
+<h3 id="returns-monitoring--which-returns-octo-follows">Which returns Octo follows</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Followed by Octo</th>
+<th>Not followed (log only)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mamafique leggings coming back (refund, or an exchange of 2+ units)</td>
+<td>Mamafique Zendrop items: the customer keeps them</td>
+</tr>
+<tr>
+<td>VitalBloo unopened bags coming back</td>
+<td>XinYou brands (TrueHealthic, Hematos, Hemaris, Hemaros, Karmi, Wellvi): the customer keeps the item</td>
+</tr>
+<tr>
+<td><strong>Need RL?</strong> = "Yes – @processor" (we send the label) or "No – Customer will use their own"</td>
+<td><strong>Need RL?</strong> = "No — no physical return" (retention refunds, keep-it refunds)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="returns-monitoring--timeline-at-a-glance">Timeline at a glance</h3>
+<div class="rtl" role="list" aria-label="Return timeline">
+<div class="rtl-step s0" role="listitem"><b>Day 0</b><span class="t">Logged &amp; label sent</span><span>Set expectations, <strong>close the ticket</strong></span></div>
+<div class="rtl-step s1" role="listitem"><b>+24 h</b><span class="t">No label yet?</span><span>Octo tags Steve + @processor once</span></div>
+<div class="rtl-step s4" role="listitem"><b>Day 4</b><span class="t">Return Status Check</span><span>React, or send the follow-up ticket</span></div>
+<div class="rtl-step s7" role="listitem"><b>Day 7</b><span class="t">Return Final Check</span><span>React 🚚 / 📦, or ❌</span></div>
+<div class="rtl-step s9" role="listitem"><b>Day 9</b><span class="t">Closed if no reaction</span><span>Status → Unresponsive, no more outreach</span></div>
+<div class="rtl-step s60" role="listitem"><b>≤ 60 days</b><span class="t">Late return?</span><span>React; Octo reopens and tags @processor</span></div>
+</div>
+<div class="rtl-key"><span>🚚 <b>On its way</b> (moving, or accepted / scanned) → processor refunds or exchanges now</span><span>📦 <b>Received</b></span><span>🚫 <b>No longer needed</b></span><span>❌ <b>Not returned</b> (Day 7)</span></div>
+
+<p>Calendar days, weekends included. <strong>Day 0</strong> is the day the label is posted in the thread. If the customer uses their own courier, Day 0 is the day of the request. The customer has <strong>7 days</strong> to send it back. We don't extend it.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>When</th>
+<th>Octo</th>
+<th>You</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Day 0</strong></td>
+<td>—</td>
+<td>Log the return in #cs-returns, send the label or return address, set expectations, then <strong>close the ticket</strong>.</td>
+</tr>
+<tr>
+<td><strong>24 hours, no label yet</strong></td>
+<td>Tags Steve and @processor once</td>
+<td>Processor posts the label in the thread.</td>
+</tr>
+<tr>
+<td><strong>Day 4</strong></td>
+<td><strong>Return Status Check</strong>, tags you</td>
+<td>Check the tracking (our label) or the ticket (own courier). React. No update → send the follow-up ticket.</td>
+</tr>
+<tr>
+<td><strong>Day 7</strong></td>
+<td><strong>Return Final Check</strong>, tags you</td>
+<td>Check once more. React :truck: / :package:, or :x: if there's nothing and the customer isn't replying.</td>
+</tr>
+<tr>
+<td><strong>Day 9</strong>, nobody reacted</td>
+<td><strong>Return request closed</strong> (Status set to Unresponsive)</td>
+<td>No more customer follow-up.</td>
+</tr>
+<tr>
+<td><strong>Up to 60 days later</strong></td>
+<td>Keeps watching the thread</td>
+<td>Customer comes back or the item arrives → react. Octo reopens it and tags @processor.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="returns-monitoring--day-0-log-it-and-close-the-ticket">Day 0: log it and close the ticket</h3>
+<ol>
+<li><strong>Log the return in #cs-returns</strong> with the Returns Log. Set <strong>Need RL?</strong>:<ul>
+<li>"Yes – @processor" if we send the label, or</li>
+<li>"No – Customer will use their own" if they ship it themselves.</li>
+</ul>
+</li>
+<li>Add a Shopify timeline comment: return approved and logged.</li>
+<li>Send the customer the label (once the processor posts it) or the return address.</li>
+<li><strong>Set expectations:</strong> the item needs to be sent back within 7 days, and we'll take it from there once we see it moving or they send us the tracking.</li>
+<li><strong>Close the Gorgias ticket.</strong> Don't snooze it until the item comes back. Octo does the follow-up, and a customer reply reopens the ticket. <em>(December test, reviewed in early January.)</em></li>
+</ol>
+<h3 id="returns-monitoring--day-4-and-day-7-check-and-react">Day 4 and Day 7: check and react</h3>
+<p><strong>React, don't just comment.</strong> Octo only reads reactions. A comment like "no movement yet" doesn't count, and the return closes on Day 9 if nobody reacts.</p>
+<p>React on the original log or on any Octo message in the thread:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>React</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🚚 <code>:truck:</code></td>
+<td><strong>On its way:</strong> tracking is moving, or the package was accepted / scanned at the carrier facility. Paste the tracking number.</td>
+</tr>
+<tr>
+<td>📦 <code>:package:</code></td>
+<td><strong>Received</strong> at our warehouse.</td>
+</tr>
+<tr>
+<td>🚫 <code>:no_entry_sign:</code></td>
+<td><strong>No longer needed:</strong> the customer keeps it or cancelled the return.</td>
+</tr>
+<tr>
+<td>❌ <code>:x:</code></td>
+<td><strong>Not returned:</strong> no update and the customer isn't replying (Day 7 only). Closes the return.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="returns-monitoring--follow-up-ticket-day-4-no-update">Follow-up ticket (Day 4, no update)</h3>
+<ol>
+<li>On the Shopify order, set <strong>Create Gorgias (Ticket)?</strong> to <strong>True</strong>. A new ticket is created.</li>
+<li>Assign it to yourself and apply <strong>MF/VB Outbound | Return Follow-up — Return Within 7 Days</strong>. Fill in the order #, refund or exchange, and <strong>[DATE]</strong> (shown in Octo's message: label date + 7). Send it; it closes on send. Customer wording: <a href="templates.html#returns--ab--returns--return-follow-up--return-within-7-days">Return Follow-up – Return Within 7 Days</a>.</li>
+<li>Paste the ticket link in the thread.</li>
+</ol>
+<ul>
+<li><strong>Ticket not created?</strong> If the field was already True, set it to False, save, then True again. Still nothing → create it manually, paste the link and tag Steve in the thread.</li>
+<li><strong>Customer replies on the original ticket later?</strong> Close the original and continue on the follow-up ticket.</li>
+</ul>
+<h3 id="returns-monitoring--processor">Processor</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Reaction</th>
+<th>Processor does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🚚 or 📦</td>
+<td>Process the <strong>refund or exchange</strong> now. Don't wait for the item to arrive: moving, or accepted / scanned at the facility, is enough.</td>
+</tr>
+<tr>
+<td>🚫 <code>:no_entry_sign:</code></td>
+<td>Check what was agreed in the thread and update Status if needed.</td>
+</tr>
+<tr>
+<td>❌ or the Day 9 close</td>
+<td>Nothing. No refund or exchange. Octo sets Status to Unresponsive (no processor tag).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Then set <strong>Status</strong> (Refund Completed / Exchange Completed) and <strong>Refunded Amount</strong> in the Returns tab, and react :white_check_mark: on Octo's message.</p>
+<h3 id="returns-monitoring--returns-tab-cx---order-requests-tracker">Returns tab (CX - Order Requests Tracker)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Status</td>
+<td>The refund or exchange (processor). Octo sets <strong>Unresponsive</strong> on :x: or the Day 9 close, and <strong>In Progress</strong> again on a late reaction.</td>
+</tr>
+<tr>
+<td>Return Status</td>
+<td>Where the item is: Awaiting return, Final check, Shipped back, Returned – received, Closed – no longer needed, Closed – not returned.</td>
+</tr>
+<tr>
+<td>Return Update</td>
+<td>Latest note: label sent or waiting, who reacted, tracking number, follow-up ticket link.</td>
+</tr>
+<tr>
+<td>Next Check</td>
+<td>Next check-in date. Blank = waiting for the label, or done.</td>
+</tr>
+</tbody>
+</table></div></section></main>
+<footer class="wrap foot">CS Hub for the CS team. Questions or a page looks wrong? Ask in #cs-general.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>{
+  // Open a template fold when a link or the address bar points at it.
+  const openTarget = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ behavior: 'instant' }); }
+  };
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+
+  // Copy a template's customer text (its quoted block), not the internal notes around it.
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.copy');
+    if (!b) return;
+    const body = b.closest('.body');
+    const q = [...body.querySelectorAll('blockquote')];
+    const text = (q.length ? q : [body]).map(n => n.innerText.trim()).join('\n\n');
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy by hand'; }
+    setTimeout(() => (b.textContent = 'Copy text'), 1600);
+  });
+
+  // Find on this page: keep only the sections and folds that match, and open matching folds.
+  const q = document.getElementById('q');
+  if (q) {
+    const count = document.createElement('span');
+    count.className = 'count';
+    q.after(count);
+    const folds = [...document.querySelectorAll('details.fold')];
+    const secs = [...document.querySelectorAll('main section')];
+    q.addEventListener('input', () => {
+      const t = q.value.trim().toLowerCase();
+      let n = 0;
+      folds.forEach(f => {
+        const hit = !t || f.textContent.toLowerCase().includes(t);
+        f.classList.toggle('hide', !hit);
+        if (t && hit) { f.open = true; n++; }
+      });
+      secs.forEach(s => s.classList.toggle('hide', !!t && !s.textContent.toLowerCase().includes(t)));
+      count.textContent = t ? `${secs.filter(s => !s.classList.contains('hide')).length} sections` + (folds.length ? `, ${n} templates` : '') : '';
+    });
+  }
+
+  if (window.mermaid) {
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light'
+      || document.documentElement.dataset.theme === 'dark';
+    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral' });
+    mermaid.run({ querySelector: 'pre.mermaid' }).catch(() => {});
+  }
+}
+</script></body></html>

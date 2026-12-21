@@ -25,7 +25,7 @@ Damaged, wrong or missing items aren't returns: [Damaged item](damage.md) / [Wro
 | Where to submit | Returns, refunds, partial refunds and return label (RL) requests: **Returns Log in #cs-returns** (CA: #cs-ca-orders). Exchanges: #cs-ma-exchanges. |
 | VIP | Submit the VIP cancellation on every return ([VIP playbook](../../vip-subscription/README.md)). |
 | Chargeback threat | Early: stay calm, keep to the ladder. Several rounds in and high risk, or dispute filed → [Escalation](../../toolkit/templates/escalation.md). |
-| Close | Once the return is approved, the label or address is sent, and it's logged. Octo checks in on the return. |
+| Close | Once the return is approved, the label or address is sent, and it's logged. Octo follows up: [Returns monitoring](../../channels/returns-monitoring.md). |
 
 ---
 
@@ -45,11 +45,11 @@ Code: `MA-RTN-02`
 
 | Items | Do | Customer |
 |---|---|---|
-| Leggings | Customer chooses: USPS label (Returns Log RL request; cost deducted) or own courier (give the return address). Ships within 7 days. VIP cancellation. Close once logged. Refund (minus fee and label cost) once received. | [Return Label Sent](../../toolkit/templates/returns.md#ma--returns--return-label-sent) / [Own Courier](../../toolkit/templates/returns.md#ma--returns--return-address--own-courier) → [Full Refund Processed](../../toolkit/templates/returns.md#ab--returns--full-refund-processed) |
+| Leggings | Customer chooses: USPS label (Returns Log RL request; cost deducted) or own courier (give the return address). Ships within 7 days. VIP cancellation. Close once logged. Refund (minus fee and label cost) once it's on its way: tracking moving, or accepted / scanned at the facility. | [Return Label Sent](../../toolkit/templates/returns.md#ma--returns--return-label-sent) / [Own Courier](../../toolkit/templates/returns.md#ma--returns--return-address--own-courier) → [Full Refund Processed](../../toolkit/templates/returns.md#ab--returns--full-refund-processed) |
 | Zendrop items | No return. Refund minus the fee via Returns Log. VIP cancellation. Close. | [Refund Processed – No Return Needed](../../toolkit/templates/returns.md#ab--returns--refund-processed--no-return-needed) |
 | Mixed | Leggings back as above; Zendrop items kept, refunded minus fee now. | Both |
 
-**Return not shipped after 4 days** (Octo check-in): [Return Follow-up – Return Within 7 Days](../../toolkit/templates/returns.md#ab--returns--return-follow-up--return-within-7-days). Day 11 with no return → closed.
+**After logging:** Octo checks in on Day 4 and Day 7 and closes the request on Day 9 if nobody reacts. Steps, reactions and the follow-up ticket: [Returns monitoring](../../channels/returns-monitoring.md).
 
 📞 **Phone:** ✅ S1–S3 and Zendrop-only refunds on the call (phone agent submits the Returns Log). ↪️ label or address by email: hand off.
 
@@ -78,7 +78,7 @@ No offers, no fees, no questions beyond what's needed.
 
 | Step | Do | Customer |
 |---|---|---|
-| S1 | Leggings: free return label (Returns Log RL, no cost deducted). Zendrop items: kept. Full refund: Zendrop now; leggings once received (standard refund timing). VIP cancellation. | [Miscarriage – No Fees](../../toolkit/templates/returns.md#ma--returns--miscarriage--no-fees) |
+| S1 | Leggings: free return label (Returns Log RL, no cost deducted). Zendrop items: kept. Full refund: Zendrop now; leggings once on its way (standard refund timing). VIP cancellation. | [Miscarriage – No Fees](../../toolkit/templates/returns.md#ma--returns--miscarriage--no-fees) |
 
 📞 **Phone:** ✅ Zendrop-only on the call. ↪️ leggings label by email.
 

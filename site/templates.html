@@ -133,6 +133,17 @@ p.draft{background:var(--l1-bg);border-left:4px solid var(--l1-edge);padding:8px
 .pend{background:var(--l2-bg);box-shadow:inset 4px 0 0 var(--l2-edge);border-radius:4px;padding-left:10px!important}
 td.pend{padding-left:13px!important}
 .drafts p{font-size:13.5px;margin:6px 0;line-height:1.7}
+/* Returns monitoring timeline */
+.rtl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0 10px;position:relative}
+.rtl-step{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);position:relative}
+.rtl-step b{font-family:var(--f-code);font-size:13px;color:var(--fg)}
+.rtl-step .t{font-weight:600;color:var(--fg);font-size:14px}
+.rtl-step:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:14px;color:var(--muted);font-size:13px}
+.rtl-step.s0{border-top-color:var(--sz)} .rtl-step.s1{border-top-color:var(--muted)}
+.rtl-step.s4{border-top-color:var(--accent)} .rtl-step.s7{border-top-color:var(--l1-edge)}
+.rtl-step.s9{border-top-color:var(--l3-edge)} .rtl-step.s60{border-top-color:var(--sc)}
+.rtl-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-bottom:12px}
+@media (max-width:900px){.rtl{grid-template-columns:repeat(2,minmax(0,1fr))}.rtl-step::after{display:none}}
 </style></head><body>
 <header class="top"><div class="wrap">
 <a class="brandmark" href="index.html">CS Hub</a>
@@ -1797,11 +1808,11 @@ Customer Service Team</p>
 <p>Kind regards,<br />
 Customer Service Team</p>
 </blockquote>
-<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="returns--ab--returns--return-follow-up--return-within-7-days"><summary><span>AB | Returns – Return Follow-up – Return Within 7 Days</span></summary><div class="body"><p class=meta>Used in: return approved but not shipped after 4 days (Octo check-in) · Subject: <code>[Brand] Order [order number] - Follow-up on Your Return</code> · Close after sending</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="returns--ab--returns--return-follow-up--return-within-7-days"><summary><span>AB | Returns – Return Follow-up – Return Within 7 Days</span></summary><div class="body"><p class=meta>Used in: Day 4 Octo check-in, no update (<a href="returns-monitoring.html#returns-monitoring--follow-up-ticket-day-4-no-update">Returns monitoring</a>) · Gorgias macro: MF/VB Outbound | Return Follow-up — Return Within 7 Days · Subject: <code>Follow-up on Your Return</code> · Closes on send</p>
 <blockquote>
 <p>Hi [Customer Name],</p>
 <p>I'm following up on the return for your order [order number]. We haven't seen it on its way back to us yet.</p>
-<p>To complete your [refund / exchange], please send the item(s) back within the next <strong>7 days</strong>:</p>
+<p>To complete your [refund / exchange], kindly send the item(s) back by <strong>[DATE]</strong>, the end of the 7-day return window from when we sent your return details:</p>
 <ul>
 <li><strong>If we sent you a return label:</strong> print it, pack the item(s) and drop the package off with the carrier.</li>
 <li><strong>If you're using your own label:</strong> once shipped, reply to this email with the tracking number or receipt.</li>
@@ -2003,7 +2014,7 @@ Customer Service Team</p>
 </blockquote>
 <p>Asks for more than 25% → <strong>AB | Returns – 40% Final Offer</strong>. Accepts → <strong>AB | Returns – Partial Refund Processed</strong>.</p>
 <button class="btn copy" type="button">Copy text</button></div></details><h4 id="returns--2d-return-logistics-step-4">2d. Return logistics (step 4)</h4>
-<details class="fold" id="returns--ma--returns--return-label-sent"><summary><span>MA | Returns – Return Label Sent</span></summary><div class="body"><p class=meta>Used in: <code>MA-RTN-02 S4</code> · Subject: keep thread · Snooze 7 days</p>
+<details class="fold" id="returns--ma--returns--return-label-sent"><summary><span>MA | Returns – Return Label Sent</span></summary><div class="body"><p class=meta>Used in: <code>MA-RTN-02 S4</code> · Subject: keep thread · Close once logged (Octo follows up)</p>
 <blockquote>
 <p>Hi [Customer Name],</p>
 <p>Thank you for getting back to us. Your return shipping label is attached.</p>
@@ -2012,7 +2023,7 @@ Customer Service Team</p>
 <p>Kind regards,<br />
 Customer Service Team</p>
 </blockquote>
-<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="returns--ma--returns--return-address--own-courier"><summary><span>MA | Returns – Return Address – Own Courier</span></summary><div class="body"><p class=meta>Used in: <code>MA-RTN-02 S4</code> · Subject: keep thread · Snooze 7 days</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="returns--ma--returns--return-address--own-courier"><summary><span>MA | Returns – Return Address – Own Courier</span></summary><div class="body"><p class=meta>Used in: <code>MA-RTN-02 S4</code> · Subject: keep thread · Close once logged (Octo follows up)</p>
 <blockquote>
 <p>Hi [Customer Name],</p>
 <p>Thank you for letting us know you'll use your own courier. Please send your return to:</p>
@@ -2316,7 +2327,7 @@ Customer Service Team</p>
 <p>Kind regards,<br />
 Customer Service Team</p>
 </blockquote>
-<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="returns--vb--returns--adverse-reaction--full-refund-after-return"><summary><span>VB | Returns – Adverse Reaction – Full Refund After Return</span></summary><div class="body"><p class=meta>Used in: <code>VB-RTN-05 S2</code> · Subject: keep thread · Snooze 7 days</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="returns--vb--returns--adverse-reaction--full-refund-after-return"><summary><span>VB | Returns – Adverse Reaction – Full Refund After Return</span></summary><div class="body"><p class=meta>Used in: <code>VB-RTN-05 S2</code> · Subject: keep thread · Close once logged (Octo follows up)</p>
 <blockquote>
 <p>Hi [Customer Name],</p>
 <p>Thank you for your patience while we reviewed your information with our quality and manufacturing partners. [They found no quality issue with the product or batch; the symptoms were most likely an individual reaction, as sensitivity varies from person to person.]</p>
@@ -2326,7 +2337,7 @@ Customer Service Team</p>
 Customer Service Team</p>
 </blockquote>
 <p>Return received → <a href="#returns--ab--returns--full-refund-processed">AB | Returns – Full Refund Processed</a>.</p>
-<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="returns--vb--returns--mild-reaction--unopened-bags-back"><summary><span>VB | Returns – Mild Reaction – Unopened Bags Back</span></summary><div class="body"><p class=meta>Used in: <code>VB-RTN-05</code> (mild or unclear reaction, refund asked, after the lot number and photo) · Subject: keep thread · Snooze 7 days</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="returns--vb--returns--mild-reaction--unopened-bags-back"><summary><span>VB | Returns – Mild Reaction – Unopened Bags Back</span></summary><div class="body"><p class=meta>Used in: <code>VB-RTN-05</code> (mild or unclear reaction, refund asked, after the lot number and photo) · Subject: keep thread · Close once logged (Octo follows up)</p>
 <blockquote>
 <p>Hi [Customer Name],</p>
 <p>Thank you for sending the lot number and photo. I've logged them with our quality team so they can keep an eye on that batch.</p>
@@ -2379,7 +2390,7 @@ Customer Service Team</p>
 <p>Kind regards,<br />
 Customer Service Team</p>
 </blockquote>
-<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="returns--vb--returns--preferred-courier-return-instructions"><summary><span>VB | Returns – Preferred Courier Return Instructions</span></summary><div class="body"><p class=meta>Used in: after the customer chooses their own courier · Subject: keep thread · Snooze 7 days</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="returns--vb--returns--preferred-courier-return-instructions"><summary><span>VB | Returns – Preferred Courier Return Instructions</span></summary><div class="body"><p class=meta>Used in: after the customer chooses their own courier · Subject: keep thread · Close once logged (Octo follows up)</p>
 <blockquote>
 <p>Hi [Customer Name],</p>
 <p>Thank you for confirming you'll use your own courier. Please send the [unopened bag(s) / return] to:</p>
@@ -2823,7 +2834,7 @@ Customer Service Team</p>
   P -- No --&gt; D[Ask Reason + Item Details]
   D --&gt; Q{What's being sent back?}
   Q -- Zendrop item, or 1 leggings unit --&gt; K[Approved – Keep Original] --&gt; F[Submit in #cs-ma-exchanges] --&gt; OP[Exchange Order Placed]
-  Q -- 2+ leggings units --&gt; R[Approved – Return First: free label] --&gt; W[Snooze 7 days, return moving] --&gt; F
+  Q -- 2+ leggings units --&gt; R[Approved – Return First: free label] --&gt; W[Close once logged; Octo follows up] --&gt; F
 </pre>
 <hr />
 <h3 id="exchange--1-ask-and-approve">1. Ask and approve</h3>
@@ -2847,7 +2858,7 @@ Customer Service Team</p>
 Customer Service Team</p>
 <p>✏️ Merges the old "Zendrop Items for US Items" and "US Items for Zendrop Items" macros. The invoice for shipping is removed (exchanges are always free) and so is "overseas warehouse".</p>
 </blockquote>
-<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="exchange--ma--exchange--approved--return-first"><summary><span>MA | Exchange – Approved – Return First</span></summary><div class="body"><p class=meta>Used in: <code>MA-EXC-02 S2</code> (2+ leggings units) · Subject: keep thread · Snooze 7 days</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="exchange--ma--exchange--approved--return-first"><summary><span>MA | Exchange – Approved – Return First</span></summary><div class="body"><p class=meta>Used in: <code>MA-EXC-02 S2</code> (2+ leggings units) · Subject: keep thread · Close once logged (Octo follows up)</p>
 <blockquote>
 <p>Hi [Customer Name],</p>
 <p>Your exchange is approved, free of charge.</p>
@@ -3191,7 +3202,7 @@ Customer Service Team</p>
 <p>Kind regards,<br />
 Customer Service Team</p>
 </blockquote>
-<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="wrong-missing--ma--wrong-item--2-leggings--return-label"><summary><span>MA | Wrong Item – 2+ Leggings – Return Label</span></summary><div class="body"><p class=meta>Used in: <code>MA-WRG-01 S2</code> (2 or more wrong leggings) · Subject: keep thread · Snooze 7 days</p>
+<button class="btn copy" type="button">Copy text</button></div></details><details class="fold" id="wrong-missing--ma--wrong-item--2-leggings--return-label"><summary><span>MA | Wrong Item – 2+ Leggings – Return Label</span></summary><div class="body"><p class=meta>Used in: <code>MA-WRG-01 S2</code> (2 or more wrong leggings) · Subject: keep thread · Close once logged (Octo follows up)</p>
 <blockquote>
 <p>Hi [Customer Name],</p>
 <p>Thank you for the photos, and I'm sorry for the mix-up. Since several items were sent by mistake, we'll need them back. I've attached a <strong>free prepaid return label</strong>, so there's no cost to you.</p>

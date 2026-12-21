@@ -27,7 +27,7 @@ flowchart TD
   P -- No --> D[Ask Reason + Item Details]
   D --> Q{What's being sent back?}
   Q -- Zendrop item, or 1 leggings unit --> K[Approved – Keep Original] --> F[Submit in #cs-ma-exchanges] --> OP[Exchange Order Placed]
-  Q -- 2+ leggings units --> R[Approved – Return First: free label] --> W[Snooze 7 days, return moving] --> F
+  Q -- 2+ leggings units --> R[Approved – Return First: free label] --> W[Close once logged; Octo follows up] --> F
 ```
 
 ---
@@ -67,7 +67,7 @@ Used in: `MA-EXC-02 S1` (any Zendrop item, or 1 leggings unit) · Subject: keep 
 > ✏️ Merges the old "Zendrop Items for US Items" and "US Items for Zendrop Items" macros. The invoice for shipping is removed (exchanges are always free) and so is "overseas warehouse".
 
 #### MA | Exchange – Approved – Return First
-Used in: `MA-EXC-02 S2` (2+ leggings units) · Subject: keep thread · Snooze 7 days
+Used in: `MA-EXC-02 S2` (2+ leggings units) · Subject: keep thread · Close once logged (Octo follows up)
 
 > Hi [Customer Name],
 >
