@@ -17,7 +17,7 @@
 - **Our fault** (damaged, wrong item, defect): no offers, no fees. Go to `DMG` / `WRG`.
 - **Ladder for partial refunds (keep the item):** follow the brand section. **40% rule (all brands):** if the customer asks for more than the current offer, offer 40%. Above 40% needs approval: Agent Form in #cs-general (Goodwill Approval).
 - **No offers (RNA):** miscarriage → straight to the brand's return or refund.
-- **High risk by level** ([Escalation](escalation.md)): social-media review threat (Level 1) → keep following the ladder. Vague "I'll post this online" (Level 2) → ask in #cs-general. Bank, dispute or chargeback (threatened or filed), BBB, regulator, lawyer, false-advertising report (Level 3) → full refund, no offers, request type ESC/HR.
+- **High risk by level** ([Escalation](escalation.md)): Social-media review threat or a vague "I'll post this online" (Level 2) → ask in #cs-general. Bank, dispute or chargeback (threatened or filed), BBB, regulator, lawyer, false-advertising report (Level 3) → full refund, no offers, request type ESC/HR.
 - **California:** one 35% offer, then honor the request. Requests go to #cs-ca-orders.
 - **VIP:** submit a VIP cancellation on every return.
 - **Fees:** MA $5 for 1 item, $4 per item for 2+ · VB processing fee per item + return label · TH and all XinYou brands $4 per item (kept, not shipped back). No fee on our error or miscarriage.

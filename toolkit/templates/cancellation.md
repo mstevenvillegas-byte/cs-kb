@@ -19,7 +19,7 @@
 - **40% rule:** the customer asks for **more than the current offer** → **40% Counter-Offer**. A plain "no" moves to the next step. Not shipped and above 40%: Agent Form in #cs-general (Goodwill Approval).
 - **No offers:** medical reason or miscarriage → straight to cancel.
 - **High risk, by level** (see [Escalation](escalation.md)):
-  - **Level 1, keep handling:** threatens a bad review on social media → offers as normal.
+  - **Level 2, ask:** threatens a bad review on social media → ask in #cs-general.
   - **Level 2, ask:** vague threat ("I'll post this online") → post in #cs-general for a decision.
   - **Level 3, full refund:** bank dispute or chargeback (threatened or filed), BBB, regulator, lawyer, false-advertising report → full refund, no offers, no approval. Request type **ESC/HR**.
 - **California:** one 35% offer only.

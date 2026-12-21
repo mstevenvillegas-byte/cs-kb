@@ -17,7 +17,7 @@ Same rules as the templates:
 - **Not shipped:** 25% → 35% → cancel. Duplicate starts at 35%.
 - **Shipped, in transit (all brands):** 25% → 35% → 40% if they ask for more → **50% final** (no approval) → refuse or return.
 - No offers for medical reasons or miscarriage. California gets one 35% offer.
-- **High risk Level 3** (bank dispute or chargeback, BBB, regulator, lawyer, false-advertising report) → full refund, no offers, request type **ESC/HR**. A social-media review threat (Level 1) → keep going with the offers. A vague "I'll post this online" (Level 2) → handoff, asked in #cs-general.
+- **High risk Level 3** (bank dispute or chargeback, BBB, regulator, lawyer, false-advertising report) → full refund, no offers, request type **ESC/HR**. A social-media review threat or a vague "I'll post this online" (Level 2) → handoff, asked in #cs-general.
 
 ---
 

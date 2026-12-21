@@ -22,7 +22,7 @@
 | Stop the order first | Put it on hold in Shopify **and** send a stop-shipment supplier ticket at once, before the offers. A Shopify hold alone does not stop XinYou. |
 | No reason given | Send **Ask for Reason** first. |
 | Offer ladder | **Not shipped:** 25% → 35% → cancel. Duplicate order: one 35% offer only. **Shipped, in transit:** 25% → 35% → 40% if asked → 50% final (no approval) → refuse or return. |
-| High risk (by level) | **Level 1** social-media review threat → keep handling, offers as normal. **Level 2** vague "I'll post this online" → ask in #cs-general. **Level 3** bank dispute or chargeback (threatened or filed), BBB, regulator, lawyer, false-ad report → full refund, no offers, no approval; request type **ESC/HR**. See [Escalation](../../toolkit/templates/escalation.md). |
+| High risk (by level) | **Level 1** frustration, "scam", wants a manager → keep handling, offers as normal. **Level 2** social-media review threat or a vague "I'll post this online" → ask in #cs-general. **Level 3** bank dispute or chargeback (threatened or filed), BBB, regulator, lawyer, false-ad report → full refund, no offers, no approval; request type **ESC/HR**. See [Escalation](../../toolkit/templates/escalation.md). |
 | Asks for more than the current offer | **40% Counter-Offer**. Above 40%: Agent Form in #cs-general. |
 | Retention not appropriate (RNA) | Medical reason, gift recipient unavailable, frustration after the first offer. No (more) offers. |
 | California | One 35% offer, then honor. Requests go to #cs-ca-orders. |

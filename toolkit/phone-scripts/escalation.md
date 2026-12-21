@@ -4,8 +4,8 @@
 
 | Level | On the call |
 |---|---|
-| 🟢 **Level 1** (frustrated, "scam", wants a manager, social-media review threat) | Stay calm, acknowledge, keep following the topic's script, offers included |
-| 🟡 **Level 2** (vague "I'll post this online", or an approval is needed) | [Checking With Our Team](#ab--phone--checking-with-our-team): handoff, asked in #cs-general |
+| 🟢 **Level 1** (frustrated, "scam", wants a manager) | Stay calm, acknowledge, keep following the topic's script, offers included |
+| 🟡 **Level 2** (social-media review threat, vague "I'll post this online", or an approval is needed) | [Checking With Our Team](#ab--phone--checking-with-our-team): handoff, asked in #cs-general |
 | 🔴 **Level 3** (bank, dispute or chargeback, BBB, regulator, lawyer, false advertising; or a dispute already filed) | [High Risk](#ab--phone--high-risk--full-refund): the agent requests the full refund on the call, no offers |
 | ⚫ **Escalate** (legal letter, press, medical or safety emergency, fraud, supplier claim denied) | [Escalation](#ab--phone--escalation): handoff to Steve |
 

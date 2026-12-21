@@ -38,7 +38,7 @@ No approval needed for the full refund. Sale orders: don't decline on "not as ad
 |---|---|---|
 | S1 | Educate + 25% (apology for the confusion). Hematite: natural, non-magnetic. Snooze 1 day. | [HT – Not As Advertised – Educate + 25%](../../toolkit/templates/returns.md#ht--returns--not-as-advertised--educate--25) |
 | S2 | Declined → 35%, new angle (they bought it based on what they saw). Snooze 1 day. | [HT – Not As Advertised – 35%](../../toolkit/templates/returns.md#ht--returns--not-as-advertised--35) |
-| S3 | Declined or insisting → **full refund, keeps it, no fee**. Close. | [XY – Not As Advertised – Full Refund](../../toolkit/templates/returns.md#xy--returns--not-as-advertised--full-refund) |
+| S3 | Still insisting after the offers, escalating, or citing the refund policy page → **full refund, keeps it, no fee**. Close. | [XY – Not As Advertised – Full Refund](../../toolkit/templates/returns.md#xy--returns--not-as-advertised--full-refund) |
 | CA | 35% first, then the full refund. | |
 
 "Not real hematite" or "a lab test says so": path A, starting at S1.
